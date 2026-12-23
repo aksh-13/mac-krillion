@@ -1,0 +1,87 @@
+[
+  {
+    "id": "waterfalls", "text": "Name a Hamilton waterfall", "note": "There are over 100.", "set": "open", "optionalWords": ["falls", "fall", "cascade", "waterfall"],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_waterfalls_in_Hamilton,_Ontario"], "reviewed": false,
+    "answers": {
+      "frosh": ["Albion Falls", "Webster's Falls", "Chedoke Falls", "Devil's Punch Bowl | Devil's Punchbowl | Punchbowl Falls | Devil's Punch Bowl Falls"],
+      "keen": ["Tew's Falls | Tews"],
+      "upper": ["Tiffany Falls", "Sherman Falls", "Borer's Falls", "Felker's Falls", "Buttermilk Falls", "Lower Chedoke Falls"],
+      "super": ["Canterbury Falls", "Washboard Falls", "Mill Falls | Ancaster Mill Falls | Old Mill Falls", "Hermitage Cascade", "Great Falls | Grindstone Falls | Smokey Hollow", "Princess Falls", "Scenic Falls", "Billy Green Falls", "Billy Monkley Cascade", "Rock Chapel Falls", "Darnley Cascade", "Westcliffe Falls", "Cliffview Falls", "Dundas Falls", "Ferguson Falls", "Baby Webster Falls", "Mineral Springs Falls", "Ancaster Heights Falls", "Little Falls"],
+      "tunnel": ["Auchmar Falls", "Baby Albion Falls", "Beckett Falls", "Blue Falls", "Broman Falls", "Cave Falls", "Centennial Falls", "Clappison Falls", "Denlow Falls", "Dewitt Falls", "Duchess Falls", "Dyment Falls", "East Glover's Falls", "East Greensville Falls", "East Iroquoia Falls", "East of Fifty Falls", "Fifty Road Cascade", "Glover's Falls", "Grand Cascade", "Grindstone Cascade", "Hannon Cascade", "Harvey Falls", "Heritage Falls", "Heritage Green Falls", "Hidden Grindstone Falls", "Jones Road Falls", "Lewis Road East Falls", "Lewis Road West Falls", "Limeridge Falls", "Little Canterbury Falls", "Little Davis Falls", "Lower Borer's Falls", "Lower Cliffview Falls", "Lower Glendale Falls", "Lower Hopkins Cascade", "Lower Little Falls", "Lower Mill Falls", "Lower Mohawk Falls", "Lower Princess Falls", "Lower Punchbowl Falls", "Lower Sanatorium Cascade | Lower Sanitorium Cascade", "Lower Scenic Cascade", "Lower Sydenham Falls", "Lower Tew's Falls", "Lower Westcliffe Falls", "McNeilly Falls", "Middle Glendale Falls", "Mountain Spring Falls", "Mountview Falls", "Oak Knoll Falls", "Patterson East Cascade", "Patterson West Cascade", "Pritchard Falls", "Progreston Falls", "Promontory Falls", "Puddicombe Falls", "Romar Cascade", "Smith Cascade", "Snake Falls", "Steven's Falls", "Upper Glendale Falls", "Upper Hopkins Cascade", "Upper Mohawk Cascade", "Upper Quarry Cascade", "Upper Sanatorium Falls", "Valley Falls", "Veevers Falls", "Walnut Grove Falls", "Wesley Cascade", "West Iroquoia Falls", "West Moss Cascade", "West of Fifty Upper Cascade"],
+      "gem": ["Sugar Shack Falls"]
+    }
+  },
+  {
+    "id": "westdale-streets", "text": "Name a street in Westdale or Ainslie Wood", "note": "Student-house territory.", "set": "open",
+    "optionalWords": ["street", "st", "avenue", "ave", "road", "rd", "crescent", "cres", "drive", "dr", "boulevard", "blvd", "place", "pl", "court", "north", "south", "west", "n", "s", "w"],
+    "sources": ["OpenStreetMap, street names around campus, 2026-12-23"], "reviewed": false,
+    "answers": {
+      "frosh": ["Main Street West", "King Street West", "Sterling Street", "Emerson Street"],
+      "keen": ["Cootes Drive"],
+      "upper": ["Forsyth Avenue", "Dalewood Avenue", "Longwood Road", "Whitney Avenue", "Leland Street", "Bowman Street", "Traymore Avenue", "Haddon Avenue", "Sanders Boulevard", "Paradise Road"],
+      "super": ["Ward Avenue", "Royal Avenue", "Broadway Avenue", "Rifle Range Road", "Cline Avenue", "Norfolk Street", "Marion Avenue", "Paisley Avenue", "Newton Avenue", "Dow Avenue", "Kingsmount Street", "University Avenue", "Hollywood Street", "Barclay Street", "Stroud Road", "Arnold Street", "Gary Avenue", "Glenmount Avenue", "Binkley Road", "Carling Street", "Macklin Street", "College Crescent", "Dalewood Crescent"],
+      "tunnel": ["Oak Knoll Drive", "Thorndale Street", "Thorndale Crescent", "Winston Avenue", "Westwood Avenue", "Westaway Road", "Whitton Road", "Aylett Street", "Baxter Street", "Bond Street", "Cottrill Street", "Delbrook Court", "Devon Place", "Dorset Place", "Dromore Crescent", "Dufferin Street", "Edgevale Road", "Grant Boulevard", "Hawthorne Avenue", "Holmes Avenue", "Kipling Road", "Lakelet Drive", "Mapes Avenue", "Mayfair Crescent", "Mayfair Place", "Merna Avenue", "Norwood Road", "Oakwood Place", "Olmstead Street", "Parkside Drive", "Paul Street", "Arkell Street", "Roanoke Road", "Rossmore Avenue", "Southview Place", "Sussex Street", "Wilmont Court", "Kenmore Road", "Glen Road", "MacDonald Avenue"],
+      "gem": ["North Oval", "South Oval"]
+    }
+  },
+  {
+    "id": "off-campus-food", "text": "Name a place to eat or drink in Westdale or by campus", "note": "Off campus only.", "set": "open", "optionalWords": ["restaurant", "cafe", "hamilton", "westdale"],
+    "sources": ["OpenStreetMap, restaurants and cafes around campus, 2026-12-23"], "reviewed": false,
+    "answers": {
+      "frosh": ["McDonald's | McDicks", "Tim Hortons | Tims", "Starbucks", "Pizza Pizza", "Popeyes", "Subway"],
+      "keen": ["The Snooty Fox | Snooty Fox | Snooty"],
+      "upper": ["Tahini's", "Lazeez Shawarma | Lazeez | Lazeez Shwarma", "Basilique", "Chatime", "CoCo Fresh Tea & Juice | CoCo", "Pita Pit", "Quesada", "BarBurrito", "The Alley", "Booster Juice", "Wendy's", "Boston Pizza", "Pizzaiolo", "Second Cup", "Phin Coffee Bar | Phin", "The Arch Noodle House | Arch Noodle House | The Arch", "Papa John's", "Pinks Burgers | Pinks", "Delirious Burger | Delirious", "Little Caesars", "Pizza Nova", "Saigon Asian Restaurant | Saigon", "Gino's Pizza | Gino's", "Mr. Sub"],
+      "super": ["The Burnt Tongue | Burnt Tongue", "Waypoint Board Game Cafe | Waypoint", "Westdale Delicatessen | Westdale Deli", "West End Diner", "Nannaa Persian Eatery | Nannaa", "BAB Korean Food | BAB", "Paisley Coffeehouse | Paisley Coffeehouse & Eatery | Paisley", "Maple Leaf Pancake House | Maple Leaf Pancake", "Dragon Court", "Pane Fresco", "Presotea", "Chungchun Rice Dog | Chungchun", "Lava Pizza & Wings | Lava Pizza", "Joya Sushi | Joya", "Mr. Gao", "Rosales Diner", "Aberdeen Tavern", "Hazel Tea & Dessert House | Hazel Tea", "Yukiguni Izakaya | Yukiguni", "Pita Land", "Caribbean Flavah", "Mikel Coffee | Mikel", "Yogurty's", "Pho-Excellent | Pho Excellent", "Westdale Café", "Annalakshmi"],
+      "tunnel": ["Sio Shokudo", "Porcelain Hot Pot | Porcelain Hot Pot & Lounge", "Wei Xiang Yuan", "Chef Martin Sushi | Chef Martin", "South China | South China Chinese Food", "Lee's Chinese Food | Lee's", "Mr Sushi", "Masala Corner", "Maccheroni", "Cuppa Tea", "Tea With You", "Sakura Tea", "Master M Spicy", "Spicy Master", "Dough Box", "Corner Cafe", "Quik Chik", "Willy Dog", "The Express Italian Eatery | Express Italian", "Pita N More"],
+      "gem": ["Tally Ho | Tally-Ho"]
+    }
+  },
+  {
+    "id": "neighbourhoods", "text": "Name a Hamilton neighbourhood or community", "set": "open", "optionalWords": ["village", "neighbourhood", "north", "south", "east", "west"],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_neighbourhoods_in_Hamilton,_Ontario"], "reviewed": false,
+    "answers": {
+      "frosh": ["Westdale", "Dundas", "Ancaster", "Stoney Creek", "Downtown | Central | Downtown Hamilton"],
+      "keen": ["Ainslie Wood"],
+      "upper": ["Waterdown", "The Mountain | Hamilton Mountain", "Durand", "Kirkendall | Locke Street", "Corktown", "Strathcona", "North End", "Flamborough", "International Village", "Binbrook", "Mount Hope", "Crown Point | Ottawa Street"],
+      "super": ["Beasley", "Landsdale", "Gibson", "Stinson", "Greensville", "Winona", "Rosedale", "St. Clair | Saint Clair", "Blakeley | Blakely", "Hamilton Beach", "Delta | The Delta", "Riverdale", "Homeside", "Bartonville", "Stipeley", "Cootes Paradise", "Rockton", "Red Hill", "Keith"],
+      "tunnel": ["McQuesten", "Normanhurst", "Nashdale", "Greenhill", "Glenview", "Corman", "Parkview", "Vincent", "Cherry Heights", "Greenford", "Grayside", "Balfour", "Berrisfield", "Bonnington", "Broughton", "Bruleville", "Buchanan", "Burkholme | Burkhome", "Butler", "Centremount", "Chapel", "Crerar", "Eastmount", "Eleanor", "Elfrida", "Falkirk", "Fessenden", "Gilbert", "Gilkson", "Gourley", "Greeningdon", "Gurnett", "Hampton Heights", "Barnstown", "Allison", "Carpenter"],
+      "gem": ["Birdland", "Duff's Corners"]
+    }
+  },
+  {
+    "id": "bus-routes", "text": "Name an HSR bus route", "note": "Number or name.", "set": "closed", "optionalWords": ["route", "bus", "express", "local", "shuttle", "hsr"],
+    "sources": ["OpenStreetMap, HSR route relations, 2026-12-23"], "reviewed": false,
+    "answers": {
+      "frosh": ["51 University | 51 | University", "1 King | 1 | King | 1A", "5 Delaware | 5 | Delaware | 5A | 5B", "10 B-Line Express | 10 | B-Line | B Line"],
+      "keen": ["20 A-Line Express | 20 | A-Line | A Line"],
+      "upper": ["2 Barton | 2 | Barton", "3 Cannon | 3 | Cannon", "8 York | 8 | York", "27 Upper James | 27 | Upper James", "35 College | 35 | College | 35G | 35J", "41 Mohawk | 41 | Mohawk | 41K | 41O", "7 Locke | 7 | Locke"],
+      "super": ["6 Aberdeen | 6 | Aberdeen", "4 Bayfront | 4 | Bayfront", "44 Rymal | 44 | Rymal", "43 Stone Church | 43 | Stone Church", "33 Sanatorium | 33 | Sanatorium", "34 Upper Paradise | 34 | Upper Paradise | 34A", "25 Upper Wentworth | 25 | Upper Wentworth", "26 Upper Wellington | 26 | Upper Wellington", "23 Upper Gage | 23 | Upper Gage", "24 Upper Sherman | 24 | Upper Sherman", "22 Upper Ottawa | 22 | Upper Ottawa", "21 Upper Kenilworth | 21 | Upper Kenilworth", "16 Ancaster | 16 | Ancaster | 16F", "52 Dundas Local | 52 | Dundas"],
+      "tunnel": ["11 Parkdale | 11 | Parkdale", "12 Wentworth | 12 | Wentworth", "42 Mohawk East | 42 | Mohawk East", "55 Stoney Creek Central | 55 | Stoney Creek Central | 55A", "56 Centennial | 56 | Centennial", "9 Rock Gardens | 9 | Rock Gardens", "Stoney Creek Industrial | X-IND"],
+      "gem": ["99 Waterfront Shuttle | 99 | Waterfront"]
+    }
+  },
+  {
+    "id": "hamilton-landmarks", "text": "Name a Hamilton attraction or landmark", "note": "Waterfalls and restaurants don't count.", "set": "open", "optionalWords": ["park", "museum", "hamilton"],
+    "sources": ["General local knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Dundurn Castle | Dundurn", "Royal Botanical Gardens | RBG | Botanical Gardens", "Hamilton Stadium | Tim Hortons Field | Tiger-Cats Stadium", "Bayfront Park | Bayfront", "Jackson Square"],
+      "keen": ["Cootes Paradise | Cootes"],
+      "upper": ["Art Gallery of Hamilton | AGH", "TD Coliseum | FirstOntario Centre | Copps Coliseum", "Canadian Warplane Heritage Museum | Warplane Museum | Warplane Heritage", "Escarpment Stairs | Mountain Stairs | Chedoke Stairs | Wentworth Stairs", "Hamilton Farmers' Market | Farmers Market", "Locke Street", "James Street North | James North | Art Crawl", "Gage Park", "Pier 4 Park | Pier 4", "Dundas Peak", "Sam Lawrence Park", "Lime Ridge Mall | CF Lime Ridge | Limeridge", "Confederation Beach Park | Confederation Park | Wild Waterworks", "Bruce Trail", "The Westdale | Westdale Theatre"],
+      "super": ["HMCS Haida | Haida", "Whitehern | Whitehern Historic House", "Museum of Steam & Technology | Steam Museum | Hamilton Museum of Steam and Technology", "Battlefield House | Battlefield Park | Stoney Creek Battlefield", "Princess Point", "Churchill Park", "Hamilton GO Centre | Hunter Street Station", "Workers Arts and Heritage Centre | Custom House", "FirstOntario Concert Hall | Hamilton Place", "Christ the King Cathedral | Cathedral of Christ the King | Cathedral Basilica", "Dundas Valley | Dundas Valley Conservation Area", "Westfield Heritage Village | Westfield", "Gore Park", "Skyway Bridge | Burlington Skyway | Skyway", "Ivor Wynne Stadium", "Burlington Lift Bridge | Lift Bridge", "Rail Trail | Hamilton-Brantford Rail Trail", "Pigott Building", "Eastgate Square"],
+      "tunnel": ["Hamilton Children's Museum | Children's Museum", "Auchmar | Auchmar House | Auchmar Estate", "Griffin House", "The Hermitage | Hermitage Ruins", "Hamilton Military Museum | Military Museum", "Dundas Museum | Dundas Museum and Archives", "Desjardins Canal", "Hamilton Cemetery", "Lister Block | Lister Building"],
+      "gem": ["Stelco Tower | 100 King Street West"]
+    }
+  },
+  {
+    "id": "cootes-animals", "text": "Name a wild animal you could spot on campus or in Cootes", "note": "Cootes Paradise is the marsh next door.", "set": "open", "optionalWords": [],
+    "sources": ["https://nature.mcmaster.ca/explore/local-ecology/", "General local knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Squirrel | Black Squirrel | Grey Squirrel | Gray Squirrel | Eastern Grey Squirrel", "Deer | White-tailed Deer", "Canada Goose | Goose | Geese | Canadian Goose", "Rabbit | Eastern Cottontail | Cottontail | Bunny", "Raccoon", "Duck", "Bird"],
+      "keen": ["Coyote"],
+      "upper": ["Chipmunk", "Skunk | Striped Skunk", "Fox | Red Fox", "Mouse", "Frog", "Turtle", "Snake", "Mallard", "Swan | Mute Swan", "Robin | American Robin", "Blue Jay", "Cardinal | Northern Cardinal", "Hawk", "Owl", "Fish", "Seagull | Gull | Ring-billed Gull", "Crow | American Crow", "Pigeon | Rock Dove", "Bat", "Sparrow | House Sparrow", "Rat", "Beaver", "Woodpecker", "Bee", "Butterfly", "Turkey | Wild Turkey", "Chickadee | Black-capped Chickadee"],
+      "super": ["Great Blue Heron | Heron | Blue Heron", "Bald Eagle | Eagle", "Opossum | Possum | Virginia Opossum", "Groundhog | Woodchuck", "Carp | Common Carp", "Snapping Turtle", "Painted Turtle | Midland Painted Turtle", "Muskrat", "Mink", "Garter Snake | Eastern Garter Snake", "Red-tailed Hawk", "Great Horned Owl", "Osprey", "Red-winged Blackbird | Blackbird", "Toad | American Toad", "Goldfish", "Salamander", "Kingfisher | Belted Kingfisher", "Cormorant | Double-crested Cormorant", "Turkey Vulture | Vulture", "Monarch Butterfly | Monarch", "Trumpeter Swan", "Goldfinch | American Goldfinch", "Leopard Frog | Northern Leopard Frog", "Green Frog", "Pike | Northern Pike", "Vole | Meadow Vole", "Shrew", "Weasel", "Otter | River Otter"],
+      "tunnel": ["Egret | Great Egret", "Northern Map Turtle | Map Turtle", "Blanding's Turtle", "Wood Duck", "Screech Owl | Eastern Screech Owl", "Downy Woodpecker", "Pileated Woodpecker", "Black-crowned Night Heron | Night Heron", "Bullfrog | American Bullfrog", "Spring Peeper", "Nuthatch | White-breasted Nuthatch", "Brown Snake | DeKay's Brownsnake", "Milksnake | Eastern Milksnake", "Bowfin", "Channel Catfish | Catfish", "Flying Squirrel | Southern Flying Squirrel", "Caspian Tern | Tern", "Pickerel | Walleye"],
+      "gem": ["Prothonotary Warbler", "Jefferson Salamander"]
+    }
+  }
+]

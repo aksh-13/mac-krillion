@@ -1,0 +1,86 @@
+[
+  {
+    "id": "subject-codes", "text": "Name a McMaster course subject code", "note": "The letters before the number, like the ones in Mosaic.", "set": "open", "optionalWords": [],
+    "sources": ["https://academiccalendars.romcmaster.ca/", "Written from memory: needs a check against the 2026-27 calendar"], "reviewed": false,
+    "answers": {
+      "frosh": ["MATH", "CHEM | Chemistry", "BIOLOGY | BIO", "PSYCH | Psychology", "PHYSICS", "ECON | Economics", "COMMERCE"],
+      "keen": ["ENGINEER | ENG", "HTHSCI | Health Sci | HEALTHSCI"],
+      "upper": ["COMPSCI | CS | Computer Science", "KINESIOL | KIN | Kinesiology", "SOCIOL | Sociology", "HISTORY", "PHILOS | Philosophy", "POLSCI | Political Science", "ENGLISH", "STATS | Statistics", "LIFESCI | Life Sci", "NURSING", "BIOCHEM | Biochemistry", "ANTHROP | Anthropology", "SFWRENG | Software Engineering", "MECHENG | Mechanical Engineering", "FRENCH", "MUSIC", "ISCI", "LINGUIST | Linguistics"],
+      "super": ["CIVENG", "CHEMENG", "ELECENG", "COMPENG", "MATLS", "ENGPHYS", "MECHTRON", "IBEHS", "ENVIRSC", "EARTHSC", "ASTRON | Astronomy", "SOCWORK", "SOCPSY", "PNB", "HLTHAGE", "ARTSSCI | Arts Sci", "CLASSICS", "SPANISH", "GERMAN", "ITALIAN", "JAPANESE", "INDIGST", "IARTS", "SUSTAIN", "NEUROSCI", "MOLBIOL", "ENVSOCTY", "SCIENCE", "MEDRADSC"],
+      "tunnel": ["CHEMBIO", "BIOPHYS", "INSPIRE", "INNOVATE", "THTRFLM", "SCICOMM", "HUMBEHV", "WORKLABR | LABRST", "MIDWIF", "PEACJUST | PEACEST", "GENTECH", "ENRTECH", "PROCTECH", "SMRTTECH", "SFWRTECH", "AUTOTECH", "CIVTECH", "RUSSIAN", "LATIN", "GREEK", "ARABIC", "POLISH", "MELD", "SEP", "WHMIS", "SOCSCI", "HUMAN", "OJIBWE", "MOHAWK", "CAYUGA", "CMST", "MMEDIA", "ARTHIST", "SCAR"],
+      "gem": ["SANSKRIT", "BIOSAFE"]
+    }
+  },
+  {
+    "id": "engineering-programs", "text": "Name an engineering program at McMaster", "note": "Fireball jacket optional. B.Tech counts.", "set": "open", "optionalWords": ["engineering", "eng", "technology", "tech"],
+    "sources": ["General campus knowledge: needs a check against eng.mcmaster.ca"], "reviewed": false,
+    "answers": {
+      "frosh": ["Mechanical Engineering | Mech", "Software Engineering | Software", "Civil Engineering | Civil", "Electrical Engineering | Electrical | Elec"],
+      "keen": ["iBioMed | Integrated Biomedical Engineering & Health Sciences | IBEHS | Biomedical Engineering | Biomed"],
+      "upper": ["Computer Engineering | Comp Eng", "Chemical Engineering | Chemical | Chem Eng", "Mechatronics Engineering | Mechatronics | Tron", "Computer Science | Comp Sci", "Materials Engineering | Materials | Materials Science and Engineering"],
+      "super": ["Engineering Physics | Eng Phys", "Automotive and Vehicle Engineering Technology | Automotive | Automotive Technology", "Biotechnology | Biotech", "Engineering and Management | Eng and Management | Management", "Automation Engineering Technology | Automation | Automation Systems"],
+      "tunnel": ["Engineering and Society | Eng and Society | Society", "Civil Engineering Infrastructure Technology | Civil Infrastructure", "Power and Energy Engineering Technology | Power and Energy", "Nuclear Engineering | Nuclear", "Manufacturing Engineering | Manufacturing", "Chemical and Bioengineering | Bioengineering"],
+      "gem": ["Ceramic Engineering | Ceramics"]
+    }
+  },
+  {
+    "id": "health-programs", "text": "Name a program in McMaster's Faculty of Health Sciences", "set": "open", "optionalWords": ["program", "degree", "science", "sciences"],
+    "sources": ["https://en.wikipedia.org/wiki/McMaster_Faculty_of_Health_Sciences", "General campus knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Bachelor of Health Sciences | Health Sci | BHSc | Health Sciences", "Medicine | Med School | MD | Medical School", "Nursing | BScN"],
+      "keen": ["iBioMed | Integrated Biomedical Engineering & Health Sciences | IBEHS"],
+      "upper": ["Physician Assistant | PA | Physician Assistant Education", "Physiotherapy | Physio | PT | Physical Therapy", "Occupational Therapy | OT", "Midwifery", "Biochemistry | Biochem", "Public Health | MPH | Master of Public Health"],
+      "super": ["Speech-Language Pathology | SLP | Speech Pathology", "Global Health", "Biomedical Discovery and Commercialization | BDC", "Neuroscience", "Medical Sciences", "Health Research Methodology | HRM", "Rehabilitation Science | Rehab Science", "MD/PhD"],
+      "tunnel": ["Child Life and Pediatric Psychosocial Care | Child Life", "Health Policy", "eHealth | E-Health", "Health Science Education", "Nurse Practitioner | Primary Health Care Nurse Practitioner", "Psychotherapy", "Clinical Behavioural Sciences", "Health Management"],
+      "gem": ["Biomedical Innovation | Master of Biomedical Innovation"]
+    }
+  },
+  {
+    "id": "languages", "text": "Name a language McMaster has taught as a course", "set": "open", "optionalWords": ["language"],
+    "sources": ["Written from memory: needs a check against past calendars"], "reviewed": false,
+    "answers": {
+      "frosh": ["French", "Spanish"],
+      "keen": ["Latin"],
+      "upper": ["Japanese", "Italian", "German", "Chinese | Mandarin", "English"],
+      "super": ["Ancient Greek | Greek", "Arabic", "Russian", "American Sign Language | ASL | Sign Language"],
+      "tunnel": ["Polish", "Mohawk | Kanien'keha", "Ojibwe | Anishinaabemowin", "Hebrew | Biblical Hebrew", "Korean"],
+      "gem": ["Cayuga | Gayogohono", "Sanskrit"]
+    }
+  },
+  {
+    "id": "arts-majors", "text": "Name a humanities or social sciences subject at McMaster", "note": "Something you could major or minor in.", "set": "open", "optionalWords": ["studies"],
+    "sources": ["General campus knowledge: needs a check against the 2026-27 calendar"], "reviewed": false,
+    "answers": {
+      "frosh": ["English | English and Cultural Studies", "History", "Psychology", "Sociology", "Economics", "Political Science | Poli Sci | Politics"],
+      "keen": ["Philosophy"],
+      "upper": ["Anthropology", "French", "Social Work", "Communication Studies | Communications | Media Arts | Communication and Media", "Music", "Linguistics", "Geography"],
+      "super": ["Classics | Greek and Roman Studies", "Art | Studio Art | iArts | Integrated Arts", "Theatre | Theatre and Film | Film", "Indigenous Studies", "Health and Society | Health, Aging and Society | Health Aging and Society", "Environment and Society", "Religious Studies", "Society, Culture and Religion", "Labour Studies | Work and Labour Studies", "Gender Studies | Women's Studies | Gender and Social Justice", "Justice, Political Philosophy, and Law | JPPL | Justice Political Philosophy and Law", "Spanish", "Cognitive Science of Language | Cog Sci"],
+      "tunnel": ["Art History", "Peace Studies | Global Peace and Social Justice", "Japanese", "Italian", "German", "Gerontology | Aging", "Archaeology", "Social Psychology", "Public Policy", "African and African Diaspora Studies | African Diaspora", "Jewish Studies"],
+      "gem": ["Speech and Language Sciences"]
+    }
+  },
+  {
+    "id": "research-centres", "text": "Name a McMaster research institute, centre or lab", "note": "Core of the name is enough.", "set": "open", "optionalWords": ["institute", "centre", "center", "research", "lab", "laboratory"],
+    "sources": ["General campus knowledge: needs a check against research.mcmaster.ca"], "reviewed": false,
+    "answers": {
+      "frosh": ["McMaster Nuclear Reactor | Nuclear Reactor | Reactor"],
+      "keen": ["LIVELab | LIVE Lab | Large Interactive Virtual Environment Lab"],
+      "upper": ["Brockhouse Institute for Materials Research | Brockhouse Institute | Brockhouse", "Canadian Centre for Electron Microscopy | CCEM | Electron Microscopy", "Population Health Research Institute | PHRI | Population Health", "McMaster Institute for Research on Aging | MIRA", "DeGroote Institute for Infectious Disease Research | IIDR | Infectious Disease Research", "McMaster Automotive Resource Centre | MARC"],
+      "super": ["Origins Institute | Origins", "Farncombe Family Digestive Health Research Institute | Farncombe | Farncombe Institute", "CanChild", "Offord Centre for Child Studies | Offord Centre", "Stem Cell and Cancer Research Institute | SCC-RI | Stem Cell Institute", "MacData Institute | MacData", "McMaster Institute for Music and the Mind | MIMM | Music and the Mind", "Firestone Institute for Respiratory Health | Firestone", "Bertrand Russell Research Centre | Bertrand Russell Archives | Russell Archives", "Wilson Institute for Canadian History | Wilson Institute", "McMaster Indigenous Research Institute | MIRI"],
+      "tunnel": ["Thrombosis and Atherosclerosis Research Institute | TaARI", "Centre for Health Economics and Policy Analysis | CHEPA", "Institute on Globalization and the Human Condition | IGHC", "McMaster Manufacturing Research Institute | MMRI", "Centre for Advanced Nuclear Systems | CANS", "Gilbrea Centre for Studies in Aging | Gilbrea", "Escarpment Cancer Research Institute | ECRI", "McMaster Accelerator Laboratory | Accelerator Lab", "Institute for Pain Research and Care | Institute for Pain", "Biointerfaces Institute | Biointerfaces", "Sherman Centre for Digital Scholarship | Sherman Centre"],
+      "gem": ["McMaster Ancient DNA Centre | Ancient DNA Centre | Ancient DNA Lab"]
+    }
+  },
+  {
+    "id": "science-majors", "text": "Name a program or major in McMaster's Faculty of Science", "set": "open", "optionalWords": ["science", "sciences", "program", "major"],
+    "sources": ["General campus knowledge: needs a check against science.mcmaster.ca"], "reviewed": false,
+    "answers": {
+      "frosh": ["Life Sciences | Life Sci", "Biology | Bio", "Chemistry | Chem", "Physics", "Kinesiology | Kin", "Mathematics | Math | Math and Stats | Mathematics and Statistics"],
+      "keen": ["Integrated Science | iSci"],
+      "upper": ["Psychology, Neuroscience & Behaviour | PNB | Psychology | Psych", "Neuroscience", "Biochemistry | Biochem", "Statistics | Stats", "Environmental Science | Enviro Sci", "Actuarial and Financial Mathematics | Actuarial Science | Act Sci | Actuarial"],
+      "super": ["Medical Radiation Sciences | Med Rad | Med Rad Sci", "Earth and Environmental Sciences | Earth Science", "Molecular Biology and Genetics | Molecular Biology | Genetics | Mol Bio", "Chemical Biology | Chem Bio", "Biodiversity | Biodiversity and Environmental Sciences", "Astronomy | Astrophysics", "Human Behaviour | Honours Human Behaviour"],
+      "tunnel": ["Medical and Biological Physics | Medical Physics | Biophysics", "Physiology | Biology Physiology", "Sustainable Chemistry", "Biology and Mathematics | Mathematical Biology", "Radiation Therapy", "Mathematics and Computer Science", "Geography | Geography and Environmental Sciences"],
+      "gem": ["Biology and Pharmacology | Biopharmacology | Pharmacology | Biopharm"]
+    }
+  }
+]

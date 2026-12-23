@@ -1,0 +1,86 @@
+[
+  {
+    "id": "residences", "text": "Name a McMaster residence", "set": "closed", "optionalWords": ["hall", "residence", "house"],
+    "sources": ["https://housing.mcmaster.ca/building-sitemap.xml", "https://en.wikipedia.org/wiki/McMaster_University"], "reviewed": false,
+    "answers": {
+      "frosh": ["Mary E. Keyes Residence | Mary Keyes | Keyes | MKR", "Peter George Centre for Living and Learning | PG | PGCLL | Peter George | Peter George Centre | Living Learning Centre", "Les Prince Hall | LPH"],
+      "keen": ["10 Bay Residence | 10 Bay | Ten Bay"],
+      "upper": ["Brandon Hall", "Hedden Hall", "Edwards Hall", "Lincoln Alexander Hall | LAH | Linc", "Bates Residence"],
+      "super": ["Woodstock Hall", "McKay Hall", "Whidden Hall", "Matthews Hall"],
+      "tunnel": ["Moulton Hall"],
+      "gem": ["Wallingford Hall | Wally"]
+    }
+  },
+  {
+    "id": "campus-buildings", "text": "Name a building on McMaster's main campus", "note": "Residences don't count.", "set": "open", "optionalWords": ["building", "hall", "centre", "center"],
+    "sources": ["OpenStreetMap, campus building names, 2026-12-23"], "reviewed": false,
+    "answers": {
+      "frosh": ["Student Centre | MUSC | McMaster University Student Centre", "Mills Library | Mills | Mills Memorial Library", "Thode Library | Thode | H.G. Thode Library of Science and Engineering", "MDCL | Michael G. DeGroote Centre for Learning and Discovery", "John Hodgins Engineering Building | JHE | John Hodgins | Hodgins"],
+      "keen": ["Nuclear Reactor | McMaster Nuclear Reactor | Reactor | MNR"],
+      "upper": ["Burke Science Building | BSB | Burke", "University Hall | UH", "DeGroote School of Business | DSB | DeGroote", "Information Technology Building | ITB", "Engineering Technology Building | ETB", "David Braley Athletic Centre | DBAC | Pulse", "Hatch Centre | Gerald Hatch Centre | Hatch", "L.R. Wilson Hall | LRW | LR Wilson | Wilson Hall", "Togo Salmon Hall | TSH | Togo Salmon", "Arthur N. Bourns Building | ABB | Arthur Bourns", "Health Sciences Centre | HSC | McMaster University Medical Centre | MUMC | McMaster Children's Hospital"],
+      "super": ["Hamilton Hall | HH", "Kenneth Taylor Hall | KTH | Kenneth Taylor", "Chester New Hall | CNH | Chester New", "Life Sciences Building | LSB | Life Sci", "Ivor Wynne Centre | IWC | Ivor Wynne", "Psychology Building | PC", "Gilmour Hall | GH", "General Sciences Building | GSB", "McMaster Museum of Art | MMA | Museum of Art", "Ron Joyce Stadium | Ron Joyce", "The Hub | MSU Hub", "Institute for Applied Health Sciences | IAHS", "Commons Building | Commons | Centro"],
+      "tunnel": ["Alumni Memorial Hall | AMH | The Buttery", "Refectory | The Refectory", "Divinity College | McMaster Divinity College", "McLean Centre for Collaborative Discovery | McLean Centre", "Nuclear Research Building | NRB", "Communications Research Laboratory | CRL", "E.T. Clarke Centre | ET Clarke", "T13 | Preliminary Laboratory", "T34 | Media Production Services", "Alumni House", "Convocation Hall"],
+      "gem": ["Tandem Accelerator Building | Tandem Accelerator", "Biology Greenhouse | Greenhouse"]
+    }
+  },
+  {
+    "id": "campus-food", "text": "Name a place to get food or drink on campus", "set": "open", "optionalWords": ["cafe", "restaurant", "grill"],
+    "sources": ["https://hospitality.mcmaster.ca/locations/our-locations/", "https://msumcmaster.ca/service/"], "reviewed": false,
+    "answers": {
+      "frosh": ["Tim Hortons | Tims | Timmies", "Starbucks", "La Piazza | Piazza", "Centro | Centro@Commons | Commons"],
+      "keen": ["TwelvEighty | Twelve Eighty | 1280 | TwelvEighty Bar and Grill"],
+      "upper": ["Booster Juice", "Teriyaki Experience | Teriyaki", "Union Market | UM", "The Grind", "Bistro @ MKR | Bistro | The Bistro | Keyes Bistro", "Second Cup", "Pizza Pizza", "Chopped Leaf"],
+      "super": ["Bridges Café | Bridges", "Fireball Café | Fireball", "E-Café", "Bistro-2-Go | Bistro to Go", "Caffeine The Elements | Elements", "Café One", "Bymac"],
+      "tunnel": ["The Reactor Café | Reactor", "IAHS Café", "Refuelling Station", "Ecobean", "Café on Bay", "Williams Fresh Cafe | Williams"],
+      "gem": ["The Buttery | Buttery", "The Phoenix | Phoenix"]
+    }
+  },
+  {
+    "id": "msu-services", "text": "Name a service run by the McMaster Students Union", "note": "Acronyms are fine.", "set": "closed", "optionalWords": ["mcmaster", "msu"],
+    "sources": ["https://msumcmaster.ca/service/"], "reviewed": false,
+    "answers": {
+      "frosh": ["TwelvEighty | Twelve Eighty | 1280", "Union Market", "Maroons | The Maroons"],
+      "keen": ["EFRT | Emergency First Response Team"],
+      "upper": ["The Silhouette | The Sil | Sil", "The Grind | Grind Cafe", "SWHAT | Student Walk Home Attendant Team | Walk Home", "Campus Events", "Food Collective Centre | FCC | Food Bank"],
+      "super": ["Spark", "SHEC | Student Health Education Centre", "Pride Community Centre | PCC", "WGEN | Women and Gender Equity Network", "Underground Media + Design | Underground | Underground Media", "First Year Council | FYC", "Student Market"],
+      "tunnel": ["CFMU | CFMU 93.3 | 93.3 CFMU | Campus Radio", "Maccess", "Ombuds | Ombuds Office | Ombudsperson", "Child Care Centre | Daycare | Childcare"],
+      "gem": ["AVTEK", "HotSpot"]
+    }
+  },
+  {
+    "id": "msu-clubs", "text": "Name a McMaster student club", "note": "From the MSU's ratified clubs list.", "set": "open", "optionalWords": ["club", "society", "association", "mcmaster", "at", "mac"],
+    "sources": ["https://msumcmaster.ca/app/uploads/2024/07/Memo-2024-2025-Clubs-Ratification.pdf"], "reviewed": false,
+    "answers": {
+      "frosh": ["Chess Club | McMaster Chess Club", "Debate Society | McMaster Debate Society | Debate", "Muslim Students' Association | MSA | Muslim Students Association", "Chinese Students Association | McMaster Chinese Students Association | CSA", "Book Club | McMaster Book Club"],
+      "keen": ["Mac Swifties | Mac Swift Society | Taylor Swift Club | Swift Society"],
+      "upper": ["Black Students Association | BSA", "Model UN | McMaster Model United Nations | MACMUN | Model United Nations", "Indian Association | McMaster Indian Association", "Pakistani Student Association | PSA", "Filipino McMaster Student Association | FMSA | Filipino Student Association", "Mock Trial | McMaster Mock Trial", "Pre-Law Society | McMaster Pre Law Society | Pre Law", "Board Game Society | McMaster Board Game Society | MBGS | Board Games", "Improv | McMaster Improv", "Guitar Club | McMaster Guitar Club", "Relay for Life | McMaster Relay for Life", "Habitat for Humanity | McMaster Habitat for Humanity", "UNICEF McMaster | UNICEF", "Hillel | McMaster Hillel", "Best Buddies | McMaster Best Buddies", "League of Legends | McMaster League of Legends"],
+      "super": ["Game Development Club | McMaster Game Development Club | MacGDC | Game Dev", "Formula 1 Club | McMaster Formula 1 Club | Mac F1 | F1 Club | F1", "Musical Theatre | McMaster Musical Theatre | MMT", "Pops Orchestra | McMaster Pops Orchestra", "A Cappella | McMaster A Cappella", "Thespian Company | McMaster Thespian Company", "Sign Language Club | McMaster Sign Language Club | ASL Club", "School of Bhangra | McMaster School of Bhangra | Bhangra", "Mac Veggie Club | Veggie Club", "Mac Soup Kitchen | Soup Kitchen", "Amnesty International", "AIESEC | AIESEC McMaster", "Her Campus | Her Campus McMaster", "Planetary Society | McMaster Planetary Society", "Gospel Choir | McMaster Gospel Choir", "Film Production Club | McMaster Film Production Club", "The Meducator | Meducator", "mGEM | Genetically Engineered Machine | iGEM", "Ukrainian Students' Association | McMaster Ukrainian Students' Association", "Croatian Club | McMaster Croatian Club", "Polish Society | McMaster Polish Society", "Sikh Students Association | McMaster Sikh Students Association", "The Lift Club | Lift Club"],
+      "tunnel": ["MacCrafters", "MacBreak | MBC", "Academic Trivia Club | McMaster Academic Trivia Club | Trivia Club", "35 Mil' | 35 Mil | Student Cinema Society", "Absolute Pitch", "Andaaz Apna Apna", "Mooting Society | McMaster Mooting Society", "Mac One Act | One Act", "Bhakti Yoga Club", "Young Generation in Nuclear | North American Young Generation in Nuclear", "La Plume | La Plume French Magazine", "Unload", "ToThe9s | ToThe9s McMaster", "Christian Literature Club | McMaster Christian Literature Club", "Dermatology Society | McMaster Dermatology Society"],
+      "gem": ["Mac ProcrastiKnitters | Procrastiknitters | Knitting Club", "Milk Bags for Change | McMaster Milk Bags for Change | Milk Bags"]
+    }
+  },
+  {
+    "id": "building-codes", "text": "Name a McMaster building code, like on your timetable", "note": "Just the code.", "set": "open", "optionalWords": [],
+    "sources": ["OpenStreetMap, campus building short names, 2026-12-23", "General campus knowledge: needs a check against Mosaic"], "reviewed": false,
+    "answers": {
+      "frosh": ["MDCL", "JHE", "BSB", "MUSC", "ITB"],
+      "keen": ["T13"],
+      "upper": ["ABB", "ETB", "DSB", "HSC", "KTH", "TSH", "CNH", "LRW", "PGCLL | PG | PGCL"],
+      "super": ["HH", "UH", "GH", "PC", "IWC", "DBAC", "LSB", "GSB", "IAHS", "MML", "GHC", "MKR"],
+      "tunnel": ["AMH", "CRL", "NRB", "MMA", "T34", "T29", "T28", "LAH"],
+      "gem": ["TAB", "MNR"]
+    }
+  },
+  {
+    "id": "campus-software", "text": "Name a website or app Mac students use for school", "note": "Anything a course or McMaster makes you use.", "set": "open", "optionalWords": ["app", "website", "learning"],
+    "sources": ["General campus knowledge: needs a student check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Avenue to Learn | Avenue | A2L | D2L", "Mosaic", "Microsoft Teams | Teams", "Outlook | Microsoft Outlook | Email", "Zoom"],
+      "keen": ["MyTimetable | My Timetable"],
+      "upper": ["Childsmath", "Crowdmark", "Top Hat", "iClicker", "Echo360 | Echo 360", "Google Docs | Google Drive", "ChatGPT", "Quizlet", "Wolfram Alpha | WolframAlpha", "Desmos", "Rate My Professors | RateMyProf | RMP | Rate My Prof", "Discord", "GitHub", "Reddit | r/McMaster", "Duo | Duo Mobile"],
+      "super": ["OSCARplus | OSCAR Plus | Oscar", "MacVideo", "WeBWorK", "Mac Eats", "Piazza", "Gradescope", "Turnitin", "Python", "MATLAB", "Autodesk Inventor | Inventor", "LabFlow", "Pearson MyLab | MyLab | Mastering Chemistry", "McGraw Hill Connect | Connect", "WileyPLUS", "Microsoft OneDrive | OneDrive", "Zotero", "Anki", "SPSS", "RStudio", "Overleaf", "Notion", "Perusall"],
+      "tunnel": ["LibCal", "Omni | Library Catalogue", "PebblePad", "Kaltura", "Respondus | LockDown Browser", "Hypothes.is | Hypothesis", "VMware Horizon | VMware"],
+      "gem": ["SOLAR", "ELM | WebCT"]
+    }
+  }
+]

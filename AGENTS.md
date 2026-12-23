@@ -1,0 +1,146 @@
+# Macrillion
+
+A daily McMaster trivia game modelled on [Krillion](https://krillion.io). Seven prompts, 25 seconds each. Rarer answers sink a squirrel deeper, from the campus lawn to the reactor core.
+
+Two friends are building this: one started it, the other is finishing it. Both work with coding agents, so this file is the shared context. Keep it current when you change how something works. The reasons behind the design are in [docs/design.md](docs/design.md).
+
+## State of the project
+
+Working and tested: the daily game from start to results, sharing, streaks, resuming after a refresh, and a starter bank of 28 prompts (4 dives).
+
+**Not ready to launch.** Every prompt has `"reviewed": false`. An AI wrote the lists from public sources and general knowledge, and ranked every tier by judgment. A Mac student needs to check them.
+
+### Next steps, in order
+
+1. **Review the 28 prompts.** Fix wrong entries, add missing ones, argue about tiers, then set `"reviewed": true`. Start with prompts whose `sources` say "from memory" or "general knowledge": `languages`, `subject-codes`, `campus-software`, `research-centres`, `alumni-screen`, `hamilton-landmarks`, `building-codes`, and the three program lists.
+2. **Write more prompts.** The schedule repeats after 4 days. Aim for at least 30 dives before launch. Ideas are at the bottom of this file.
+3. **Set the launch date.** Change `epoch` in `content/schedule.json` to launch day so that day is #1. Don't change it after launch.
+4. **Deploy.** Any Node host that runs Next.js works. Set `RUN_SECRET`. Add rate limiting to `/api/run`, because guesses are otherwise unlimited within the 25 seconds. `macrillion.ca`, `macrillion.com` and `macrillion.app` had no registry record on 2026-12-23, so they looked available then.
+5. **Leaderboards**, if wanted. This needs a database. See "Trust" below first.
+6. Later: archive, prompt submissions, friend groups, themed packs, a party mode.
+
+## Commands
+
+Needs Node 20.9 or newer.
+
+```sh
+npm install
+npm run dev        # http://localhost:3000
+npm run check      # types, tests and content report: run before every commit
+npm run build
+npm run content                                   # table of prompts, tier counts, review status
+npm run content -- try waterfalls "websters"      # how one guess would score
+```
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `content/prompts/*.json` | Prompts and answers, one file per topic |
+| `content/schedule.json` | Launch date, and the 7 prompt ids for each dive |
+| `src/lib/run.ts` | The game's rules: start, guess, advance, view, and token signing |
+| `src/lib/match.ts` | Decides whether a guess counts |
+| `src/lib/content.ts` | Loads and validates content. Server only |
+| `src/lib/tiers.ts` | Tier names, points, round count, timer |
+| `src/lib/daily.ts` | Hamilton time zone, dive numbers |
+| `src/lib/zones.ts` | Depths and names of the places in the dive |
+| `src/lib/storage.ts` | Browser storage: current run, history, streak |
+| `src/app/api/run/route.ts` | The only API endpoint |
+| `src/components/Game.tsx` | Home, round and results screens |
+| `src/components/World.tsx`, `Squirrel.tsx` | All the artwork, as SVG |
+
+## How a dive works
+
+The browser posts to `/api/run` with `start`, `guess`, `next` or `view`. Each reply has a signed `token` holding the whole run, and a `view` with only what the player may see. The server stores nothing.
+
+- The server's clock decides whether a guess is in time, with 1.5 s of grace for slow networks. Whatever is typed at zero is submitted automatically.
+- Prompts are sent one at a time, so nobody can look ahead without starting the clock.
+- Answers are revealed only once all seven rounds are closed.
+- Each rejected guess is logged as `{"event":"miss","prompt":...,"text":...}` with no player id. Once live, read these to find missing answers.
+
+### Trust
+
+The token stops people editing their time or score. It doesn't stop someone from starting again in a private window with the answers they just saw. A leaderboard would need server-side accounts or one stored run per player.
+
+### Rules to keep
+
+- Never import `src/lib/content.ts` or use a non-type import from `src/lib/run.ts` in a client component. It would ship every answer to the browser. After a build, `grep -r "Sugar Shack" .next/static` should find nothing.
+- Never put an unanswered prompt's answers in the token. It is signed, not encrypted.
+
+## Writing prompts
+
+```json
+{
+  "id": "waterfalls",
+  "text": "Name a Hamilton waterfall",
+  "note": "There are over 100.",
+  "set": "open",
+  "optionalWords": ["falls", "cascade"],
+  "sources": ["https://..."],
+  "reviewed": false,
+  "answers": {
+    "frosh": ["Albion Falls"],
+    "keen": ["Tew's Falls"],
+    "upper": ["Tiffany Falls"],
+    "super": ["Great Falls | Smokey Hollow"],
+    "tunnel": ["Snake Falls"],
+    "gem": ["Sugar Shack Falls"]
+  }
+}
+```
+
+- An answer is `"Name | alias | alias"`. The name is what players see.
+- `optionalWords` are endings a player can leave off. "tiffany" matches "Tiffany Falls".
+- `set` is `closed` when the list should be complete and `open` when fair answers may be missing.
+- `note` is a short clarification under the prompt. Use it to settle what counts.
+
+| Tier | Key | Points | Put here |
+|---|---|---|---|
+| Frosh | `frosh` | 10 | What most people say first |
+| Too Keen | `keen` | 15 | The answer people pick to sound obscure. Usually just one |
+| Upper Year | `upper` | 30 | Known after a year or two at Mac |
+| Super Senior | `super` | 60 | Takes real familiarity |
+| Tunnel Rat | `tunnel` | 85 | Very few people would get it |
+| One in a Macrillion | `gem` | 100 | One or two. Rare, but satisfying and gettable. Pick for fun, not maximum obscurity |
+
+A good prompt has 15 or more answers, something easy for a first-year, and a gem worth telling a friend about. Check facts against a source and list it. If you can't verify an entry, leave it out. Never mark your own AI-written list as reviewed.
+
+To schedule prompts, add a row of 7 ids to `dives`. Tests require all four topics in each dive and no repeats. Once live, only add rows to the end: the schedule is indexed by day number.
+
+### How matching works
+
+In order: exact spelling, ignoring spaces, without optional endings, then typos (none under 6 letters, 1 up to 10, 2 beyond that). Numbers are never corrected, so "52" can't become "51". A guess equally close to two answers is rejected. If a match feels wrong, fix it with aliases first.
+
+## Style
+
+- Colours are maroon `#7A003C` and gold `#FDBF57`. Text is set in Barlow, headings and signs in Barlow Condensed.
+- Everything is original art. Don't use McMaster's crest, logo or mascot, or Krillion's assets. Keep the "not affiliated" line on the home page.
+- The input stays in the top half of the screen so phone keyboards don't cover it.
+- Copy is short and plain. Jokes go in tier names and scenery, not in instructions.
+
+## Prompt ideas
+
+Not yet written or checked:
+
+- Campus: study spots by floor, MSU presidents, faculty societies, Welcome Week events, things sold at Union Market, campus artworks
+- Academics: first-year courses, notorious courses, minors, co-op employers, things on a Mac transcript
+- Hamilton: Locke Street shops, breweries, Tiger-Cats players, bands from Hamilton, HSR stops near campus, Art Crawl venues
+- Lore: artists in the McMaster Museum of Art, Bertrand Russell's books, bands that played campus, Marauders championships, Silhouette headlines
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

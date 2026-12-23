@@ -1,0 +1,9 @@
+{
+  "epoch": "2026-12-23",
+  "dives": [
+    ["residences", "waterfalls", "alumni", "subject-codes", "campus-food", "named-buildings", "westdale-streets"],
+    ["campus-buildings", "marauders-sports", "off-campus-food", "engineering-programs", "msu-services", "alumni-screen", "neighbourhoods"],
+    ["campus-software", "hamilton-landmarks", "health-programs", "oua-rivals", "msu-clubs", "bus-routes", "famous-faculty"],
+    ["building-codes", "languages", "cootes-animals", "presidents-chancellors", "arts-majors", "research-centres", "science-majors"]
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "alumni", "text": "Name a notable McMaster alum", "note": "Last name is enough.", "set": "open", "optionalWords": [],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_McMaster_University_people"], "reviewed": false,
+    "answers": {
+      "frosh": ["Eugene Levy | Levy", "Martin Short | Short", "Pokimane | Imane Anys | Anys"],
+      "keen": ["Ivan Reitman | Reitman"],
+      "upper": ["Dave Thomas", "Tommy Douglas | Douglas", "Roberta Bondar | Bondar", "Lincoln Alexander | Alexander", "Donna Strickland | Strickland", "Max Kerman | Kerman", "Dalton McGuinty | McGuinty", "Andrea Horwath | Horwath", "Alex Anthopoulos | Anthopoulos"],
+      "super": ["Stephen Elop | Elop", "Sarah Jama | Jama", "Adam van Koeverden | van Koeverden", "Myron Scholes | Scholes", "Harold Innis | Innis", "Michael Lee-Chin | Lee-Chin", "David Braley | Braley", "Sheila Copps | Copps", "Jesse Lumsden | Lumsden", "Russ Jackson", "Syl Apps | Apps", "James Orbinski | Orbinski", "Yasir Naqvi | Naqvi", "Steve Mann | Mann", "Gordon Guyatt | Guyatt", "Len Blum | Blum", "Roger Neilson | Neilson", "Meric Gertler | Gertler", "Lynton Wilson | Red Wilson", "Samantha Nutt | Nutt", "Heather Munroe-Blum | Munroe-Blum", "Akintoye"],
+      "tunnel": ["Jonathan Frid | Frid", "Arthur Fogel | Fogel", "Tihomir Orešković | Oreskovic", "Douglas Coleman | Coleman", "Harold E. Johns | Harold Johns | Johns", "John Mighton | Mighton", "Eric Hoskins | Hoskins", "Karl Clark", "Cyrus Eaton | Eaton", "Rob Burgess | Burgess", "Paul D. House | Paul House", "Martin Green", "Michael Goodchild | Goodchild", "Scott Tremaine | Tremaine", "John Ruggie | Ruggie", "Marian Engel", "Howard Engel", "Joanne Malar | Malar", "Larry Cain | Cain", "Mike Morreale | Morreale", "Claude Brochu | Brochu", "Stanley Knowles | Knowles", "Matthew Barber", "Andy Maize | Maize", "Lisa Langlois | Langlois", "Jeffrey Remedios | Remedios", "Jennifer Kwan | Kwan", "Kevin Lynch | Lynch", "Robert Nixon | Nixon", "John Munro | Munro", "Paula Newton", "Robert Dynes | Dynes", "Munir Sheikh | Sheikh", "Dhammananda Bhikkhuni", "Michael Ruse | Ruse", "Gary Lautens | Lautens", "Homer Tien | Tien", "Thomas Mason", "Tony Valeri | Valeri", "Nancy Olivieri | Olivieri"],
+      "gem": ["Doug Henning | Henning"]
+    }
+  },
+  {
+    "id": "named-buildings", "text": "Name a person with a McMaster building or space named after them", "note": "Last name is enough.", "set": "open", "optionalWords": [],
+    "sources": ["OpenStreetMap, campus building names, 2026-12-23", "https://housing.mcmaster.ca/building-sitemap.xml"], "reviewed": false,
+    "answers": {
+      "frosh": ["Michael G. DeGroote | DeGroote | Michael DeGroote", "Harry Thode | Thode | H.G. Thode", "Davella Mills | Mills", "Peter George | George", "Mary Keyes | Keyes | Mary E. Keyes"],
+      "keen": ["David Braley | Braley"],
+      "upper": ["John Hodgins | Hodgins", "Charles Burke | Burke", "Ron Joyce | Joyce", "L.R. Wilson | Wilson | Lynton Wilson | Red Wilson", "Lincoln Alexander | Alexander", "Les Prince | Prince", "Gerald Hatch | Hatch", "Arthur Bourns | Bourns"],
+      "super": ["Togo Salmon | Salmon | Edward Togo Salmon", "Ivor Wynne | Wynne", "Kenneth Taylor | Taylor", "Chester New | New", "Harold Innis | Innis", "George Gilmour | Gilmour", "Mike Hedden | Hedden", "Bertrand Russell | Russell", "Howard Whidden | Whidden", "Bates", "McKay", "Matthews", "Edwards"],
+      "tunnel": ["Susan Moulton McMaster | Moulton | Susan Moulton", "Burridge", "Wallingford", "E.T. Clarke | Clarke", "McLean", "William McMaster"],
+      "gem": ["Nina de Villiers | de Villiers"]
+    }
+  },
+  {
+    "id": "marauders-sports", "text": "Name a Marauders varsity sport", "set": "closed", "optionalWords": ["team"],
+    "sources": ["https://en.wikipedia.org/wiki/McMaster_Marauders"], "reviewed": false,
+    "answers": {
+      "frosh": ["Football", "Basketball", "Soccer", "Volleyball"],
+      "keen": ["Rugby"],
+      "upper": ["Swimming | Swim", "Baseball", "Wrestling", "Lacrosse", "Rowing", "Tennis", "Badminton"],
+      "super": ["Water Polo", "Cross Country | XC", "Golf", "Curling", "Squash", "Fencing", "Field Hockey"],
+      "tunnel": ["Figure Skating | Skating", "Fastpitch Softball | Softball | Fastpitch"],
+      "gem": ["Nordic Skiing | Cross-Country Skiing | Nordic Ski"]
+    }
+  },
+  {
+    "id": "alumni-screen", "text": "Name a movie or show with Eugene Levy, Martin Short, Dave Thomas or Ivan Reitman", "note": "Acted in, directed or produced. All four went to Mac.", "set": "open", "optionalWords": [],
+    "sources": ["Written from memory: needs a check against filmographies"], "reviewed": false,
+    "answers": {
+      "frosh": ["Schitt's Creek", "American Pie", "Ghostbusters", "Only Murders in the Building"],
+      "keen": ["SCTV | Second City Television | Second City TV"],
+      "upper": ["Father of the Bride", "Three Amigos", "Best in Show", "Cheaper by the Dozen 2", "Kindergarten Cop", "Twins", "The Santa Clause 3 | The Santa Clause 3: The Escape Clause | Santa Clause 3", "Saturday Night Live | SNL", "Finding Dory", "American Pie 2", "American Wedding", "Ghostbusters II | Ghostbusters 2", "Space Jam", "Bringing Down the House", "Father of the Bride Part II | Father of the Bride 2", "Treasure Planet"],
+      "super": ["Splash", "A Mighty Wind", "Waiting for Guffman", "Meatballs", "Stripes", "Junior", "Strange Brew", "Grace Under Fire", "Innerspace", "Mars Attacks! | Mars Attacks", "Jungle 2 Jungle", "The Spiderwick Chronicles", "Over the Hedge", "The Man", "Up in the Air", "No Strings Attached", "Draft Day", "Evolution", "Six Days Seven Nights | Six Days, Seven Nights", "Dave", "Beethoven", "Old School", "The Reluctant Traveler", "National Lampoon's Animal House | Animal House", "National Lampoon's Vacation | Vacation", "Serendipity", "The Prince of Egypt", "Frankenweenie", "Madagascar 3 | Madagascar 3: Europe's Most Wanted", "Road Trip", "Ghostbusters: Afterlife | Ghostbusters Afterlife", "Arrested Development", "Damages", "The Morning Show", "American Reunion", "Inherent Vice", "The Cat in the Hat Knows a Lot About That!"],
+      "tunnel": ["For Your Consideration", "Club Paradise", "Armed and Dangerous", "Pure Luck", "Clifford", "Captain Ron", "Primetime Glick", "Jiminy Glick in Lalawood", "Heavy Metal", "Legal Eagles", "Fathers' Day", "My Super Ex-Girlfriend", "Rat Race", "Multiplicity", "Cannibal Girls", "Mulaney", "Maya & Marty", "Bob and Doug | Bob & Doug", "Coneheads", "Shivers", "Rabid", "Down to Earth", "Josie and the Pussycats"],
+      "gem": ["Night at the Museum: Battle of the Smithsonian | Night at the Museum 2 | Battle of the Smithsonian"]
+    }
+  },
+  {
+    "id": "oua-rivals", "text": "Name a school McMaster plays against in the OUA", "set": "closed", "optionalWords": ["university"],
+    "sources": ["https://en.wikipedia.org/wiki/Ontario_University_Athletics"], "reviewed": false,
+    "answers": {
+      "frosh": ["Western University | Western | UWO | University of Western Ontario | Mustangs", "Queen's University | Queens | Gaels", "University of Toronto | Toronto | UofT | U of T | Varsity Blues", "University of Waterloo | Waterloo | UW | Warriors"],
+      "keen": ["Wilfrid Laurier University | Laurier | WLU | Golden Hawks"],
+      "upper": ["University of Guelph | Guelph | Gryphons", "Brock University | Brock | Badgers", "York University | York | YorkU | Lions", "University of Ottawa | Ottawa | uOttawa | Gee-Gees", "Carleton University | Carleton | Ravens", "Toronto Metropolitan University | TMU | Ryerson | Toronto Metropolitan | Bold", "University of Windsor | Windsor | Lancers"],
+      "super": ["Trent University | Trent | Excalibur", "Lakehead University | Lakehead | Thunderwolves", "Laurentian University | Laurentian | Voyageurs", "Ontario Tech University | Ontario Tech | UOIT | Ridgebacks"],
+      "tunnel": ["Nipissing University | Nipissing | Lakers", "Royal Military College | RMC | Royal Military College of Canada | Paladins"],
+      "gem": ["Algoma University | Algoma | Thunderbirds"]
+    }
+  },
+  {
+    "id": "presidents-chancellors", "text": "Name a McMaster president or chancellor, past or present", "note": "Last name is enough.", "set": "closed", "optionalWords": [],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_McMaster_University_people", "https://en.wikipedia.org/wiki/McMaster_University"], "reviewed": false,
+    "answers": {
+      "frosh": ["Susan Tighe | Tighe", "David Farrar | Farrar"],
+      "keen": ["Peter George | George"],
+      "upper": ["Patrick Deane | Deane", "Harry Thode | Thode", "Santee Smith | Smith"],
+      "super": ["George Gilmour | Gilmour", "Arthur Bourns | Bourns", "Lynton Wilson | Red Wilson | Wilson", "Suzanne Labarge | Labarge", "Nicholas Brathwaite | Brathwaite", "Howard Whidden | Whidden"],
+      "tunnel": ["Alvin Lee | Lee", "Geraldine Kenney-Wallace | Kenney-Wallace", "Melvin Hawkrigg | Hawkrigg | Mel Hawkrigg", "James H. Taylor | James Taylor | Taylor", "John Panabaker | Panabaker", "Allan Leal | Leal", "Lawrence Pennell | Pennell", "D'Arcy Argue Counsell Martin | D'Arcy Martin | Martin", "Charles Fell | Fell", "Roy Kellock | Kellock", "E. Carey Fox | Carey Fox | Fox", "Alexander McKay | McKay", "Oates Wallace | Wallace | Oates C.S. Wallace", "Theodore Harding Rand | Rand | Theodore Rand", "Malcolm MacVicar | MacVicar"],
+      "gem": ["Abraham Lincoln McCrimmon | McCrimmon"]
+    }
+  },
+  {
+    "id": "famous-faculty", "text": "Name a well-known McMaster professor or researcher", "note": "Past or present. Last name is enough.", "set": "open", "optionalWords": [],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_McMaster_University_people"], "reviewed": false,
+    "answers": {
+      "frosh": ["Harry Thode | Thode", "James Stewart | Stewart", "Bertram Brockhouse | Brockhouse"],
+      "keen": ["Gordon Guyatt | Guyatt"],
+      "upper": ["Dafydd Williams | Dave Williams", "Ronald Gillespie | Gillespie", "Joe Kim", "David Sackett | Sackett", "Henry Giroux | Giroux", "Hendrik Poinar | Poinar", "Gerry Wright | Gerard Wright"],
+      "super": ["David Parnas | Parnas", "Nick Bontis | Bontis", "Richard Bader | Bader", "Paul Corkum | Corkum", "Arthur Bourns | Bourns", "Stuart Phillips", "Ralph Pudritz | Pudritz", "John Evans", "Fraser Mustard | Mustard | James Fraser Mustard", "Stephen Lewis", "Moran Campbell | Campbell", "Salim Yusuf | Yusuf", "Dawn Bowdish | Bowdish", "Laurel Trainor | Trainor"],
+      "tunnel": ["Evelyn Nelson", "Kim Richard Nossal | Kim Nossal | Nossal", "Alan Walker", "John Basmajian | Basmajian", "Jack Hirsh | Hirsh", "Juliet Daniel", "Jamal Deen | M. Jamal Deen | Deen", "John Bandler | Bandler", "Adele Reinhartz | Reinhartz", "Jean Chamberlain Froese | Chamberlain Froese", "Ruth Landes | Landes", "Peter Maitlis | Maitlis", "Edward Togo Salmon | Togo Salmon | Salmon", "John MacGregor | MacGregor", "Janet Ajzenstat | Ajzenstat", "Leslie Shemilt | Shemilt", "Henry Duckworth | Duckworth", "Greg Marshall", "Ethan Vishniac | Vishniac", "Charles Jago | Jago", "Donald Acheson | Acheson", "Paul Rapoport | Rapoport", "Clifford Ford", "Karen Kidd | Kidd"],
+      "gem": ["Sandra Witelson | Witelson"]
+    }
+  }
+]
