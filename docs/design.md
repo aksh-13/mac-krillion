@@ -23,7 +23,7 @@ The dive goes through the campus: lawn, library basement (1,000 m), tunnels (2,5
 
 Tiers: Frosh 10, Too Keen 15, Upper Year 30, Super Senior 60, Tunnel Rat 85, One in a Macrillion 100.
 
-Every dive mixes four topics: campus life, academics, Hamilton, and lore.
+Every dive has three McMaster prompts (campus, academics or lore), two Hamilton and two general. It starts and ends on McMaster. General prompts are things students would argue about at lunch, like energy drinks or fonts, not world capitals.
 
 ## Approaches considered
 

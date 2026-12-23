@@ -3,6 +3,7 @@ import campus from "../../content/prompts/campus.json";
 import academics from "../../content/prompts/academics.json";
 import hamilton from "../../content/prompts/hamilton.json";
 import lore from "../../content/prompts/lore.json";
+import general from "../../content/prompts/general.json";
 import scheduleJson from "../../content/schedule.json";
 import { normalize } from "./match";
 import { ROUNDS, TIERS, type TierId } from "./tiers";
@@ -18,6 +19,8 @@ const promptSchema = z.strictObject({
   set: z.enum(["closed", "open"]),
   /** Trailing words a player may leave off, like "street" or "falls". */
   optionalWords: z.array(z.string()).optional(),
+  /** Real things that are wrong answers but look like right ones, so typo matching must leave them alone. */
+  decoys: z.array(z.string()).optional(),
   sources: z.array(z.string().min(3)).min(1),
   reviewed: z.boolean(),
   answers: z.strictObject({
@@ -35,7 +38,7 @@ const scheduleSchema = z.strictObject({
 });
 
 export type RawPrompt = z.infer<typeof promptSchema>;
-export type Topic = "campus" | "academics" | "hamilton" | "lore";
+export type Topic = "campus" | "academics" | "hamilton" | "lore" | "general";
 export type Answer = { name: string; aliases: string[]; tier: TierId };
 export type Prompt = Omit<RawPrompt, "answers"> & { topic: Topic; answers: Answer[] };
 
@@ -70,6 +73,7 @@ const files: [Topic, unknown[]][] = [
   ["academics", academics],
   ["hamilton", hamilton],
   ["lore", lore],
+  ["general", general],
 ];
 
 export const prompts: Prompt[] = files.flatMap(([topic, list]) => list.map((p) => parsePrompt(p, topic)));

@@ -1,0 +1,351 @@
+[
+  {
+    "id": "radioactive-elements", "text": "Name an element with no stable isotope", "note": "In honour of the campus reactor. Name or symbol.", "set": "closed", "optionalWords": [],
+    "decoys": ["Thulium", "Niobium", "Rhodium", "Titanium", "Tantalum", "Cadmium", "Gadolinium", "Europium", "Erbium", "Iridium", "Osmium", "Terbium", "Ytterbium", "Yttrium", "Neodymium", "Praseodymium", "Samarium", "Holmium", "Lutetium", "Helium", "Germanium", "Gallium", "Ruthenium", "Rhenium", "Rubidium", "Caesium", "Cerium", "Selenium", "Platinum", "Palladium", "Barium", "Strontium", "Sodium", "Calcium", "Potassium", "Magnesium", "Beryllium", "Scandium", "Vanadium", "Chromium", "Zirconium", "Hafnium", "Thallium", "Tellurium", "Indium", "Lithium", "Aluminium", "Lanthanum", "Neon", "Argon", "Krypton", "Xenon", "Boron", "Iodine", "Cobalt", "Copper"],
+    "sources": ["https://en.wikipedia.org/wiki/Stable_nuclide", "https://en.wikipedia.org/wiki/Periodic_table"], "reviewed": false,
+    "answers": {
+      "frosh": ["Uranium | U", "Plutonium | Pu", "Radium | Ra"],
+      "keen": ["Polonium | Po"],
+      "upper": ["Radon | Rn", "Thorium | Th", "Einsteinium | Es", "Americium | Am", "Curium | Cm", "Francium | Fr", "Neptunium | Np", "Californium | Cf"],
+      "super": ["Actinium | Ac", "Astatine | At", "Technetium | Tc", "Berkelium | Bk", "Nobelium | No", "Lawrencium | Lr", "Fermium | Fm", "Mendelevium | Md", "Protactinium | Pa", "Bohrium | Bh", "Oganesson | Og", "Tennessine | Ts"],
+      "tunnel": ["Promethium | Pm", "Rutherfordium | Rf", "Dubnium | Db", "Seaborgium | Sg", "Hassium | Hs", "Meitnerium | Mt", "Darmstadtium | Ds", "Roentgenium | Rg", "Copernicium | Cn", "Nihonium | Nh", "Flerovium | Fl", "Moscovium | Mc", "Livermorium | Lv"],
+      "gem": ["Bismuth | Bi"]
+    }
+  },
+  {
+    "id": "nuclear-countries", "text": "Name a country that has generated nuclear power", "note": "Even if its plants have since closed. Research reactors don't count.", "set": "open", "optionalWords": [],
+    "decoys": ["Australia", "Austria", "Ireland", "Iraq", "North Korea", "Indonesia", "Serbia", "Croatia", "Turkey"],
+    "sources": ["https://en.wikipedia.org/wiki/Nuclear_power_by_country", "https://www.arabnews.com/world/bangladesh-connects-its-first-nuclear-power-plant-to-national-grid-3012480", "List written from general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Canada", "United States | USA | US | America | United States of America", "Russia | Soviet Union | USSR", "France", "Japan"],
+      "keen": ["Ukraine"],
+      "upper": ["China", "Germany", "United Kingdom | UK | Britain | England | Great Britain", "South Korea | Korea", "India", "Spain", "Sweden", "Pakistan", "Iran", "Finland", "Switzerland", "Belgium"],
+      "super": ["Italy", "Mexico", "Brazil", "Argentina", "South Africa", "Netherlands | Holland", "Czech Republic | Czechia | Czechoslovakia", "Hungary", "Romania", "Bulgaria", "Taiwan", "United Arab Emirates | UAE"],
+      "tunnel": ["Slovakia", "Slovenia | Yugoslavia", "Belarus", "Armenia", "Lithuania", "Kazakhstan"],
+      "gem": ["Bangladesh"]
+    }
+  },
+  {
+    "id": "ontario-universities", "text": "Name a university in Ontario", "note": "Colleges don't count.", "set": "closed", "optionalWords": ["university"],
+    "decoys": ["Mohawk", "Sheridan", "Conestoga", "Seneca", "Humber"],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_universities_in_Canada"], "reviewed": false,
+    "answers": {
+      "frosh": ["McMaster | Mac", "University of Toronto | U of T | UofT | Toronto", "Waterloo | UW | University of Waterloo", "Western | UWO | University of Western Ontario | Western Ontario", "Queen's"],
+      "keen": ["Toronto Metropolitan University | TMU | Ryerson | Toronto Metropolitan"],
+      "upper": ["York", "Guelph | University of Guelph", "Ottawa | uOttawa | University of Ottawa", "Carleton", "Brock", "Wilfrid Laurier | Laurier | WLU"],
+      "super": ["Windsor | University of Windsor | UWindsor", "Trent", "Lakehead", "Ontario Tech | UOIT", "OCAD | OCADU | Ontario College of Art and Design", "Laurentian", "Nipissing"],
+      "tunnel": ["Algoma", "Royal Military College | RMC | Royal Military College of Canada", "Redeemer", "Tyndale", "University of Niagara Falls Canada | Niagara Falls | UNF"],
+      "gem": ["Université de Hearst | Hearst | University of Hearst", "Université de l'Ontario français | UOF | Ontario francais"]
+    }
+  },
+  {
+    "id": "energy-drinks", "text": "Name an energy drink", "note": "Any country. Discontinued ones count.", "set": "open", "optionalWords": ["energy", "drink"],
+    "decoys": ["Gatorade", "Powerade"],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_energy_drinks", "a few entries from general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Red Bull | Redbull", "Monster | Monster Energy", "Celsius", "Prime | Prime Energy", "Rockstar"],
+      "keen": ["Guru"],
+      "upper": ["Alani Nu | Alani", "Ghost | Ghost Energy", "C4 | C4 Energy", "Bang | Bang Energy", "5-hour Energy | Five Hour Energy", "Reign", "NOS", "Beaver Buzz", "AMP | AMP Energy | Mountain Dew AMP"],
+      "super": ["G Fuel | GFuel", "Full Throttle", "Burn", "Jolt | Jolt Cola", "V8 Energy | V8", "Relentless", "Lucozade", "Hype | Hype Energy", "Bawls | Bawls Guarana", "Zoa | Zoa Energy", "Kickstart | Mountain Dew Kickstart", "NOCCO", "Mother", "Club-Mate"],
+      "tunnel": ["Lipovitan", "Bacchus | Bacchus-F", "Rip It", "Hell | Hell Energy", "Sting", "Tenzing", "Bucked Up", "Lucky Energy", "Bloom | Bloom Sparkling Energy", "Venom | Venom Energy", "Tab Energy", "Rowdy Energy", "XS Energy", "Enviga", "Juvee", "Uptime", "Power Horse", "Shark Energy", "Emerge", "Red Rooster", "SoBe Adrenaline Rush | SoBe"],
+      "gem": ["Coca-Cola Blāk | Coke Blak"]
+    }
+  },
+  {
+    "id": "instant-noodles", "text": "Name a brand or line of instant noodles", "note": "The dinner of champions.", "set": "open", "optionalWords": ["noodles", "noodle", "ramen", "ramyun"],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_instant_noodle_brands"], "reviewed": false,
+    "answers": {
+      "frosh": ["Mr. Noodles | Mister Noodles", "Ichiban | Sapporo Ichiban", "Shin Ramyun | Shin Ramen | Shin | Shin Black", "Indomie | Mi Goreng", "Buldak | Buldak Bokkeum Myun | Hot Chicken Ramen | Fire Noodles", "Cup Noodles | Cup Noodle"],
+      "keen": ["Neoguri"],
+      "upper": ["Nissin", "Samyang", "Nongshim", "Maruchan", "Maggi", "Top Ramen", "Chapagetti | Jjapaghetti | Chapaghetti", "Mama | Mama Noodles", "Jin Ramen | Jin Ramyun"],
+      "super": ["Demae Ramen | Demae Iccho | Demae Itcho", "Lucky Me | Lucky Me!", "Ottogi", "Wai Wai", "Koka", "Pot Noodle", "Paldo", "Annie Chun's", "Knorr", "Mie Sedaap | Mi Sedaap", "Ansungtangmyun", "Chicken Ramen", "Master Kong | Kang Shi Fu", "A-Sha"],
+      "tunnel": ["Vifon", "Acecook", "Sakura", "Super Noodles", "Prima Taste", "Ching's Secret", "Dosirac", "Uni-President | Tong Yi", "Rollton", "Mamee | Mamee Chef", "Sarimi", "Pop Mie", "Wei Lih"],
+      "gem": ["Science Noodles", "Patanjali | Patanjali Atta Noodles"]
+    }
+  },
+  {
+    "id": "calculator-functions", "text": "Name a function or button on a scientific calculator", "note": "The kind you bring to an exam.", "set": "open", "optionalWords": ["button", "key", "function"],
+    "decoys": ["Secant", "Cosecant", "Cotangent"],
+    "sources": ["general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Add | Plus | Addition", "Sine | Sin", "Cosine | Cos", "Tangent | Tan", "Square Root | Root | Sqrt", "Equals | Enter", "Multiply | Times | Multiplication", "Divide | Division", "Subtract | Minus | Subtraction"],
+      "keen": ["ANS | Answer | Last Answer"],
+      "upper": ["Log | Logarithm", "Ln | Natural Log", "Pi", "Square | Squared | x squared | x^2", "Exponent | Power | To the Power of", "Fraction", "Shift | 2nd | Second", "Clear | AC | All Clear", "Delete | Del | Backspace", "On | Power Button", "Brackets | Parentheses", "Percent | Percentage", "Decimal | Decimal Point", "e | Euler's Number"],
+      "super": ["Factorial | n!", "Mode", "Memory | M+ | Memory Plus", "Recall | RCL", "Store | STO", "Inverse Sine | Arcsin | Arcsine", "Inverse Cosine | Arccos | Arccosine", "Inverse Tangent | Arctan | Arctangent", "Combinations | nCr | Combination", "Permutations | nPr | Permutation", "Cube | Cubed", "Cube Root", "Reciprocal | x inverse | Inverse", "Negative | Plus Minus | Sign Change", "Absolute Value | Abs", "Degrees Radians | DRG | Degrees | Radians | Deg | Rad", "Scientific Notation | EXP | EE"],
+      "tunnel": ["Hyperbolic | Hyp | Sinh | Cosh | Tanh", "S to D | S<=>D | Decimal to Fraction", "Standard Deviation", "Mean | Average", "Gradians | Grad", "Engineering Notation | ENG", "Setup", "Solve", "Table", "Polar | Rectangular", "Sum | Sigma", "Matrix", "Derivative | Integral", "Degrees Minutes Seconds | DMS"],
+      "gem": ["Random | Ran | Random Number | Rand"]
+    }
+  },
+  {
+    "id": "backpack", "text": "Name something in a student's backpack", "note": "Things people really carry to class.", "set": "open", "optionalWords": [],
+    "sources": ["general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Laptop | Computer | MacBook", "Water Bottle | Bottle | Water", "Pens | Pen", "Pencils | Pencil", "Notebook | Notebooks", "Charger | Laptop Charger | Phone Charger | Charging Cable"],
+      "keen": ["iPad | Tablet"],
+      "upper": ["Textbook | Textbooks | Book | Books", "Calculator", "Pencil Case", "Snacks | Snack | Granola Bar | Food", "Headphones | Earbuds | AirPods | Earphones", "Wallet", "Keys", "Phone", "Lunch | Lunch Box | Lunch Bag", "Binder", "Paper | Lined Paper | Loose Leaf", "Highlighter | Highlighters", "Eraser", "Student Card | Student ID | ID", "Umbrella", "Gum"],
+      "super": ["Hand Sanitizer", "Tissues | Kleenex", "Lip Balm | Chapstick | Lip Gloss", "Hoodie | Sweater | Jacket", "Gym Clothes | Running Shoes | Shoes", "Glasses", "Power Bank | Portable Charger", "Mouse | Wireless Mouse", "USB Stick | USB | Flash Drive", "Ruler", "Stylus | Apple Pencil", "Lab Coat", "Safety Goggles | Goggles", "Sticky Notes | Post-its", "Planner | Agenda", "Travel Mug | Thermos | Coffee", "Folder | Folders", "Pads | Tampons | Period Products", "Deodorant | Perfume", "Advil | Tylenol | Painkillers | Medication", "Makeup", "Lab Manual | Courseware"],
+      "tunnel": ["Stapler", "Scissors", "Tape", "White-Out | Correction Tape", "Hair Tie | Hair Ties | Scrunchie", "Adapter | Dongle | USB Hub", "Extension Cord | Power Bar", "Gloves | Toque | Mittens", "Band-Aids | Bandages", "iClicker | Clicker", "Deck of Cards | Cards", "Index Cards | Flash Cards | Flashcards", "Toothbrush", "Lock | Padlock", "Fork | Spoon | Cutlery", "Sunscreen", "Receipts | Receipt", "Pencil Sharpener | Sharpener", "Graph Paper"],
+      "gem": ["Crumbs", "Molecular Model Kit | Model Kit | Molecule Kit | Orgo Kit"]
+    }
+  },
+  {
+    "id": "study-apps", "text": "Name an app or site for notes, studying or getting work done", "set": "open", "optionalWords": ["app"],
+    "decoys": ["Avenue to Learn"],
+    "sources": ["general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Quizlet", "Notion", "Google Docs | Docs | Google Drive", "ChatGPT", "GoodNotes", "OneNote | Microsoft OneNote", "YouTube"],
+      "keen": ["Anki"],
+      "upper": ["Notability", "Khan Academy", "Word | Microsoft Word", "Google Calendar", "Grammarly", "Chegg", "Wolfram Alpha", "Kahoot", "Apple Notes | Notes", "Desmos", "Google Scholar", "Claude", "Gemini", "Discord", "Symbolab", "Spotify"],
+      "super": ["Forest", "Course Hero", "Photomath", "Evernote", "Obsidian", "Knowt", "Todoist", "Trello", "Canva", "Zotero", "QuillBot", "Perplexity", "NotebookLM", "Overleaf", "Studocu", "Microsoft To Do", "PowerPoint", "Google Keep", "Brilliant", "Coursera", "Duolingo", "Mendeley", "Reddit", "Excel"],
+      "tunnel": ["Focusmate", "Pomofocus | Pomodoro", "StudyStream", "RemNote", "Brainscape", "Organic Chemistry Tutor", "Paul's Online Math Notes | Paul's Notes", "Crash Course", "LeetCode", "GeoGebra", "EndNote", "Sci-Hub", "LibGen | Library Genesis | Anna's Archive", "Coda", "Asana", "Otter | Otter.ai", "Speechify", "Bear", "Habitica", "TickTick", "Freedom", "SparkNotes", "Wikipedia"],
+      "gem": ["Study Bunny", "Citation Machine | EasyBib | MyBib"]
+    }
+  },
+  {
+    "id": "grade-12-courses", "text": "Name a Grade 12 course in Ontario", "note": "Name or code, like MHF4U.", "set": "open", "optionalWords": [],
+    "sources": ["Ontario Ministry of Education course codes, from memory: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["English | ENG4U", "Advanced Functions | Adv Functions | MHF4U", "Calculus and Vectors | MCV4U | Calculus | Calc | Calc and Vectors", "Biology | Bio | SBI4U", "Chemistry | Chem | SCH4U", "Physics | SPH4U"],
+      "keen": ["Data Management | MDM4U | Mathematics of Data Management | Data"],
+      "upper": ["World Issues | CGW4U", "Law | Canadian and International Law | CLN4U", "Computer Science | ICS4U", "Challenge and Change | Challenge and Change in Society | HSB4U", "Kinesiology | PSK4U | Introductory Kinesiology", "Accounting | BAT4M | Financial Accounting Principles", "Business Leadership | BOH4M", "Economics | CIA4U | Analysing Current Economic Issues", "French | Core French | FSF4U", "Visual Arts | AVI4M | Art", "World History | CHY4U"],
+      "super": ["International Business | BBB4M", "Philosophy | HZT4U", "Families in Canada | HHS4U", "Nutrition and Health | HFA4U | Nutrition", "Politics | Canadian and International Politics | CPW4U", "Earth and Space Science | SES4U", "Writer's Craft | The Writer's Craft | EWC4U", "Drama | ADA4M", "Music | AMU4M", "Human Development | HHG4M | Human Development Throughout the Lifespan", "College Math | MAP4C | Foundations for College Mathematics", "Math for College Technology | MCT4C", "Phys Ed | Gym | Healthy Active Living | PPL4O", "Science | SNC4M", "College Physics | SPH4C", "College Chemistry | SCH4C", "College English | ENG4C", "Computer Engineering Technology | TEJ4M | Computer Engineering", "French Immersion | FIF4U", "Dance"],
+      "tunnel": ["Literacy Course | OLC4O | Ontario Literacy Course", "Recreation and Leadership | PLF4M | Recreation and Healthy Active Living Leadership", "World Cultures | HSC4M", "Equity and Social Justice | HSE4M", "Canada: History, Identity and Culture | CHI4U", "Studies in Literature | ETS4U", "Fashion | World of Fashion | HNB4M | The World of Fashion", "Technological Design | TDJ4M", "Computer Programming | ICS4C", "Interdisciplinary Studies | IDC4U", "Workplace Math | MEL4E", "Spatial Technologies | CGO4M"],
+      "gem": ["Classical Civilization | LVV4U"]
+    }
+  },
+  {
+    "id": "citation-styles", "text": "Name a citation style", "note": "Letters or full name.", "set": "open", "optionalWords": ["style", "format"],
+    "sources": ["https://en.wikipedia.org/wiki/Citation", "general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["APA | American Psychological Association", "MLA | Modern Language Association", "Chicago"],
+      "keen": ["IEEE"],
+      "upper": ["Harvard", "Vancouver", "Turabian", "AMA | American Medical Association"],
+      "super": ["ACS | American Chemical Society", "CSE | Council of Science Editors", "ASA | American Sociological Association", "McGill Guide | McGill", "APSA | American Political Science Association", "Nature", "ACM | Association for Computing Machinery"],
+      "tunnel": ["OSCOLA", "AIP | American Institute of Physics", "MHRA", "AAA | American Anthropological Association", "ASME", "AMS | American Mathematical Society", "NLM | National Library of Medicine", "SBL | Society of Biblical Literature", "Cell", "Science", "Oxford", "ISO 690", "Elsevier"],
+      "gem": ["Bluebook"]
+    }
+  },
+  {
+    "id": "canadian-universities", "text": "Name a Canadian university outside Ontario", "set": "open", "optionalWords": ["university"],
+    "decoys": ["McMaster", "Waterloo", "Carleton", "Queen's", "Brock"],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_universities_in_Canada", "a few entries from general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["McGill", "UBC | University of British Columbia | British Columbia", "Dalhousie | Dal", "University of Alberta | Alberta | U of A", "University of Calgary | Calgary | UCalgary", "Simon Fraser | SFU"],
+      "keen": ["Concordia"],
+      "upper": ["University of Victoria | UVic | Victoria", "University of Manitoba | Manitoba", "University of Saskatchewan | Saskatchewan | USask", "Memorial | MUN | Memorial University of Newfoundland", "Université de Montréal | Montreal | UdeM", "Laval | Université Laval", "University of New Brunswick | UNB | New Brunswick", "Saint Mary's | St Mary's | SMU", "St. Francis Xavier | StFX | St FX", "Acadia", "Bishop's", "University of Regina | Regina", "University of Winnipeg | Winnipeg", "Mount Allison"],
+      "super": ["University of Prince Edward Island | UPEI | Prince Edward Island | PEI", "UNBC | University of Northern British Columbia | Northern British Columbia", "University of Lethbridge | Lethbridge", "Mount Royal", "MacEwan | Grant MacEwan", "Thompson Rivers | TRU", "Royal Roads", "Sherbrooke | Université de Sherbrooke", "UQAM | Université du Québec à Montréal", "Kwantlen | Kwantlen Polytechnic | KPU", "Emily Carr", "Trinity Western | TWU", "Cape Breton | CBU", "Mount Saint Vincent | MSVU", "St. Thomas | Saint Thomas", "Brandon", "Athabasca", "Vancouver Island University | VIU | Vancouver Island", "HEC Montréal | HEC", "Polytechnique Montréal | Polytechnique"],
+      "tunnel": ["Capilano", "University of the Fraser Valley | UFV | Fraser Valley", "Moncton | Université de Moncton", "University of King's College | Kings College", "NSCAD", "Université Sainte-Anne | Sainte Anne", "Yukon University | Yukon", "First Nations University | First Nations University of Canada", "Saint-Boniface | Université de Saint-Boniface", "Canadian Mennonite", "Ambrose", "The King's University | Kings Edmonton", "École de technologie supérieure | ETS", "TÉLUQ", "UQTR | Trois-Rivières", "UQAC | Chicoutimi", "UQAR | Rimouski", "UQO | Outaouais", "Alberta University of the Arts | AUArts", "Burman"],
+      "gem": ["Quest | Quest University"]
+    }
+  },
+  {
+    "id": "ontario-colleges", "text": "Name a public college in Ontario", "note": "There are 24. Universities don't count.", "set": "closed", "optionalWords": ["college", "polytechnic"],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_colleges_in_Ontario"], "reviewed": false,
+    "answers": {
+      "frosh": ["Mohawk", "Sheridan", "Humber", "Seneca", "George Brown", "Centennial"],
+      "keen": ["Conestoga"],
+      "upper": ["Fanshawe", "Niagara", "Algonquin", "Durham", "Georgian", "St. Lawrence | Saint Lawrence"],
+      "super": ["Fleming | Sir Sandford Fleming", "St. Clair | Saint Clair", "Loyalist", "Lambton", "Cambrian"],
+      "tunnel": ["Canadore", "Confederation", "Northern", "Sault"],
+      "gem": ["Collège Boréal | Boreal", "La Cité | La Cite Collegiale"]
+    }
+  },
+  {
+    "id": "programming-languages", "text": "Name a programming language", "note": "Yes, HTML counts today.", "set": "open", "optionalWords": [],
+    "sources": ["general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Python", "Java", "JavaScript | JS", "C++ | CPP", "C", "HTML | HyperText Markup Language"],
+      "keen": ["Rust"],
+      "upper": ["C# | C sharp", "SQL", "R", "MATLAB", "TypeScript | TS", "Swift", "PHP", "Go | Golang", "Ruby", "Kotlin", "CSS", "Scratch", "Assembly | Assembler", "Haskell", "Bash | Shell"],
+      "super": ["Perl", "Scala", "Julia", "Lua", "Dart", "Fortran", "COBOL", "Lisp | Common Lisp", "Visual Basic | VB | VBA", "Pascal", "Objective-C", "Verilog", "Prolog", "Elixir", "BASIC", "PowerShell", "Turing", "VHDL", "Clojure", "OCaml", "F# | F sharp"],
+      "tunnel": ["Erlang", "Racket", "Scheme", "Ada", "Zig", "Groovy", "Delphi", "Smalltalk", "ALGOL", "Elm", "APL", "Solidity", "SAS", "Simula", "Logo", "ActionScript", "Tcl", "Forth", "Nim", "Crystal", "Agda", "Coq | Rocq", "ABAP", "GDScript", "Mojo", "Processing", "Scilab"],
+      "gem": ["Brainfuck | Brainf***", "LOLCODE"]
+    }
+  },
+  {
+    "id": "tims-menu", "text": "Name something you can order at Tim Hortons", "note": "Now or on a past menu.", "set": "open", "optionalWords": [],
+    "sources": ["https://en.wikipedia.org/wiki/Tim_Hortons", "general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Double Double | Coffee | Original Blend", "Timbits | Timbit", "Iced Capp | Ice Capp | Iced Cappuccino | Ice Cap", "Donut | Doughnut | Donuts", "Bagel | Bagel with Cream Cheese | Bagels"],
+      "keen": ["French Vanilla"],
+      "upper": ["Farmer's Wrap | Breakfast Wrap", "Breakfast Sandwich | Bagel BELT | BELT | Egg Sandwich", "Hot Chocolate", "Muffin | Muffins", "Tea | Steeped Tea", "Croissant", "Hash Brown | Hash Browns", "Boston Cream", "Iced Coffee", "Honey Cruller", "Cookie | Cookies", "Apple Fritter", "Latte | Iced Latte", "Honey Dip", "Chili", "Soup | Chicken Noodle Soup", "Quencher | Quenchers | Lemonade"],
+      "super": ["Old Fashioned | Old Fashioned Plain | Sour Cream Glazed", "Chocolate Dip", "Double Chocolate", "Vanilla Dip", "Cold Brew", "Grilled Cheese", "Wrap | Chicken Wrap | Loaded Wrap", "Loaded Bowl | Bowl | Power Bowl", "Flatbread Pizza | Pizza | Flatbread", "Cappuccino", "Espresso | Americano", "Dark Roast", "Decaf", "Mocha", "Tea Biscuit | Biscuit", "Maple Dip", "Chocolate Glazed", "Green Tea", "Turkey Bacon Club | Turkey Sandwich"],
+      "tunnel": ["Oatmeal", "Chai Latte | Chai", "London Fog", "Yogurt | Yogurt Parfait", "Potato Wedges", "Mac and Cheese", "Danish | Cherry Danish", "Cinnamon Roll | Cinnamon Bun", "Walnut Crunch", "Milk | Chocolate Milk", "Apple Juice | Orange Juice | Juice", "Smile Cookie"],
+      "gem": ["Dutchie"]
+    }
+  },
+  {
+    "id": "fast-food", "text": "Name a fast food or takeout chain with stores in Canada", "note": "Counter service. Sit-down restaurants don't count.", "set": "open", "optionalWords": [],
+    "decoys": ["Boston Pizza", "Swiss Chalet", "Montana's", "Kelseys", "Jack Astor's"],
+    "sources": ["general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["McDonald's | McDicks | Mcds", "Tim Hortons | Tims", "Subway", "Wendy's", "Burger King | BK", "A&W", "KFC | Kentucky Fried Chicken", "Popeyes"],
+      "keen": ["Harvey's"],
+      "upper": ["Pizza Pizza", "Domino's", "Pizza Hut", "Little Caesars", "Dairy Queen | DQ", "Taco Bell", "Chipotle", "Mary Brown's | Mary Browns Chicken", "Osmow's", "Five Guys | 5 Guys", "Mucho Burrito", "Pita Pit", "Chick-fil-A", "Jollibee", "New York Fries", "Starbucks", "Booster Juice", "Pizza Nova", "Firehouse Subs", "Dave's Hot Chicken"],
+      "super": ["Mr. Sub | Mister Sub", "Quesada", "Freshii", "Barburrito", "Thai Express", "Papa John's", "Church's Chicken | Church's Texas Chicken | Churchs", "Wingstop", "Arby's", "Villa Madina", "Manchu Wok", "Lazeez | Lazeez Shawarma", "Fat Bastard Burrito", "Panago", "Shake Shack", "Panda Express", "Edo Japan", "Teriyaki Experience", "Quiznos", "Cinnabon", "Krispy Kreme", "Jugo Juice", "South St. Burger | South Street Burger", "The Burger's Priest | Burgers Priest", "Gino's Pizza", "Second Cup", "Country Style", "Nando's"],
+      "tunnel": ["Triple O's", "Extreme Pita", "Hero Burgers | Hero Certified Burgers", "Taco Time", "Double Double Pizza | Double Double Pizza & Chicken", "241 Pizza", "Robin's Donuts | Robins", "Shawarma Royale", "Jimmy the Greek", "Basil Box", "Auntie Anne's", "Orange Julius", "Baskin-Robbins", "Pizzaville", "Dixie Lee", "Opa! | Opa of Greece", "Valentine", "Bento Sushi", "BeaverTails | Beaver Tails", "Coco Fresh Tea | CoCo"],
+      "gem": ["Lick's | Licks Homeburgers"]
+    }
+  },
+  {
+    "id": "pizza-toppings", "text": "Name a pizza topping", "note": "Cheese counts. So does pineapple.", "set": "open", "optionalWords": [],
+    "sources": ["general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Pepperoni", "Cheese | Mozzarella | Extra Cheese", "Mushrooms | Mushroom", "Pineapple", "Bacon", "Sausage | Italian Sausage", "Peppers | Green Peppers | Bell Peppers | Green Pepper"],
+      "keen": ["Hot Honey | Honey"],
+      "upper": ["Ham", "Onions | Onion | Red Onion", "Olives | Black Olives | Green Olives | Olive", "Chicken | Grilled Chicken", "Jalapeños | Jalapeno", "Tomatoes | Tomato | Tomato Sauce | Sauce", "Spinach", "Ground Beef | Beef", "Basil", "Hot Peppers | Banana Peppers", "Feta"],
+      "super": ["Prosciutto", "Garlic | Roasted Garlic", "Anchovies | Anchovy", "Arugula", "Salami", "Roasted Red Peppers | Red Peppers", "Sun-Dried Tomatoes", "Artichokes | Artichoke", "Parmesan", "Goat Cheese", "Pesto", "Broccoli", "Buffalo Chicken", "Donair | Gyro", "Ricotta", "BBQ Chicken", "Steak", "Shrimp", "Corn", "Chorizo", "Meatballs | Meatball", "Bocconcini | Burrata", "Caramelized Onions"],
+      "tunnel": ["Capers", "Eggplant", "Zucchini", "Capicola | Capocollo", "Soppressata", "Nduja", "Potato | Potatoes", "Egg | Fried Egg", "Pear", "Figs | Fig", "Paneer", "Tuna", "Cheddar", "Blue Cheese | Gorgonzola", "Dill Pickles | Pickles", "Truffle Oil | Truffle", "Oregano", "Kale", "Mussels | Clams", "Butter Chicken", "Pancetta", "Smoked Salmon | Salmon", "Provolone", "Avocado"],
+      "gem": ["Mac and Cheese | Macaroni"]
+    }
+  },
+  {
+    "id": "bubble-tea", "text": "Name a bubble tea flavour or topping", "set": "open", "optionalWords": ["tea", "flavour", "slush", "milk"],
+    "sources": ["general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Tapioca Pearls | Tapioca | Pearls | Boba | Bubbles", "Taro", "Brown Sugar | Tiger Sugar | Brown Sugar Boba | Tiger Milk", "Matcha | Matcha Latte", "Mango", "Milk Tea | Classic Milk Tea | Original | Black Milk Tea"],
+      "keen": ["Cheese Foam | Milk Foam | Cheese | Salted Cheese"],
+      "upper": ["Strawberry", "Honeydew", "Thai Tea | Thai", "Jasmine | Jasmine Green Tea | Jasmine Tea", "Oolong", "Lychee", "Passion Fruit", "Grass Jelly", "Popping Boba | Bursting Boba", "Coconut Jelly", "Lychee Jelly", "Peach", "Chocolate", "Pudding | Egg Pudding | Custard"],
+      "super": ["Red Bean", "Aloe Vera | Aloe", "Wintermelon | Winter Melon", "Lemon", "Green Apple | Apple", "Oreo | Cookies and Cream", "Coffee", "Earl Grey", "Coconut", "Grapefruit", "Almond", "Honey", "Crystal Boba | White Pearls | Agar Boba", "Kiwi", "Watermelon", "Banana", "Hokkaido", "Rose", "Vanilla", "Blueberry", "Pineapple", "Black Sugar", "Hojicha", "Caramel"],
+      "tunnel": ["Sago", "Okinawa", "Yakult", "Taro Balls", "Coffee Jelly", "Avocado", "Kumquat", "Papaya", "Sesame | Black Sesame", "Ube", "Lavender", "Durian", "Roasted Barley | Barley", "Osmanthus", "Crème Brûlée", "Dragon Fruit", "Buckwheat", "Mung Bean", "Tieguanyin", "Dirty Chai | Chai", "Rainbow Jelly", "Cantaloupe", "Ginger"],
+      "gem": ["Hong Kong Milk Tea | Yuenyeung | Yin Yang"]
+    }
+  },
+  {
+    "id": "fonts", "text": "Name a font", "set": "open", "optionalWords": [],
+    "sources": ["general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Times New Roman | Times", "Arial", "Calibri", "Comic Sans | Comic Sans MS", "Helvetica"],
+      "keen": ["Wingdings | Webdings"],
+      "upper": ["Papyrus", "Cambria", "Georgia", "Verdana", "Roboto", "Courier | Courier New", "Garamond", "Impact", "Open Sans", "Century Gothic", "Montserrat", "Lato", "Futura", "Aptos", "Tahoma", "Trebuchet | Trebuchet MS"],
+      "super": ["Poppins", "Inter", "Lobster", "Consolas", "Baskerville", "Bebas Neue | Bebas", "Raleway", "Palatino", "Brush Script", "Playfair Display | Playfair", "Oswald", "Bookman | Bookman Old Style", "Rockwell", "Gill Sans", "Proxima Nova", "San Francisco | SF Pro", "Computer Modern | Latin Modern", "Book Antiqua", "Copperplate", "Old English | Old English Text", "Segoe | Segoe UI", "Candara", "Corbel", "Constantia", "Century Schoolbook", "Didot", "Bodoni", "Nunito", "Pacifico", "Monaco", "Menlo", "Franklin Gothic", "Lucida | Lucida Sans", "Noto Sans | Noto", "Source Sans", "Merriweather", "OpenDyslexic | Open Dyslexic"],
+      "tunnel": ["Barlow", "Avenir", "Optima", "Caslon", "Frutiger", "Univers", "Ubuntu", "Fira Code | Fira Sans", "JetBrains Mono", "Jokerman", "Chiller", "Curlz | Curlz MT", "Algerian", "Bauhaus", "Stencil", "Work Sans", "Perpetua", "Goudy | Goudy Old Style", "Haettenschweiler", "Gotham", "Akzidenz Grotesk", "Cooper Black", "Ebrima", "Freestyle Script", "Ravie", "DM Sans", "PT Sans", "Quicksand", "Bahnschrift", "Sylfaen", "Space Grotesk", "Clarendon", "Trajan", "Atkinson Hyperlegible", "Kristen ITC", "Edwardian Script", "Harrington", "Magneto", "Zapfino"],
+      "gem": ["Highway Gothic", "Dingbats | Zapf Dingbats"]
+    }
+  },
+  {
+    "id": "greek-letters", "text": "Name a Greek letter", "note": "There are 24.", "set": "closed", "optionalWords": [],
+    "decoys": ["Koppa"],
+    "sources": ["https://en.wikipedia.org/wiki/Greek_alphabet"], "reviewed": false,
+    "answers": {
+      "frosh": ["Alpha", "Beta", "Pi", "Delta", "Omega", "Sigma"],
+      "keen": ["Lambda"],
+      "upper": ["Gamma", "Theta", "Epsilon", "Mu", "Phi", "Zeta"],
+      "super": ["Rho", "Psi", "Eta", "Tau", "Kappa", "Chi"],
+      "tunnel": ["Iota", "Nu", "Xi"],
+      "gem": ["Omicron", "Upsilon"]
+    }
+  },
+  {
+    "id": "amino-acids", "text": "Name an amino acid", "note": "The ones in proteins. Three-letter codes work.", "set": "closed", "optionalWords": [],
+    "decoys": ["Adenine"],
+    "sources": ["https://en.wikipedia.org/wiki/Proteinogenic_amino_acid"], "reviewed": false,
+    "answers": {
+      "frosh": ["Tryptophan | Trp", "Lysine | Lys", "Glycine | Gly", "Leucine | Leu"],
+      "keen": ["Methionine | Met"],
+      "upper": ["Alanine | Ala", "Valine | Val", "Glutamine | Gln", "Serine | Ser", "Proline | Pro", "Cysteine | Cys"],
+      "super": ["Tyrosine | Tyr", "Arginine | Arg", "Histidine | His", "Phenylalanine | Phe", "Isoleucine | Ile"],
+      "tunnel": ["Threonine | Thr", "Glutamic Acid | Glutamate | Glu", "Aspartic Acid | Aspartate | Asp", "Asparagine | Asn"],
+      "gem": ["Selenocysteine | Sec", "Pyrrolysine | Pyl"]
+    }
+  },
+  {
+    "id": "stats-terms", "text": "Name a statistical test or probability distribution", "set": "open", "optionalWords": ["distribution", "test"],
+    "sources": ["general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["T-Test | Student's t-test | T Test", "Normal Distribution | Normal | Bell Curve | Gaussian", "ANOVA | Analysis of Variance", "Chi-Square | Chi Squared | Chi Square Test"],
+      "keen": ["Poisson | Poisson Distribution"],
+      "upper": ["Binomial | Binomial Distribution", "Z-Test | Z Test", "Uniform | Uniform Distribution", "Linear Regression | Regression", "Exponential | Exponential Distribution", "Correlation | Pearson | Pearson Correlation", "F-Test | F Test", "Paired T-Test", "T Distribution | Student's t", "Two-Way ANOVA", "Geometric | Geometric Distribution"],
+      "super": ["Mann-Whitney | Mann-Whitney U | Wilcoxon Rank Sum", "Fisher's Exact | Fisher's Exact Test", "Bernoulli", "Hypergeometric", "Logistic Regression", "Kruskal-Wallis", "Wilcoxon | Wilcoxon Signed-Rank", "Gamma", "Beta", "Tukey | Tukey's HSD", "Shapiro-Wilk", "Negative Binomial", "Log-Normal | Lognormal", "Spearman | Spearman's Rank", "Multinomial", "ANCOVA", "MANOVA", "F Distribution", "Repeated Measures ANOVA", "Kolmogorov-Smirnov | KS Test", "Log-Rank | Log Rank"],
+      "tunnel": ["Bonferroni", "Levene's Test | Levene", "Bartlett's Test | Bartlett", "Weibull", "Cauchy", "Pareto", "Dirichlet", "McNemar | McNemar's Test", "Friedman | Friedman Test", "Sign Test", "Kendall's Tau | Kendall", "Rayleigh", "Laplace", "Welch's T-Test | Welch", "Durbin-Watson", "Permutation Test", "Dunnett | Dunnett's Test", "Cochran's Q", "Gumbel", "Triangular", "Cox Regression | Cox | Proportional Hazards", "Likelihood Ratio | Likelihood Ratio Test", "Anderson-Darling", "Breusch-Pagan", "Wald Test | Wald", "Scheffé"],
+      "gem": ["Benford's Law | Benford", "Zipf | Zipf's Law"]
+    }
+  },
+  {
+    "id": "bones", "text": "Name a bone in the human body", "set": "open", "optionalWords": ["bone", "bones"],
+    "decoys": ["Trapezius", "Cochlea", "Meniscus"],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_bones_of_the_human_skeleton"], "reviewed": false,
+    "answers": {
+      "frosh": ["Skull | Cranium", "Femur | Thigh Bone", "Rib | Ribs | Rib Cage", "Spine | Vertebra | Vertebrae | Backbone", "Humerus | Funny Bone", "Kneecap | Patella"],
+      "keen": ["Tibia | Shin Bone | Shin"],
+      "upper": ["Fibula", "Radius", "Ulna", "Clavicle | Collarbone", "Scapula | Shoulder Blade", "Sternum | Breastbone", "Pelvis | Hip Bone | Hip", "Mandible | Jaw | Jawbone", "Tailbone | Coccyx", "Phalanges | Phalanx | Finger Bones | Toe Bones"],
+      "super": ["Sacrum", "Metacarpal | Metacarpals", "Metatarsal | Metatarsals", "Heel | Calcaneus | Heel Bone", "Talus | Ankle Bone", "Maxilla", "Stapes | Stirrup", "Incus | Anvil", "Malleus | Hammer", "Zygomatic | Cheekbone", "Nasal | Nasal Bone", "Atlas", "Axis", "Frontal", "Temporal", "Parietal", "Occipital", "Scaphoid", "Ilium", "Carpals | Carpal", "Tarsals | Tarsal"],
+      "tunnel": ["Ischium", "Pubis | Pubic Bone", "Hyoid", "Sphenoid", "Ethmoid", "Vomer", "Lacrimal", "Palatine", "Lunate", "Triquetrum | Triquetral", "Pisiform", "Trapezium", "Trapezoid", "Capitate", "Navicular", "Cuboid", "Cuneiform", "Inferior Nasal Concha | Nasal Concha | Turbinate"],
+      "gem": ["Hamate", "Sesamoid | Fabella"]
+    }
+  },
+  {
+    "id": "eponymous-units", "text": "Name a unit of measurement named after a person", "set": "open", "optionalWords": [],
+    "decoys": ["Mole", "Candela", "Lux", "Metre", "Katal"],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_scientists_whose_names_are_used_as_units", "a few entries from general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Newton", "Joule", "Watt", "Celsius | Degrees Celsius", "Volt", "Kelvin", "Fahrenheit | Degrees Fahrenheit"],
+      "keen": ["Tesla"],
+      "upper": ["Pascal", "Hertz", "Amp | Amps | Ampere", "Ohm | Ohms", "Coulomb", "Farad"],
+      "super": ["Henry", "Weber", "Becquerel", "Decibel | Bel", "Curie", "Siemens", "Mach", "Angstrom", "Sievert", "Dalton"],
+      "tunnel": ["Gray", "Gauss", "Roentgen | Rontgen", "Torr", "Rankine", "Baud", "Poise", "Maxwell", "Oersted", "Debye", "Rutherford", "Stokes", "Svedberg", "Dobson | Dobson Unit", "Jansky", "Neper", "Réaumur", "Gilbert", "Erlang", "Gal | Galileo", "Einstein", "Fermi"],
+      "gem": ["Scoville | Scoville Heat Unit"]
+    }
+  },
+  {
+    "id": "logical-fallacies", "text": "Name a logical fallacy", "set": "open", "optionalWords": ["fallacy"],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_fallacies", "a few entries from general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Straw Man | Strawman", "Ad Hominem | Personal Attack", "Slippery Slope", "Circular Reasoning | Circular Argument"],
+      "keen": ["Red Herring"],
+      "upper": ["Bandwagon | Ad Populum | Appeal to Popularity", "False Dichotomy | False Dilemma | False Choice | Black and White", "Appeal to Authority", "Hasty Generalization | Overgeneralization", "Appeal to Emotion | Appeal to Pity | Appeal to Fear", "Post Hoc | Post Hoc Ergo Propter Hoc | False Cause", "Correlation Is Not Causation | Correlation Implies Causation | Cum Hoc", "Begging the Question", "Sunk Cost | Sunk Cost Fallacy"],
+      "super": ["Gambler's Fallacy", "No True Scotsman", "Whataboutism | Tu Quoque | Appeal to Hypocrisy", "Cherry Picking", "Appeal to Nature | Naturalistic Fallacy", "Appeal to Tradition", "Appeal to Ignorance | Argument from Ignorance", "False Equivalence", "Loaded Question", "Moving the Goalposts", "Non Sequitur", "Burden of Proof", "Anecdotal | Anecdotal Evidence", "False Analogy | Weak Analogy", "Equivocation"],
+      "tunnel": ["Motte and Bailey", "Texas Sharpshooter", "Guilt by Association", "Affirming the Consequent", "Denying the Antecedent", "Genetic Fallacy", "Fallacy of Composition | Composition", "Fallacy of Division | Division", "Poisoning the Well", "Middle Ground | Argument to Moderation", "Special Pleading", "Base Rate Fallacy | Base Rate Neglect | Base Rate", "Nirvana Fallacy | Perfect Solution", "Fallacy Fallacy", "Appeal to Novelty", "Undistributed Middle", "Hot Hand", "Conjunction Fallacy", "Prosecutor's Fallacy", "Gish Gallop", "Kettle Logic", "Ecological Fallacy", "Appeal to Force"],
+      "gem": ["Reductio ad Hitlerum | Godwin's Law"]
+    }
+  },
+  {
+    "id": "board-games", "text": "Name a board game", "note": "Tabletop classics count, even without a board.", "set": "open", "optionalWords": [],
+    "sources": ["general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Monopoly", "Chess", "Scrabble", "Clue | Cluedo", "Checkers | Draughts", "Snakes and Ladders | Chutes and Ladders", "Catan | Settlers of Catan", "Sorry! | Sorry", "The Game of Life | Life"],
+      "keen": ["Codenames"],
+      "upper": ["Risk", "Battleship", "Ticket to Ride", "Connect Four | Connect 4", "Trivial Pursuit", "Candy Land", "Trouble", "Jenga", "Pictionary", "Guess Who", "Backgammon", "Operation", "Mouse Trap", "Cranium", "Scattergories", "Hungry Hungry Hippos", "Boggle", "Balderdash", "Dungeons and Dragons | D&D | DnD", "Taboo"],
+      "super": ["Pandemic", "Betrayal at House on the Hill | Betrayal", "Go", "Carcassonne", "Azul", "Wingspan", "Splendor", "Stratego", "Dominion", "7 Wonders | Seven Wonders", "Axis and Allies", "Othello | Reversi", "Mastermind", "Blokus", "Yahtzee", "Gloomhaven", "Secret Hitler", "Dixit", "Parcheesi | Ludo", "Mancala", "Terraforming Mars", "Diplomacy", "Aggravation", "Rummikub", "Crokinole", "Chinese Checkers", "Mahjong", "Qwirkle", "Small World", "Bananagrams", "King of Tokyo", "Avalon | The Resistance", "Sequence", "Wavelength"],
+      "tunnel": ["Root", "Scythe", "Agricola", "Puerto Rico", "Power Grid", "Arkham Horror", "Cascadia", "Everdell", "Twilight Imperium", "Dune", "Spirit Island", "Hive", "Patchwork", "Brass | Brass Birmingham", "Shogi", "Xiangqi", "Munchkin", "Ra", "Tsuro", "Tigris and Euphrates", "Abalone", "Quoridor", "Forbidden Island", "Camel Up", "Santorini", "Sagrada", "Concordia", "Lords of Waterdeep", "Mysterium", "Photosynthesis", "Quacks of Quedlinburg | Quacks", "Twister", "Pente", "Nine Men's Morris"],
+      "gem": ["Royal Game of Ur | Ur", "Senet"]
+    }
+  },
+  {
+    "id": "social-apps", "text": "Name a social media, messaging or dating app", "note": "Dead ones count.", "set": "open", "optionalWords": [],
+    "decoys": ["Google"],
+    "sources": ["general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Instagram | Insta | IG", "TikTok", "Snapchat | Snap", "Facebook", "Twitter | X", "WhatsApp", "YouTube"],
+      "keen": ["BeReal"],
+      "upper": ["Discord", "Reddit", "LinkedIn", "Messenger | Facebook Messenger", "Pinterest", "Tinder", "Hinge", "Bumble", "WeChat", "Telegram", "Threads", "iMessage | Messages", "Twitch", "Tumblr", "Strava", "FaceTime", "Slack"],
+      "super": ["Bluesky", "Signal", "Letterboxd", "Grindr", "Skype", "GroupMe", "KakaoTalk", "Line", "Vine", "MySpace", "Xiaohongshu | RedNote | Little Red Book", "Weibo", "Lemon8", "Locket", "Clubhouse", "Yik Yak", "Viber", "Microsoft Teams | Teams", "Goodreads", "OkCupid", "Coffee Meets Bagel", "Quora", "Mastodon", "MSN Messenger | MSN", "BBM | BlackBerry Messenger", "Fizz", "Kik", "Nextdoor", "Douyin", "QQ"],
+      "tunnel": ["Friendster", "Google Plus", "Periscope", "Musical.ly", "Houseparty", "Omegle", "Nexopia", "Truth Social", "Gas", "Marco Polo", "Zalo", "Raya", "Feeld", "HER", "Muzz | Muzmatch", "Dil Mil", "VSCO", "ICQ", "AIM | AOL Instant Messenger", "Plenty of Fish | POF", "Match | Match.com", "eHarmony", "VK", "Bebo", "Meetup", "Partiful", "Beli", "Ask.fm", "Flickr", "Patreon"],
+      "gem": ["Club Penguin", "Neopets"]
+    }
+  },
+  {
+    "id": "excel-functions", "text": "Name an Excel or Google Sheets function", "note": "The formula name, like SUM.", "set": "open", "optionalWords": ["function", "formula"],
+    "sources": ["https://support.microsoft.com/en-us/office/excel-functions-alphabetical", "general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["SUM", "AVERAGE | AVG", "MAX", "MIN", "COUNT", "IF"],
+      "keen": ["VLOOKUP | V Lookup"],
+      "upper": ["XLOOKUP | X Lookup", "COUNTIF", "SUMIF", "ROUND", "INDEX", "MATCH", "AND", "OR", "MEDIAN", "STDEV | Standard Deviation | STDEV.S", "CONCATENATE | CONCAT", "TODAY", "HLOOKUP | H Lookup", "COUNTA", "SQRT", "IFERROR"],
+      "super": ["SUMIFS", "COUNTIFS", "AVERAGEIF", "RAND", "RANDBETWEEN", "LEFT", "RIGHT", "MID", "LEN", "TRIM", "NOW", "DATE", "POWER", "ABS", "MODE", "NOT", "FILTER", "UNIQUE", "SORT", "PMT", "NPV", "IRR", "UPPER", "LOWER", "SUBTOTAL", "SUMPRODUCT", "TRANSPOSE", "TEXT", "LOG", "LN", "PI", "PRODUCT", "MOD", "ROUNDUP", "ROUNDDOWN", "SLOPE", "INTERCEPT", "CORREL", "VAR", "SUBSTITUTE", "OFFSET", "INDIRECT", "CHOOSE", "IFS", "EXP", "LARGE", "SMALL", "RANK"],
+      "tunnel": ["LAMBDA", "LET", "SWITCH", "XOR", "PROPER", "FIND", "SEARCH", "REPLACE", "TEXTJOIN", "SPLIT | TEXTSPLIT", "QUERY", "IMPORTRANGE", "GOOGLEFINANCE", "SPARKLINE", "FACT", "COMBIN", "PERMUT", "NORMDIST", "TTEST | T.TEST", "LINEST", "FORECAST", "WEEKDAY", "NETWORKDAYS", "EOMONTH", "DATEDIF", "YEAR", "MONTH", "HOUR", "ISBLANK", "CEILING", "FLOOR", "SIN", "COS", "TAN", "SEQUENCE", "PERCENTILE", "QUARTILE", "COUNTBLANK", "FV", "PV", "HYPERLINK", "CHAR", "MMULT", "GCD", "LCM", "RSQ", "AVERAGEIFS", "GOOGLETRANSLATE", "ARRAYFORMULA"],
+      "gem": ["ROMAN", "BAHTTEXT"]
+    }
+  },
+  {
+    "id": "shakespeare", "text": "Name a Shakespeare play", "note": "Parts 1, 2 and 3 count as one play.", "set": "closed", "optionalWords": [],
+    "sources": ["https://en.wikipedia.org/wiki/Shakespeare%27s_plays"], "reviewed": false,
+    "answers": {
+      "frosh": ["Romeo and Juliet", "Hamlet", "Macbeth | The Scottish Play", "A Midsummer Night's Dream | Midsummer Night's Dream"],
+      "keen": ["Twelfth Night"],
+      "upper": ["Othello", "King Lear | Lear", "Julius Caesar", "The Merchant of Venice", "Much Ado About Nothing | Much Ado", "The Tempest | Tempest", "The Taming of the Shrew | Taming of the Shrew"],
+      "super": ["As You Like It", "Richard III | Richard 3 | Richard the Third", "Henry V | Henry 5 | Henry the Fifth", "Antony and Cleopatra", "The Winter's Tale", "The Comedy of Errors", "Richard II | Richard 2 | Richard the Second", "The Merry Wives of Windsor | Merry Wives", "All's Well That Ends Well", "Measure for Measure"],
+      "tunnel": ["Coriolanus", "Titus Andronicus", "Love's Labour's Lost", "The Two Gentlemen of Verona | Two Gentlemen", "Henry IV | Henry IV Part 1 | Henry IV Part 2 | Henry 4 | Henry the Fourth", "Henry VI | Henry VI Part 1 | Henry VI Part 2 | Henry VI Part 3 | Henry 6 | Henry the Sixth", "Henry VIII | Henry 8 | Henry the Eighth", "King John", "Troilus and Cressida", "Timon of Athens", "Cymbeline", "Edward III | Edward 3"],
+      "gem": ["Pericles | Pericles, Prince of Tyre", "The Two Noble Kinsmen | Two Noble Kinsmen"]
+    }
+  }
+]

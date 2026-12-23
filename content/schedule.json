@@ -1,9 +1,19 @@
 {
   "epoch": "2026-12-23",
   "dives": [
-    ["residences", "waterfalls", "alumni", "subject-codes", "campus-food", "named-buildings", "westdale-streets"],
-    ["campus-buildings", "marauders-sports", "off-campus-food", "engineering-programs", "msu-services", "alumni-screen", "neighbourhoods"],
-    ["campus-software", "hamilton-landmarks", "health-programs", "oua-rivals", "msu-clubs", "bus-routes", "famous-faculty"],
-    ["building-codes", "languages", "cootes-animals", "presidents-chancellors", "arts-majors", "research-centres", "science-majors"]
+    ["residences", "waterfalls", "energy-drinks", "alumni", "citation-styles", "westdale-streets", "subject-codes"],
+    ["campus-food", "hamilton-parks", "calculator-functions", "marauders-sports", "ontario-universities", "ticats", "computer-courses"],
+    ["campus-buildings", "bus-routes", "fast-food", "psych-courses", "radioactive-elements", "hamilton-hockey", "presidents-chancellors"],
+    ["msu-services", "off-campus-food", "programming-languages", "alumni-screen", "logical-fallacies", "hamilton-museums", "first-year-courses"],
+    ["campus-software", "neighbourhoods", "pizza-toppings", "oua-rivals", "greek-letters", "arkells-songs", "history-courses"],
+    ["engineering-programs", "hamilton-malls", "backpack", "mac-athletes", "amino-acids", "hamilton-mayors", "languages"],
+    ["study-spots", "hamilton-cafes", "social-apps", "health-programs", "eponymous-units", "filmed-in-hamilton", "named-buildings"],
+    ["msu-clubs", "downtown-streets", "tims-menu", "science-majors", "shakespeare", "mountain-ways", "famous-faculty"],
+    ["campus-rec", "gtha", "fonts", "commerce-courses", "nuclear-countries", "cootes-animals", "building-codes"],
+    ["arts-majors", "hamilton-festivals", "instant-noodles", "eng-teams", "excel-functions", "hamilton-musicians", "grad-programs"],
+    ["degrees", "go-stations", "board-games", "oua-nicknames", "stats-terms", "hamilton-libraries", "mac-politicians"],
+    ["acronyms", "hamilton-landmarks", "study-apps", "second-year-courses", "bones", "james-north", "museum-artists"],
+    ["minors", "mountain-streets", "bubble-tea", "campus-roads", "ontario-colleges", "famous-hamiltonians", "eng-courses"],
+    ["math-topics", "hamilton-teams", "canadian-universities", "research-centres", "grade-12-courses", "high-schools", "russell-books"]
   ]
 }

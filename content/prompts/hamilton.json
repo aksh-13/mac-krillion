@@ -12,8 +12,8 @@
     }
   },
   {
-    "id": "westdale-streets", "text": "Name a street in Westdale or Ainslie Wood", "note": "Student-house territory.", "set": "open",
-    "optionalWords": ["street", "st", "avenue", "ave", "road", "rd", "crescent", "cres", "drive", "dr", "boulevard", "blvd", "place", "pl", "court", "north", "south", "west", "n", "s", "w"],
+    "id": "westdale-streets", "text": "Name a street in Westdale or Ainslie Wood", "note": "Student-house territory.", "set": "open", "optionalWords": ["street", "st", "avenue", "ave", "road", "rd", "crescent", "cres", "drive", "dr", "boulevard", "blvd", "place", "pl", "court", "north", "south", "west", "n", "s", "w"],
+    "decoys": ["Caroline Street", "Park Street", "Bold Street", "Pearl Street", "Peel Street", "Bay Street", "Barton Street", "Emerald Street", "Forest Avenue", "Markland Street", "Pine Street", "Spring Street", "West Avenue"],
     "sources": ["OpenStreetMap, street names around campus, 2026-12-23"], "reviewed": false,
     "answers": {
       "frosh": ["Main Street West", "King Street West", "Sterling Street", "Emerson Street"],
@@ -42,7 +42,7 @@
     "answers": {
       "frosh": ["Westdale", "Dundas", "Ancaster", "Stoney Creek", "Downtown | Central | Downtown Hamilton"],
       "keen": ["Ainslie Wood"],
-      "upper": ["Waterdown", "The Mountain | Hamilton Mountain", "Durand", "Kirkendall | Locke Street", "Corktown", "Strathcona", "North End", "Flamborough", "International Village", "Binbrook", "Mount Hope", "Crown Point | Ottawa Street"],
+      "upper": ["Waterdown", "The Mountain | Hamilton Mountain", "Durand", "Kirkendall | Locke Street", "Corktown", "Strathcona", "North End", "Flamborough", "International Village", "Binbrook", "Mount Hope", "Crown Point | Ottawa Street", "Meadowlands | Ancaster Meadowlands"],
       "super": ["Beasley", "Landsdale", "Gibson", "Stinson", "Greensville", "Winona", "Rosedale", "St. Clair | Saint Clair", "Blakeley | Blakely", "Hamilton Beach", "Delta | The Delta", "Riverdale", "Homeside", "Bartonville", "Stipeley", "Cootes Paradise", "Rockton", "Red Hill", "Keith"],
       "tunnel": ["McQuesten", "Normanhurst", "Nashdale", "Greenhill", "Glenview", "Corman", "Parkview", "Vincent", "Cherry Heights", "Greenford", "Grayside", "Balfour", "Berrisfield", "Bonnington", "Broughton", "Bruleville", "Buchanan", "Burkholme | Burkhome", "Butler", "Centremount", "Chapel", "Crerar", "Eastmount", "Eleanor", "Elfrida", "Falkirk", "Fessenden", "Gilbert", "Gilkson", "Gourley", "Greeningdon", "Gurnett", "Hampton Heights", "Barnstown", "Allison", "Carpenter"],
       "gem": ["Birdland", "Duff's Corners"]
@@ -56,7 +56,7 @@
       "keen": ["20 A-Line Express | 20 | A-Line | A Line"],
       "upper": ["2 Barton | 2 | Barton", "3 Cannon | 3 | Cannon", "8 York | 8 | York", "27 Upper James | 27 | Upper James", "35 College | 35 | College | 35G | 35J", "41 Mohawk | 41 | Mohawk | 41K | 41O", "7 Locke | 7 | Locke"],
       "super": ["6 Aberdeen | 6 | Aberdeen", "4 Bayfront | 4 | Bayfront", "44 Rymal | 44 | Rymal", "43 Stone Church | 43 | Stone Church", "33 Sanatorium | 33 | Sanatorium", "34 Upper Paradise | 34 | Upper Paradise | 34A", "25 Upper Wentworth | 25 | Upper Wentworth", "26 Upper Wellington | 26 | Upper Wellington", "23 Upper Gage | 23 | Upper Gage", "24 Upper Sherman | 24 | Upper Sherman", "22 Upper Ottawa | 22 | Upper Ottawa", "21 Upper Kenilworth | 21 | Upper Kenilworth", "16 Ancaster | 16 | Ancaster | 16F", "52 Dundas Local | 52 | Dundas"],
-      "tunnel": ["11 Parkdale | 11 | Parkdale", "12 Wentworth | 12 | Wentworth", "42 Mohawk East | 42 | Mohawk East", "55 Stoney Creek Central | 55 | Stoney Creek Central | 55A", "56 Centennial | 56 | Centennial", "9 Rock Gardens | 9 | Rock Gardens", "Stoney Creek Industrial | X-IND"],
+      "tunnel": ["11 Parkdale | 11 | Parkdale", "12 Wentworth | 12 | Wentworth", "42 Mohawk East | 42 | Mohawk East", "55 Stoney Creek Central | 55 | Stoney Creek Central | 55A", "56 Centennial | 56 | Centennial", "9 Rock Gardens | 9 | Rock Gardens", "Stoney Creek Industrial | X-IND", "18 Waterdown | 18 | Waterdown | Waterdown Mountaineer"],
       "gem": ["99 Waterfront Shuttle | 99 | Waterfront"]
     }
   },
@@ -82,6 +82,263 @@
       "super": ["Great Blue Heron | Heron | Blue Heron", "Bald Eagle | Eagle", "Opossum | Possum | Virginia Opossum", "Groundhog | Woodchuck", "Carp | Common Carp", "Snapping Turtle", "Painted Turtle | Midland Painted Turtle", "Muskrat", "Mink", "Garter Snake | Eastern Garter Snake", "Red-tailed Hawk", "Great Horned Owl", "Osprey", "Red-winged Blackbird | Blackbird", "Toad | American Toad", "Goldfish", "Salamander", "Kingfisher | Belted Kingfisher", "Cormorant | Double-crested Cormorant", "Turkey Vulture | Vulture", "Monarch Butterfly | Monarch", "Trumpeter Swan", "Goldfinch | American Goldfinch", "Leopard Frog | Northern Leopard Frog", "Green Frog", "Pike | Northern Pike", "Vole | Meadow Vole", "Shrew", "Weasel", "Otter | River Otter"],
       "tunnel": ["Egret | Great Egret", "Northern Map Turtle | Map Turtle", "Blanding's Turtle", "Wood Duck", "Screech Owl | Eastern Screech Owl", "Downy Woodpecker", "Pileated Woodpecker", "Black-crowned Night Heron | Night Heron", "Bullfrog | American Bullfrog", "Spring Peeper", "Nuthatch | White-breasted Nuthatch", "Brown Snake | DeKay's Brownsnake", "Milksnake | Eastern Milksnake", "Bowfin", "Channel Catfish | Catfish", "Flying Squirrel | Southern Flying Squirrel", "Caspian Tern | Tern", "Pickerel | Walleye"],
       "gem": ["Prothonotary Warbler", "Jefferson Salamander"]
+    }
+  },
+  {
+    "id": "hamilton-musicians", "text": "Name a band or musician from Hamilton", "note": "Born, raised or formed here all count.", "set": "open", "optionalWords": [],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_people_from_Hamilton,_Ontario", "https://en.wikipedia.org/wiki/Culture_of_Hamilton,_Ontario", "https://www.cbc.ca/lite/story/1.5046592", "https://hamiltoncitymagazine.ca/decades-of-steel-city-sound/"], "reviewed": false,
+    "answers": {
+      "frosh": ["Arkells"],
+      "keen": ["Monster Truck"],
+      "upper": ["Neil Peart | Peart", "Teenage Head", "The Dirty Nil | Dirty Nil", "Caribou | Dan Snaith | Daphni", "Tom Wilson", "Daniel Lanois | Lanois", "Stan Rogers", "Junkhouse", "Wade MacNeil", "The Trews"],
+      "super": ["Junior Boys | Jeremy Greenspan", "Jessy Lanza | Lanza", "Crowbar", "Forgotten Rebels", "Ian Thomas", "Brian Melo | Melo", "Boris Brott | Brott", "I Mother Earth", "King Biscuit Boy", "Jacksoul | Haydain Neale", "Jackie Washington", "Tomi Swick | Swick", "David Byrne", "Ian Astbury", "Nicole Appleton", "Terra Lightfoot | Lightfoot"],
+      "tunnel": ["Simply Saucer", "Rita Chiarelli | Chiarelli", "Harrison Kennedy", "The Marble Index | Marble Index", "Skip Prokop | Prokop", "Lorraine Segato | Segato", "Steve Negus | Negus", "Ray Lyell | Lyell", "Colin Cripps | Cripps", "Jordan Hastings", "Sonny Greenwich", "Gord Lewis", "Ernest Seitz | Seitz", "David Braid", "Eria Fachin", "Simon Wilcox"],
+      "gem": ["The Dik Van Dykes | Dik Van Dykes"]
+    }
+  },
+  {
+    "id": "arkells-songs", "text": "Name an Arkells song", "note": "The band formed at Mac and named themselves after a Westdale street.", "set": "open", "optionalWords": [],
+    "sources": ["https://en.wikipedia.org/wiki/Arkells", "https://en.wikipedia.org/wiki/Jackson_Square_(album)", "https://en.wikipedia.org/wiki/High_Noon_(Arkells_album)"], "reviewed": false,
+    "answers": {
+      "frosh": ["Leather Jacket", "Knocking at the Door", "Relentless", "People's Champ"],
+      "keen": ["Michigan Left"],
+      "upper": ["Hand Me Downs", "Years in the Making", "You Can Get It", "Drake's Dad", "11:11 | Eleven Eleven", "Private School", "Reckoning", "Oh, the Boss Is Coming! | The Boss Is Coming", "My Heart's Always Yours", "John Lennon", "Kiss Cam", "Come to Light", "American Screams"],
+      "super": ["Whistleblower", "Never Thought That This Would Happen", "Only for a Moment", "Past Life", "Dance with You", "Pullin' Punches", "Quitting You", "Skin", "Teenage Tears", "Laundry Pile", "Eyes on the Prize", "Saturday Night", "Where U Goin | Where You Going", "Coffee", "Book Club", "All Roads", "Arm in Arm", "Human Being", "Next Summer", "Dirty Blonde", "Fake Money", "Show Me Don't Tell Me"],
+      "tunnel": ["Deadlines", "The Ballad of Hugo Chavez | Ballad of Hugo Chavez | Hugo Chavez", "No Champagne Socialist", "Abigail", "Heart of the City", "I'm Not the Sun", "The Choir", "Blueprint", "Tragic Flaw", "On Paper", "Bloodlines", "Agent Zero", "One Foot Out the Door", "Cynical Bastards", "What Are You Holding On To?", "Hey Kids!", "Crawling Through the Window", "Systematic", "Company Man", "Don't Be a Stranger", "Come On, Teacher", "What Good?", "Big Feelings", "Study Music"],
+      "gem": ["Ticats Are Hummin'"]
+    }
+  },
+  {
+    "id": "filmed-in-hamilton", "text": "Name a movie or show filmed at least partly in Hamilton", "set": "open", "optionalWords": [],
+    "sources": ["https://en.wikipedia.org/wiki/Film_industry_in_Hamilton,_Ontario"], "reviewed": false,
+    "answers": {
+      "frosh": ["The Handmaid's Tale | Handmaids Tale", "The Umbrella Academy | Umbrella Academy", "It | It Chapter One | Stephen King's It", "X-Men"],
+      "keen": ["The Shape of Water"],
+      "upper": ["The Incredible Hulk | Hulk", "Crimson Peak", "Hairspray", "Kick-Ass", "RoboCop", "Chucky", "Pixels", "Four Brothers", "Cheaper by the Dozen 2", "Cinderella Man", "Silent Hill", "The Time Traveler's Wife | Time Traveller's Wife", "Resident Evil: Apocalypse | Resident Evil", "Max Payne"],
+      "super": ["John Q", "Detroit Rock City", "Gone in 60 Seconds", "Mama", "Splice", "Finding Forrester", "Good Witch | The Good Witch", "Kick-Ass 2", "Glitter", "Land of the Dead", "American Pie Presents: Beta House | Beta House", "American Pie Presents: The Naked Mile | The Naked Mile", "The Boondock Saints II: All Saints Day | Boondock Saints 2 | Boondock Saints", "The Long Kiss Goodnight", "Exit Wounds", "Amelia", "Repo Men", "The Mortal Instruments: City of Bones | Mortal Instruments | City of Bones", "xXx: Return of Xander Cage | XXX", "Resident Evil: Retribution", "Man of the Year", "Strange Brew", "Youngblood", "The Cutting Edge", "Canadian Bacon", "Wrong Turn", "The West Wing | West Wing", "Taken"],
+      "tunnel": ["Bulletproof Monk", "Death to Smoochy", "Against the Ropes", "How to Deal", "The Man", "Zoom", "The Big Hit", "The Third Miracle", "Saint Ralph", "Spinning Boris", "Away from Her", "Snow Cake", "The Tracey Fragments", "Weirdsville", "Flash of Genius", "Traitor", "Defendor", "Casino Jack", "Red Lights", "The Air Up There", "Camilla", "Hearts of Fire", "Rated X", "Avenging Angelo", "It's a Boy Girl Thing", "Talk to Me", "Skinwalkers", "Closing the Ring", "Power Play"],
+      "gem": ["Firehouse Dog"]
+    }
+  },
+  {
+    "id": "famous-hamiltonians", "text": "Name a famous person from Hamilton who isn't a musician", "note": "Born, raised or long-time resident.", "set": "open", "optionalWords": [],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_people_from_Hamilton,_Ontario"], "reviewed": false,
+    "answers": {
+      "frosh": ["Shai Gilgeous-Alexander | SGA | Shai | Gilgeous-Alexander", "Martin Short | Short", "Eugene Levy | Levy"],
+      "keen": ["Tim Horton | Horton"],
+      "upper": ["Dave Thomas", "Ivan Reitman | Reitman", "Kia Nurse", "Darnell Nurse", "Sarah Nurse", "Ron Joyce", "Lincoln Alexander", "Sheila Copps", "Karen Kain | Kain", "Graham Greene", "Steve Paikin | Paikin", "Ken Dryden", "Matthew Schaefer | Schaefer", "Arber Xhekaj | Xhekaj", "Stana Katic | Katic", "Michael DeGroote | DeGroote"],
+      "super": ["Luke Kirby", "Lawrence Hill", "Syl Apps | Apps", "Dave Andreychuk | Andreychuk", "Manjul Bhargava | Bhargava", "William Osler | Osler", "Catherine McKenna | McKenna", "Kathleen Robertson", "Floria Sigismondi | Sigismondi", "Ashley Leggat | Leggat", "Jason Jones", "Bob Young", "Stephen Brunt | Brunt", "Ellen Fairclough | Fairclough", "John Fortino | Fortino", "Charles Juravinski | Juravinski", "Ryan Ellis", "Keith Primeau | Primeau", "Pat Quinn", "Toller Cranston | Cranston", "Marty McSorley | McSorley", "Rick Campanelli | Campanelli", "Emily Maitlis | Maitlis", "Russ Jackson", "Laura Fortino", "Wendy Crewson | Crewson", "Kylie Bunbury | Bunbury", "Steve Smith | Red Green", "Myron Scholes | Scholes", "Allan MacNab | MacNab"],
+      "tunnel": ["Jonathan Frid | Frid", "Dick Wilson | Mr. Whipple", "Caissie Levy", "Nick Cordero | Cordero", "Florence Lawrence", "Adelaide Hoodless | Hoodless", "Evelyn Dick", "Johnny Papalia | Papalia", "Rocco Perri | Perri", "Thomas McQuesten | McQuesten", "John Rae", "Dave Sim", "Paul Szep | Szep", "Brian Linehan | Linehan", "Frank Augustyn | Augustyn", "Billy Sherring | Sherring", "Robert Kerr", "John Charles Fields", "Louis Nirenberg | Nirenberg", "James Arthur", "Elizabeth Bagshaw | Bagshaw", "George Klein", "Thomas Willson | Willson", "Stephen Elop | Elop", "Red Horner", "Harry Howell", "Greg Frewin | Frewin", "Devan Nair | Nair", "Jack Kent Cooke"],
+      "gem": ["Troy Hurtubise | Hurtubise | Grizzly bear suit guy"]
+    }
+  },
+  {
+    "id": "ticats", "text": "Name a Tiger-Cat, past or present", "note": "Players, coaches and owners. Last name is usually enough.", "set": "open", "optionalWords": [],
+    "sources": ["https://en.wikipedia.org/wiki/Hamilton_Tiger-Cats", "Recent players from general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Bo Levi Mitchell | Mitchell", "Simoni Lawrence | Lawrence"],
+      "keen": ["Angelo Mosca | Mosca"],
+      "upper": ["Brandon Banks | Speedy Banks | Banks", "Jeremiah Masoli | Masoli", "Zach Collaros | Collaros", "Henry Burris | Burris", "Danny McManus | McManus", "Dane Evans", "Luke Tasker | Tasker", "Jesse Lumsden | Lumsden", "Orlondo Steinauer | Steinauer", "Tim White", "Kevin Glenn | Glenn"],
+      "super": ["Bernie Faloney | Faloney", "Garney Henley | Henley", "Darren Flutie | Flutie", "Joe Montford | Montford", "Earl Winfield | Winfield", "Bernie Custis | Custis", "Ron Lancaster | Lancaster", "Damon Allen", "Matt Dunigan | Dunigan", "Rocky DiPietro | DiPietro", "Tony Gabriel | Gabriel", "Ben Zambiasi | Zambiasi", "Terry Vaughn | Vaughn", "Grover Covington | Covington"],
+      "tunnel": ["Less Browne | Browne", "Paul Bennett | Bennett", "John Barrow | Barrow", "John Bonk | Bonk", "Dieter Brock | Brock", "Tom Clements | Clements", "Tommy Joe Coffey | Coffey", "Terry Evanshen | Evanshen", "Jake Gaudaur | Gaudaur", "Ed George", "Tommy Grant", "Jerry Keeling | Keeling", "Ellison Kelly", "Ray Nettles | Nettles", "Peter Neumann | Neumann", "Hal Patterson | Patterson", "Ralph Sazio | Sazio", "Vince Scott", "Don Sutherin | Sutherin"],
+      "gem": ["Harold Ballard | Ballard"]
+    }
+  },
+  {
+    "id": "go-stations", "text": "Name a GO train station", "note": "Any line, past or present.", "set": "closed", "optionalWords": ["go", "station", "centre"],
+    "decoys": ["Mississauga", "Vaughan", "Waterloo", "Cambridge", "Grimsby", "Brantford"],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_GO_Transit_stations"], "reviewed": false,
+    "answers": {
+      "frosh": ["Union | Union Station", "Aldershot", "Hamilton GO Centre | Hamilton | Hamilton Centre", "Burlington", "Oakville"],
+      "keen": ["West Harbour"],
+      "upper": ["Appleby", "Bronte", "Clarkson", "Port Credit", "Exhibition", "Brampton", "Bramalea", "Kitchener", "Guelph", "Milton", "Oshawa", "Whitby", "Ajax", "Pickering", "Mimico", "Long Branch", "Niagara Falls", "Confederation", "Scarborough", "Richmond Hill", "Markham", "Unionville", "Cooksville"],
+      "super": ["St. Catharines | Saint Catharines", "Mount Pleasant", "Georgetown", "Malton", "Weston", "Bloor", "Kipling", "Dixie", "Erindale", "Streetsville", "Meadowvale", "Lisgar", "Danforth", "Eglinton", "Guildwood", "Rouge Hill", "Maple", "Aurora", "Newmarket", "King City", "Barrie South", "Allandale Waterfront | Allandale | Barrie Waterfront", "Bradford", "Stouffville", "Agincourt", "Kennedy", "Langstaff", "Oriole", "York University", "Acton", "Rutherford"],
+      "tunnel": ["Old Cummer", "Gormley", "Bloomington", "Mount Joy", "Centennial", "Milliken", "East Gwillimbury", "Mount Dennis", "Etobicoke North", "Stratford"],
+      "gem": ["Old Elm | Lincolnville"]
+    }
+  },
+  {
+    "id": "high-schools", "text": "Name a high school in Hamilton", "note": "Open or closed.", "set": "open", "optionalWords": ["secondary", "school", "high", "ss", "catholic", "collegiate", "district"],
+    "sources": ["https://en.wikipedia.org/wiki/Hamilton-Wentworth_District_School_Board", "https://en.wikipedia.org/wiki/Hamilton-Wentworth_Catholic_District_School_Board", "Private, French and closed schools from general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Westdale", "Ancaster | Ancaster High", "Westmount"],
+      "keen": ["Cathedral"],
+      "upper": ["Bernie Custis", "Sir Allan MacNab | MacNab", "Sherwood", "Saltfleet", "Waterdown | Waterdown District", "St. Mary | St Marys", "Bishop Tonnos", "Bishop Ryan", "St. Thomas More | STM", "Orchard Park", "Dundas Valley", "Hillfield Strathallan | Hillfield | HSC | Hillfield Strathallan College"],
+      "super": ["Glendale", "Nora Frances Henderson | Nora Henderson | Henderson", "Sir Winston Churchill | Churchill", "St. Jean de Brébeuf | Brebeuf | St Jean de Brebeuf", "St. John Henry Newman | Cardinal Newman | Newman", "Columbia International College | Columbia | CIC"],
+      "tunnel": ["Georges-P.-Vanier | Vanier", "Académie catholique Mère-Teresa | Mère-Teresa", "Delta", "Parkside", "Hill Park", "Barton", "Sir John A. Macdonald | Sir John A", "Scott Park", "Highland"],
+      "gem": ["Hamilton Central Collegiate Institute | Central Collegiate | Hamilton Central"]
+    }
+  },
+  {
+    "id": "hamilton-mayors", "text": "Name a mayor of Hamilton, past or present", "note": "Last name is usually enough.", "set": "closed", "optionalWords": [],
+    "decoys": ["Wilson", "Barton", "Jacksoul", "McLean", "Carleton"],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_mayors_of_Hamilton,_Ontario"], "reviewed": false,
+    "answers": {
+      "frosh": ["Andrea Horwath | Horwath", "Fred Eisenberger | Eisenberger"],
+      "keen": ["Keanin Loomis | Loomis"],
+      "upper": ["Bob Bratina | Bratina", "Larry Di Ianni | Di Ianni", "Bob Morrow | Morrow", "Victor Copps | Copps | Vic Copps | Victor Kennedy Copps"],
+      "super": ["Robert E. Wade | Bob Wade | Wade", "Sam Lawrence | Samuel Lawrence | Lawrence", "Lloyd D. Jackson | Jackson | Lloyd Jackson | Lloyd Douglas Jackson", "Jack MacDonald | MacDonald", "Bill Powell | Powell", "Colin Ferrie | Ferrie | Colin Campbell Ferrie", "George Tuckett | Tuckett | George Elias Tuckett", "Vince Agro | Agro"],
+      "tunnel": ["John Hendrie | Hendrie | John Strathearn Hendrie", "George Tiffany | Tiffany | George Sylvester Tiffany", "William Distin | Distin", "John Fisher | Fisher", "John Rose Holden | Holden", "Nehemiah Ford | Ford", "William Kerr | Kerr", "James Cummings | Cummings", "Charles Magill | Magill", "John Francis Moore | Moore", "George Hamilton Mills | Mills", "Henry McKinstry | McKinstry", "Robert McElroy | McElroy", "Benjamin Charlton | Charlton", "Hutchison Clark | Clark", "James O'Reilly | O'Reilly", "George Murison | Murison", "Daniel Black Chisholm | Chisholm", "George Roach | Roach", "Francis Kilvert | Kilvert", "John James Mason | Mason", "Alexander McKay | McKay", "William Doran | Doran", "David McLellan | McLellan", "Peter Blaicher | Blaicher", "Alexander Stewart", "Edward Colquhoun | Colquhoun", "James Teetzel | Teetzel", "Wellington Morden | Morden", "Sanford Biggar | Biggar", "Thomas Stewart", "John McLaren | McLaren", "George Lees | Lees", "John Allan | Allan", "Chester Walters | Walters", "Charles Booker | Booker", "George Coppley | Coppley", "Thomas Jutten | Jutten", "Freeman Treleaven | Treleaven", "William Burton | Burton", "John Peebles | Peebles", "William Morrison | Morrison"],
+      "gem": ["Herbert Wilton | Wilton | Herbert Earl Wilton"]
+    }
+  },
+  {
+    "id": "hamilton-parks", "text": "Name a park in Hamilton", "note": "Parkettes count. So do Dundas, Ancaster and Stoney Creek.", "set": "open", "optionalWords": ["park", "memorial", "parkette", "neighbourhood", "playground"],
+    "decoys": ["Tiffany Falls", "St. Lawrence"],
+    "sources": ["https://www.openstreetmap.org (map data, December 2026)"], "reviewed": false,
+    "answers": {
+      "frosh": ["Bayfront Park", "Gage Park", "Gore Park", "Churchill Park", "Pier 4 Park | Pier 4", "Confederation Park | Confederation Beach Park"],
+      "keen": ["Sam Lawrence Park"],
+      "upper": ["Victoria Park", "Dundurn Park", "Pier 8 | Pier 8 Promenade Park", "Dundas Driving Park | Driving Park", "Christie Lake | Christie Lake Conservation Area | Christie Conservation Area", "Mohawk Sports Park", "Waterfront Park", "HAAA Grounds | Hamilton AAA Grounds | HAAA", "Durand Park", "Woodlands Park"],
+      "super": ["Beasley Park", "Corktown Park", "Alexander Park", "Highland Gardens Park", "Kay Drage Park", "Eastwood Park", "Inch Park", "Mahony Park", "Montgomery Park", "Turner Park", "Valley Park", "William Connell Park | William Connell City-Wide Park", "Woodward Park", "Sackville Hill Park | Sackville Hill Memorial Park", "Bruce Park", "Buchanan Park", "Carter Park", "Cathedral Park", "Central Park", "Heritage Green Sports Park | Heritage Green", "Lions Park", "Kiwanis Park", "Bobby Kerr Park", "Jackie Washington Rotary Park | Jackie Washington Park", "Powell Park", "Globe Park", "Meadowlands Park", "Veterans Memorial Park"],
+      "tunnel": ["Albion Estates Park", "Ancaster Heights Park", "Augustus Jones Parkette", "Austin Park", "Bayshore Park", "Bayview Park", "Belview Park", "Berrisfield Park", "Bertram Brockhouse Park", "Beulah Park", "Biba Park", "Billy Sherring Park", "Birge Park", "Bishop A. Tonnos Park", "Bishop's Park", "Broughton West Park", "Bruce Trail Park", "Bruleville Park", "Bullock's Corners Park", "Burkholder Park", "Captain Cornelius Park", "Carpenter Park", "Cascades Park", "Cenotaph Park", "Centennial Park", "Century Street Park", "Chegwin Park", "Cliffview Park", "Cline Park", "Colquhoun Park", "Conny Park", "Coronation Park", "Crerar Neighbourhood Park", "Delottinville Park", "Delta Parkette", "Desjardins Canal Park", "Dr William Bethune Park", "Eastdale Park", "Eastmount Park", "Edwards Memorial Park", "Eleanor Park", "Elmar Park", "Eringate Park", "Fairfield Park", "Fay Avenue Park", "Felker Park", "Ferris Park", "Fisher's Mill Park", "Fonthill Park", "Garth Reservoir Park", "Gary Hill Memorial Park", "Gilkson Park", "Glen Castle Park", "Glendale Park", "Glow Park", "Golf Links Park", "Gourley Park", "Green Acres Park", "Greenhill Park", "Greti Park", "Hampton Park", "Harmony Park", "Hayward Park", "Hidden Valley Park", "High Park", "Highview Park", "Hill Street Park", "Hixon Road Park", "Holbrook Park", "Homebrook Park", "Hopkins Park", "Huntington Park", "Jack C. Beemer Park", "Jackson Playground", "James Smith Park", "Jim Howlett Park", "Jimmy Lomax Park", "John Rebecca Park", "Keith Park", "Kernighan Neighbourhood Park", "King's Mead Park", "Kinsmen Playground", "Kitty Murray Lane Park", "Lake Avenue Park", "Lawfield Park", "Lawrence P. Sayers Park", "Leaside Park", "Leslie B. Couldry Park", "Lifesavers Park", "Lions Gate Park", "Little John Park", "Little League Park", "Lucy Day Park", "Macassa Park", "Mapleside Park", "Maplewood Park", "Marnani Park", "Martino Park", "Matilda Street Natural Playground", "Matt Broman Park", "McLaren Park", "Meadowbank Drive Parkette", "Meadowbrook Park", "Memorial Park", "Mohawk Gardens Park", "Moorland Park", "Morton Park", "Mountain Drive Park", "Mountview Park", "Myrtle Park", "Newlands Park", "Nixon Park", "North Central Community Park", "Norwood Park", "Oak Knoll Park", "Oaklands Park", "Oakwood Place Park", "Optimist Park", "Paramount Park", "Parkdale Park", "Peace Memorial Park", "Perth Park", "Pinecrest Park", "R. T. Steele Park", "Radial Park", "Richwill Park", "Rosedale Park", "Roxborough Park", "Rushdale Park", "Saint Joseph's Park", "Sam Manson Park", "Sanctuary Park", "Scenic Drive Park", "Scenic Parkette", "Scenic Woods Park", "Shamrock Park", "Shaver Estates Park", "Shawinigan Park", "Sisters of St. Joseph Park", "Skyway Park", "Somerset Park", "Southam Park", "St. Christopher's Park", "St. Mary Park", "Stinson Playground", "Stoney Creek Rotary Community Parkette", "Stroud Road Park", "Summerbrook Park", "T. B. McQuesten Park", "T. Melville Bailey Park", "Tapleytown Men's Club Park", "Tapleytown Park", "Templemead Park", "Thorner Park", "Tiffany Hills Park", "Tom Street Park", "Trenholme Park", "Veevers Park", "Village Green Park", "Vincent Massey Park", "Warren Park", "Wellington Park", "Wildwood Park", "William McCulloch Park", "William Schwenger Park", "Witherspoon Park", "Woolverton Park"],
+      "gem": ["Bumblebee Park", "Andrew Warburton Memorial Park | Andy Warburton Park | Warburton"]
+    }
+  },
+  {
+    "id": "downtown-streets", "text": "Name a street in or around downtown Hamilton", "set": "open", "optionalWords": ["street", "st", "avenue", "ave", "road", "rd", "drive", "dr", "boulevard", "blvd", "crescent", "cres", "place", "north", "south", "east", "west"],
+    "decoys": ["Bond Street", "Carling Street", "Sterling Street", "Forsyth Avenue", "Emerson Street", "Ward Avenue", "Gary Avenue", "Winston Avenue", "Baxter Street"],
+    "sources": ["https://www.openstreetmap.org (map data, December 2026)", "a few entries from general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["King Street", "Main Street", "James Street", "John Street"],
+      "keen": ["Hess Street | Hess Village"],
+      "upper": ["Bay Street", "Barton Street", "Queen Street", "Cannon Street", "York Boulevard", "Locke Street", "King William Street", "Wellington Street", "MacNab Street", "Hunter Street", "Jackson Street", "Victoria Avenue"],
+      "super": ["Wilson Street", "Charlton Avenue", "Aberdeen Avenue", "Herkimer Street", "Augusta Street", "Caroline Street", "Catharine Street", "Hughson Street", "Ferguson Avenue", "Dundurn Street", "Park Street", "Young Street", "Bold Street", "Duke Street", "George Street", "Emerald Street", "Walnut Street", "Forest Avenue", "Markland Street", "Robinson Street", "Claremont Access", "Mary Street", "Rebecca Street"],
+      "tunnel": ["Ashley Street", "Baillie Street", "Birge Street", "Bruce Street", "Burton Street", "Canada Street", "Cathcart Street", "Century Street", "Charles Street", "Colbourne Street", "East Avenue", "Elgin Street", "Erie Avenue", "Evans Street", "Florence Street", "Ford Street", "Grange Street", "Grant Avenue", "Greig Street", "Grove Street", "Harriet Street", "Head Street", "Hilton Street", "Homewood Avenue", "Hurst Place", "Inchbury Street", "Kelly Street", "Kent Street", "Lamoreaux Street", "Liberty Street", "Magill Street", "Mapleside Avenue", "Margaret Street", "Market Street", "McNeil Street", "Mill Street", "Morden Street", "Mulberry Street", "Murray Street", "Napier Street", "Nelson Street", "Oak Avenue", "Ontario Avenue", "Oxford Street", "Patterson Street", "Pearl Street", "Peel Street", "Peter Street", "Pine Street", "Railway Street", "Ray Street", "Reginald Street", "Robert Street", "Severn Street", "Shaw Street", "Sheaffe Street", "Smith Avenue", "Spring Street", "Stanley Avenue", "Steven Street", "Stinson Street", "Strathcona Avenue", "Tisdale Street", "Tuckett Street", "Vine Street", "Wellesley Street", "Wentworth Street", "Wesanford Place", "West Avenue"],
+      "gem": ["Nightingale Street", "Little Greig Street"]
+    }
+  },
+  {
+    "id": "mountain-streets", "text": "Name a street on Hamilton Mountain", "note": "Numbered ones count, like East 34th.", "set": "open", "optionalWords": ["street", "st", "avenue", "ave", "road", "rd", "drive", "dr", "boulevard", "blvd", "crescent", "cres", "place", "north", "south", "east", "west"],
+    "sources": ["https://www.openstreetmap.org (map data, December 2026)"], "reviewed": false,
+    "answers": {
+      "frosh": ["Upper James Street", "Mohawk Road", "Upper Wentworth Street", "Fennell Avenue"],
+      "keen": ["Concession Street"],
+      "upper": ["Upper Wellington Street", "Upper Gage Avenue", "Upper Sherman Avenue", "Upper Ottawa Street", "Upper Paradise Road", "Garth Street", "Limeridge Road", "Stone Church Road", "Rymal Road", "Scenic Drive", "Mountain Brow Boulevard | Mountain Brow", "West 5th Street | West 5th | West 5"],
+      "super": ["Upper Kenilworth Avenue", "Upper Horning Road", "Queensdale Avenue", "Sanatorium Road", "Brucedale Avenue", "Kenilworth Access", "Sherman Access", "Jolley Cut", "Mountain Park Avenue", "Inverness Avenue", "Twentyplace Boulevard", "Queen Victoria Drive", "West 1st Street | West 1st | West 1", "West 2nd Street | West 2nd | West 2", "West 3rd Street | West 3rd | West 3", "West 4th Street | West 4th | West 4", "West 15th Street | West 15th | West 15", "West 16th Street | West 16th | West 16", "West 17th Street | West 17th | West 17", "West 18th Street | West 18th | West 18", "West 19th Street | West 19th | West 19", "West 21st Street | West 21st | West 21", "West 22nd Street | West 22nd | West 22", "West 23rd Street | West 23rd | West 23", "West 24th Street | West 24th | West 24", "West 25th Street | West 25th | West 25", "West 26th Street | West 26th | West 26", "West 27th Street | West 27th | West 27", "West 28th Street | West 28th | West 28", "West 31st Street | West 31st | West 31", "West 32nd Street | West 32nd | West 32", "West 33rd Street | West 33rd | West 33", "West 34th Street | West 34th | West 34", "West 35th Street | West 35th | West 35", "East 4th Street | East 4th | East 4", "East 5th Street | East 5th | East 5", "East 6th Street | East 6th | East 6", "East 7th Street | East 7th | East 7", "East 8th Street | East 8th | East 8", "East 9th Street | East 9th | East 9", "East 11th Street | East 11th | East 11", "East 12th Street | East 12th | East 12", "East 13th Street | East 13th | East 13", "East 14th Street | East 14th | East 14", "East 15th Street | East 15th | East 15", "East 16th Street | East 16th | East 16", "East 17th Street | East 17th | East 17", "East 18th Street | East 18th | East 18", "East 19th Street | East 19th | East 19", "East 21st Street | East 21st | East 21", "East 22nd Street | East 22nd | East 22", "East 23rd Street | East 23rd | East 23", "East 24th Street | East 24th | East 24", "East 25th Street | East 25th | East 25", "East 26th Street | East 26th | East 26", "East 27th Street | East 27th | East 27", "East 28th Street | East 28th | East 28", "East 31st Street | East 31st | East 31", "East 32nd Street | East 32nd | East 32", "East 33rd Street | East 33rd | East 33", "East 34th Street | East 34th | East 34", "East 35th Street | East 35th | East 35", "East 36th Street | East 36th | East 36", "East 37th Street | East 37th | East 37", "East 38th Street | East 38th | East 38", "East 39th Street | East 39th | East 39", "East 41st Street | East 41st | East 41", "East 42nd Street | East 42nd | East 42", "East 43rd Street | East 43rd | East 43", "East 44th Street | East 44th | East 44", "East 45th Street | East 45th | East 45"],
+      "tunnel": ["Rexford Drive", "Brigadoon Drive", "Eaglewood Drive", "Crockett Street", "Carson Drive", "Cranbrook Drive", "Clifton Downs Road", "Golden Orchard Drive", "Bonaventure Drive", "Franklin Road", "Greencedar Drive", "Brentwood Drive", "Kingslea Drive", "Lynbrook Drive", "Sunning Hill Avenue", "Rendell Boulevard", "Columbia Drive", "Dicenzo Drive", "Brigade Drive", "Kingfisher Drive", "Regent Avenue", "Gemini Drive", "Meadowlark Drive", "Greentrail Drive", "Caledon Avenue", "Mountbatten Drive", "Elgar Avenue", "Bendamere Avenue", "Birchcliffe Crescent", "Fernwood Crescent", "Magnolia Drive", "Edgehill Drive", "Hawkswood Trail"],
+      "gem": ["Sister Elisabeth Way", "Claudette Gate"]
+    }
+  },
+  {
+    "id": "mountain-ways", "text": "Name a way to get up or down Hamilton Mountain", "note": "Roads, stairs and trails, past or present.", "set": "open", "optionalWords": ["access", "road", "rd"],
+    "sources": ["https://hamilton.ca/home-neighbourhood/getting-around/biking-cyclists/cycling-infrastructure/mountain-climber-hsr", "https://neviews.ca/Samples/57%20accesses.pdf", "https://curiocity.com/hamilton-mountain-steps-niagara-escarpment-scenic-views-ontario/", "general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Claremont Access", "Jolley Cut", "Stairs | Mountain Stairs | Escarpment Stairs", "Bus | HSR"],
+      "keen": ["Sherman Access | Sherman Cut"],
+      "upper": ["Kenilworth Access", "Queen Street Hill | Beckett Drive | Queen Street", "James Mountain Road | James Street Hill", "Red Hill Valley Parkway | Red Hill", "Chedoke Stairs | Chedoke Steps", "Dundurn Stairs | Dundurn Steps", "Wentworth Stairs | Wentworth Steps", "Highway 403 | 403", "Escarpment Rail Trail | Rail Trail"],
+      "super": ["Centennial Parkway | Upper Centennial Parkway", "Sydenham Road | Sydenham Hill", "Wilson Street", "John Street", "Bruce Trail", "Kenilworth Stairs", "Highway 8 | Hwy 8", "Highway 6 | Hwy 6", "Old Dundas Road", "Chedoke Radial Trail | Radial Trail", "Lincoln Alexander Parkway | The Linc"],
+      "tunnel": ["Keddy Access Trail | Keddy Trail", "Snake Road", "Arkledun Avenue", "Old Ancaster Road", "Sulphur Springs Road", "Dewitt Road", "McNeilly Road", "Uli's Stairs"],
+      "gem": ["Incline Railway | Hamilton Incline | The Incline | Funicular"]
+    }
+  },
+  {
+    "id": "hamilton-libraries", "text": "Name a Hamilton Public Library branch", "set": "closed", "optionalWords": ["branch", "library"],
+    "sources": ["https://www.hpl.ca/hours", "https://www.openstreetmap.org (map data, December 2026)"], "reviewed": false,
+    "answers": {
+      "frosh": ["Central | Central Library | Downtown", "Westdale", "Dundas", "Ancaster"],
+      "keen": ["Locke | Locke Street"],
+      "upper": ["Stoney Creek", "Waterdown", "Barton", "Concession", "Turner Park"],
+      "super": ["Terryberry", "Kenilworth", "Red Hill", "Sherwood", "Parkdale", "Saltfleet", "Valley Park", "Binbrook"],
+      "tunnel": ["Mount Hope", "Greensville", "Carlisle", "Freelton"],
+      "gem": ["Lynden", "Bookmobile | The Bookmobile"]
+    }
+  },
+  {
+    "id": "hamilton-cafes", "text": "Name a cafe, coffee shop or bubble tea shop in Hamilton", "note": "Chains count.", "set": "open", "optionalWords": ["cafe", "coffee", "co", "tea"],
+    "sources": ["https://www.openstreetmap.org (map data, December 2026)", "a few entries from general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Tim Hortons | Tims | Timmies", "Starbucks", "CoCo | CoCo Fresh Tea & Juice", "Second Cup"],
+      "keen": ["Phin | Phin Coffee Bar"],
+      "upper": ["Gong Cha", "Redchurch | Redchurch Cafe", "Mulberry Street Coffee House | Mulberry", "Relay Coffee | Relay Coffee Roasters", "Saint James Espresso Bar | Saint James | St James Espresso Bar | St James", "Smalls Coffee | Smalls", "Durand Coffee", "Country Style", "Grandad's Donuts | Grandads", "My Dog Joe", "Cafe Oranje"],
+      "super": ["Saint Jimmy's | St Jimmys", "Lina's Coffee | Linas", "The Hub Coffee Roaster | The Hub", "One For All Coffee | One For All", "Hero Tea", "Mezza Cafe | Mezza", "Staircase Cafe | The Staircase", "D's Bubble Tea", "Johnny's Cafe | Johnnys", "Locke Cycle & Social", "Coffee Run", "Smile Tiger | Smile Tiger Coffee"],
+      "tunnel": ["Common House Cafe | Common House", "Hui Lau Shan", "Diagyo", "The Gully Cafe | The Gully", "Cherry Birch General | Cherry Birch", "Market Bakery", "Cafe on Bay", "Time-Out Cafe", "My Dog's Cafe & Bar | my dogs cafe"],
+      "gem": ["Steeltown Garage | Steeltown Garage Co."]
+    }
+  },
+  {
+    "id": "james-north", "text": "Name a place to eat or drink on James Street North", "note": "The Art Crawl street.", "set": "open", "optionalWords": ["cafe", "restaurant", "bar", "pub"],
+    "sources": ["https://www.openstreetmap.org (map data, December 2026)"], "reviewed": false,
+    "answers": {
+      "frosh": ["Merit Brewing | Merit Brewery | Merit", "Gong Cha", "Rise Above | Rise Above Pizza"],
+      "keen": ["Saltlick Smokehouse | Saltlick"],
+      "upper": ["Born and Raised", "Electric Diner", "Grandad's Donuts | Grandads", "Mulberry Street Coffee House | Mulberry", "Saint James Espresso Bar | Saint James | St James", "Mesa", "Gate of India", "Synonym", "The Brain Bar | The Brain | Brain"],
+      "super": ["Wild Orchid", "Martello", "Eem Khao", "Niku Niku | Niku Niku Japanese BBQ", "The Standard", "Pho B&T | Pho B and T", "Caro", "Claudio's", "Persona", "Le Tambour | Le Tambour Tavern"],
+      "tunnel": ["Our Corner", "Five Star Cafe | Five Star", "Jane's Place | Jane's Place Bar and Lounge", "Rama Tropical Foods | Rama", "Afro Fusion | Afro Fusion Resto"],
+      "gem": ["Fisher's Pier 4 Pub | Fishers"]
+    }
+  },
+  {
+    "id": "hamilton-teams", "text": "Name a sports team from Hamilton, past or present", "note": "Any level that has a team name.", "set": "open", "optionalWords": [],
+    "sources": ["https://en.wikipedia.org/wiki/Sports_in_Hamilton,_Ontario", "general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Tiger-Cats | Ticats | Hamilton Tiger-Cats", "Marauders | McMaster Marauders", "Forge FC | Forge", "Bulldogs | Hamilton Bulldogs"],
+      "keen": ["Toronto Rock | Rock"],
+      "upper": ["Honey Badgers | Hamilton Honey Badgers", "Cardinals | Hamilton Cardinals", "Hamilton Hammers | Hammers", "Hamilton Havoc | Havoc", "Hamilton Tigers | Tigers", "Mohawk Mountaineers | Mountaineers", "Hamilton United"],
+      "super": ["Hamilton Hurricanes | Hurricanes", "Hamilton Steelers | Steelers", "Hammer City Roller Derby | Hammer City", "Stoney Creek Generals | Generals", "Hamilton Red Wings | Red Wings", "Kilty B's | Hamilton Kilty B's", "Stoney Creek Sabres | Sabres", "Hamilton Nationals | Nationals"],
+      "tunnel": ["Hamilton Wildcats | Wildcats | Flying Wildcats", "Hamilton Hornets | Hornets", "Hamilton Croatia | Croatia", "Hamilton City SC | Hamilton City", "Hamilton Bengals | Bengals", "Steelhawks | Hamilton Steelhawks", "Hamilton Canucks | Canucks", "Hamilton Skyhawks | Skyhawks", "Fincups | Hamilton Fincups", "Hamilton Redbirds | Redbirds"],
+      "gem": ["Stoney Creek Camels | Camels", "Hamilton Thunderbirds | Thunderbirds"]
+    }
+  },
+  {
+    "id": "hamilton-malls", "text": "Name a mall or shopping plaza in Hamilton", "note": "Past names count.", "set": "open", "optionalWords": ["mall", "square", "plaza"],
+    "sources": ["https://en.wikipedia.org/wiki/Economy_of_Hamilton,_Ontario"], "reviewed": false,
+    "answers": {
+      "frosh": ["Lime Ridge Mall | Limeridge | CF Lime Ridge", "Jackson Square | Jackson Sq | Lloyd D. Jackson Square", "Eastgate Square | Eastgate"],
+      "keen": ["Meadowlands | Meadowlands Centre | Ancaster Meadowlands"],
+      "upper": ["University Plaza", "Centre on Barton | Centre Mall | The Centre on Barton", "Hamilton City Centre | City Centre | Eaton Centre", "Westcliffe Mall | Westcliffe"],
+      "super": ["Mountain Plaza Mall | Mountain Plaza", "Fiesta Mall", "Fennell Square", "Heritage Green | Heritage Green Shopping Centre", "Battlefield Square", "Waterdown Shopping Centre | Waterdown"],
+      "tunnel": ["South Hamilton Square", "Village Plaza", "Gulliver Square", "Spartan Square", "Taba | Taba Development"],
+      "gem": ["Effort Square"]
+    }
+  },
+  {
+    "id": "hamilton-festivals", "text": "Name an annual festival, fair or event in Hamilton", "set": "open", "optionalWords": ["festival", "fest"],
+    "sources": ["https://tourismhamilton.com/annual-festivals-events-in-hamilton/", "https://hamilton.ca/city-council/news-notices/news-releases/seven-hamilton-festivals-and-events-named-ontarios-top-100"], "reviewed": false,
+    "answers": {
+      "frosh": ["Supercrawl", "Art Crawl", "Winona Peach Festival | Peach Festival | Peach Fest", "Festival of Friends"],
+      "keen": ["Around the Bay Race | Around the Bay"],
+      "upper": ["Winterfest", "Pride | Pride at the Pier | Hamilton Pride", "Because Beer", "Fringe Festival | Hamilton Fringe | Fringe", "Dundas Cactus Festival | Cactus Festival | Cactus Fest", "Ancaster Fair", "Rockton World's Fair | Rockton Fair", "Lucky Lion Night Market | Lucky Lion | Night Market", "It's Your Festival", "Locke Street Festival"],
+      "super": ["Hamilton Film Festival | Film Festival", "Sew Hungry", "Doors Open | Doors Open Hamilton", "Binbrook Fair", "RBG Winter Wonders | Winter Wonders", "Dundas Buskerfest | Buskerfest | Dundas International Buskerfest", "Battle of Stoney Creek | Battle of Stoney Creek Re-enactment | Stoney Creek Reenactment", "Brott Music Festival | Brott", "World Music Festival | Hamilton World Music Festival", "Soaring Spirits Pow Wow | Pow Wow"],
+      "tunnel": ["Telling Tales", "FrancoFEST", "Because Brr", "Strangewaves", "Something Else | Zula Presents Something Else", "Fresh Up Festival | Fresh Up", "AGH art+music+food | AGH art music food"],
+      "gem": ["Boots in the Creek"]
+    }
+  },
+  {
+    "id": "hamilton-museums", "text": "Name a museum, gallery or historic house in Hamilton", "set": "open", "optionalWords": ["museum", "gallery"],
+    "sources": ["https://en.wikipedia.org/wiki/List_of_museums_in_Ontario", "https://www.hamilton.ca/things-do/hamilton-civic-museums"], "reviewed": false,
+    "answers": {
+      "frosh": ["Dundurn Castle | Dundurn", "Art Gallery of Hamilton | AGH", "Canadian Warplane Heritage Museum | Warplane Heritage Museum | Warplane Museum"],
+      "keen": ["McMaster Museum of Art | MMA"],
+      "upper": ["Canadian Football Hall of Fame | Football Hall of Fame", "HMCS Haida | Haida", "Hamilton Children's Museum | Children's Museum", "Westfield Heritage Village | Westfield", "Battlefield House | Battlefield"],
+      "super": ["Whitehern | Whitehern Historic House", "Museum of Steam and Technology | Steam Museum | Hamilton Museum of Steam and Technology", "Workers Arts and Heritage Centre | WAHC", "Dundas Museum | Dundas Museum and Archives", "Hamilton Military Museum | Military Museum"],
+      "tunnel": ["Griffin House", "Fieldcote | Fieldcote Memorial Park and Museum", "The Hermitage | Hermitage and Gatehouse Museum", "Royal Hamilton Light Infantry Heritage Museum | RHLI Museum | RHLI"],
+      "gem": ["Erland Lee Museum | Erland Lee"]
+    }
+  },
+  {
+    "id": "hamilton-hockey", "text": "Name an NHL player, coach or goalie from Hamilton", "note": "Born or raised. Last name is enough.", "set": "open", "optionalWords": [],
+    "sources": ["https://en.wikipedia.org/wiki/Sports_in_Hamilton,_Ontario"], "reviewed": false,
+    "answers": {
+      "frosh": ["Ken Dryden | Dryden", "Dave Andreychuk | Andreychuk", "Pat Quinn | Quinn"],
+      "keen": ["Marty McSorley | McSorley"],
+      "upper": ["Ray Emery | Emery", "Keith Primeau | Primeau", "Syl Apps | Apps", "Steve Staios | Staios", "John Tonelli | Tonelli", "Adam Mair | Mair", "Brian McGrattan | McGrattan"],
+      "super": ["Dave Dryden", "Harry Howell | Howell", "Red Horner | Horner", "Jamie Macoun | Macoun", "Todd Harvey | Harvey", "Allan Bester | Bester", "Derek King | King", "Nelson Emerson | Emerson", "Don Edwards | Edwards", "John Mitchell | Mitchell", "Dick Irvin | Irvin", "Babe Dye | Cecil Dye | Dye"],
+      "tunnel": ["Joe Cirella | Cirella", "Frank Caprice | Caprice", "Al Jensen | Jensen", "Murray Oliver | Oliver", "Rick Smith | Smith", "Ric Nattress | Nattress", "Blake Dunlop | Dunlop", "Willie Huber | Huber", "Ron Murphy | Murphy", "Leo Reise | Reise", "Danny Syvret | Syvret", "George Owen | Owen"],
+      "gem": ["Andy Brown | Brown"]
+    }
+  },
+  {
+    "id": "gtha", "text": "Name a city, town or township in the GTHA", "note": "Toronto and Hamilton plus Halton, Peel, York and Durham.", "set": "closed", "optionalWords": [],
+    "decoys": ["Guelph", "Niagara Falls", "Barrie", "Kitchener", "Cambridge", "Brantford", "Scarborough"],
+    "sources": ["https://en.wikipedia.org/wiki/Greater_Toronto_and_Hamilton_Area", "a few entries from general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Toronto", "Hamilton", "Mississauga | Sauga", "Brampton", "Burlington", "Oakville"],
+      "keen": ["Milton"],
+      "upper": ["Markham", "Vaughan", "Richmond Hill", "Oshawa", "Ajax", "Pickering", "Whitby", "Newmarket"],
+      "super": ["Aurora", "Caledon", "Halton Hills | Georgetown", "Clarington | Bowmanville", "King | King City"],
+      "tunnel": ["Georgina", "Whitchurch-Stouffville | Stouffville", "Uxbridge", "East Gwillimbury"],
+      "gem": ["Scugog | Port Perry", "Brock"]
     }
   }
 ]

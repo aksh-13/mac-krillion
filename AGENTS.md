@@ -6,14 +6,14 @@ Two friends are building this: one started it, the other is finishing it. Both w
 
 ## State of the project
 
-Working and tested: the daily game from start to results, sharing, streaks, resuming after a refresh, and a starter bank of 28 prompts (4 dives).
+Working and tested: the daily game from start to results, sharing, streaks, resuming after a refresh, and "did you mean" suggestions, animated dives with sound, and a bank of 98 prompts (14 dives).
 
 **Not ready to launch.** Every prompt has `"reviewed": false`. An AI wrote the lists from public sources and general knowledge, and ranked every tier by judgment. A Mac student needs to check them.
 
 ### Next steps, in order
 
-1. **Review the 28 prompts.** Fix wrong entries, add missing ones, argue about tiers, then set `"reviewed": true`. Start with prompts whose `sources` say "from memory" or "general knowledge": `languages`, `subject-codes`, `campus-software`, `research-centres`, `alumni-screen`, `hamilton-landmarks`, `building-codes`, and the three program lists.
-2. **Write more prompts.** The schedule repeats after 4 days. Aim for at least 30 dives before launch. Ideas are at the bottom of this file.
+1. **Review the 98 prompts.** Fix wrong entries, add missing ones, argue about tiers, then set `"reviewed": true`. Start with prompts whose `sources` say "from memory" or "general knowledge". `npm run content` lists every prompt, and `grep -n "general knowledge\|from memory" content/prompts/*.json` finds those. Among the McMaster and Hamilton ones, check `campus-software`, `research-centres`, `alumni-screen`, `hamilton-landmarks`, `building-codes`, `acronyms`, `study-spots`, `ticats`, `high-schools`, `campus-roads`, `campus-rec`, `mountain-ways` and `hamilton-teams` first.
+2. **Write more prompts.** The schedule repeats after 14 days. Aim for at least 30 dives before launch. Ideas are at the bottom of this file.
 3. **Set the launch date.** Change `epoch` in `content/schedule.json` to launch day so that day is #1. Don't change it after launch.
 4. **Deploy.** Any Node host that runs Next.js works. Set `RUN_SECRET`. Add rate limiting to `/api/run`, because guesses are otherwise unlimited within the 25 seconds. `macrillion.ca`, `macrillion.com` and `macrillion.app` had no registry record on 2026-12-23, so they looked available then.
 5. **Leaderboards**, if wanted. This needs a database. See "Trust" below first.
@@ -44,10 +44,13 @@ npm run content -- try waterfalls "websters"      # how one guess would score
 | `src/lib/tiers.ts` | Tier names, points, round count, timer |
 | `src/lib/daily.ts` | Hamilton time zone, dive numbers |
 | `src/lib/zones.ts` | Depths and names of the places in the dive |
+| `src/lib/motion.ts` | The dive: one moving depth that everything on screen follows |
+| `src/lib/sound.ts` | Sound effects, made with Web Audio. No audio files |
 | `src/lib/storage.ts` | Browser storage: current run, history, streak |
 | `src/app/api/run/route.ts` | The only API endpoint |
 | `src/components/Game.tsx` | Home, round and results screens |
 | `src/components/World.tsx`, `Squirrel.tsx` | All the artwork, as SVG |
+| `src/components/Particles.tsx` | Leaves, pages, steam, bubbles, streaks and sparks |
 
 ## How a dive works
 
@@ -56,7 +59,7 @@ The browser posts to `/api/run` with `start`, `guess`, `next` or `view`. Each re
 - The server's clock decides whether a guess is in time, with 1.5 s of grace for slow networks. Whatever is typed at zero is submitted automatically.
 - Prompts are sent one at a time, so nobody can look ahead without starting the clock.
 - Answers are revealed only once all seven rounds are closed.
-- Each rejected guess is logged as `{"event":"miss","prompt":...,"text":...}` with no player id. Once live, read these to find missing answers.
+- Each rejected guess is logged as `{"event":"miss","prompt":...,"text":...}` with no player id. A "did you mean" is logged as `"close"`. Once live, read these to find missing answers.
 
 ### Trust
 
@@ -103,13 +106,31 @@ The token stops people editing their time or score. It doesn't stop someone from
 | Tunnel Rat | `tunnel` | 85 | Very few people would get it |
 | One in a Macrillion | `gem` | 100 | One or two. Rare, but satisfying and gettable. Pick for fun, not maximum obscurity |
 
+General prompts need a student angle: would people argue about it at lunch? Skip world capitals and movie trivia, and keep opinion questions rare, because fair answers get rejected.
+
 A good prompt has 15 or more answers, something easy for a first-year, and a gem worth telling a friend about. Check facts against a source and list it. If you can't verify an entry, leave it out. Never mark your own AI-written list as reviewed.
 
-To schedule prompts, add a row of 7 ids to `dives`. Tests require all four topics in each dive and no repeats. Once live, only add rows to the end: the schedule is indexed by day number.
+To schedule prompts, add a row of 7 ids to `dives`. Tests require 3 McMaster (`campus`, `academics` or `lore`), 2 Hamilton and 2 `general` prompts in each dive, starting and ending on McMaster, with every prompt used exactly once. The usual order is McMaster (easy), Hamilton, general, McMaster, general, Hamilton, McMaster (hard). Once live, only add rows to the end: the schedule is indexed by day number.
 
 ### How matching works
 
-In order: exact spelling, ignoring spaces, without optional endings, then typos (none under 6 letters, 1 up to 10, 2 beyond that). Numbers are never corrected, so "52" can't become "51". A guess equally close to two answers is rejected. If a match feels wrong, fix it with aliases first.
+A guess is a hit, a close call or a miss. `src/lib/match.ts` tries, in order:
+
+1. **Hit:** exact spelling, then ignoring spaces, without optional endings, and in any word order.
+2. **Hit, small slip:** sounds the same ("guyat"), or a few typos: none under 5 letters, 1 up to 8, 2 up to 15, 3 beyond.
+3. **Close call:** more typos, or a swapped letter in a short name (Wilson and Wilton). The player is asked "Did you mean ...?" and can press Enter to accept.
+
+A suggestion shows the player an answer, so a guess must already have about 70% of the letters and the same first letter or sound. Keep that limit. The suggestion never says what the answer is worth.
+
+Codes and numbers are never corrected, so "52" can't become "51" and MATH 1B03 can't become MATH 1A03. A guess equally close to two answers is a miss.
+
+If a match feels wrong, add an alias. If a real but wrong answer is being turned into a right one, list it in the prompt's optional `decoys`. Thulium is stable, so it's a decoy for the radioactive elements.
+
+### Motion and sound
+
+`dive.to(depth)` in `src/lib/motion.ts` moves one number. The scenery, squirrel, particles, depth readout and sounds all follow it. To add an effect, listen with `dive.on(...)` for `start`, `mark` (every 100 m), `zone` and `land`. Don't add a second timer.
+
+With `prefers-reduced-motion`, dives jump straight to the new depth and particles are off. Sound can be muted with the corner button, which is remembered.
 
 ## Style
 
@@ -122,10 +143,11 @@ In order: exact spelling, ignoring spaces, without optional endings, then typos 
 
 Not yet written or checked:
 
-- Campus: study spots by floor, MSU presidents, faculty societies, Welcome Week events, things sold at Union Market, campus artworks
-- Academics: first-year courses, notorious courses, minors, co-op employers, things on a Mac transcript
-- Hamilton: Locke Street shops, breweries, Tiger-Cats players, bands from Hamilton, HSR stops near campus, Art Crawl venues
-- Lore: artists in the McMaster Museum of Art, Bertrand Russell's books, bands that played campus, Marauders championships, Silhouette headlines
+- Campus: MSU presidents, faculty societies, Welcome Week events, things sold at Union Market, campus artworks, honorary degree recipients
+- Academics: notorious courses, co-op employers, things on a Mac transcript
+- Hamilton: Locke Street shops, breweries, HSR stops near campus, Ottawa Street shops, hospitals, golf courses
+- Lore: bands that played campus, Marauders championships, Silhouette headlines
+- General: coffee orders, card games, Canadian banks, SI prefixes, lab equipment, cognitive biases, philosophers, laptop brands, streaming services, U Sports football teams
 
 <!-- BEGIN:nextjs-agent-rules -->
 

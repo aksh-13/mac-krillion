@@ -1,5 +1,9 @@
-import { memo } from "react";
+"use client";
+
+import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { dive, reducedMotion } from "@/lib/motion";
 import { MAX_DEPTH, ZONES } from "@/lib/zones";
+import { Particles, burst } from "./Particles";
 import { Squirrel } from "./Squirrel";
 
 /** Pixels of scenery per metre. The whole world is one tall drawing that slides behind the diver. */
@@ -56,6 +60,22 @@ const Campus = () => (
       <path d="M-62-154h132v40H-62z" fill="#7a003c" />
       <text x="4" y="-126" textAnchor="middle" fill="#fff" fontSize="21" fontWeight="800">MAIN CAMPUS</text>
     </g>
+  </svg>
+);
+
+const Cloud = ({ y, s, className }: { y: number; s: number; className: string }) => (
+  <svg className={`cloud ${className}`} viewBox="0 0 200 70" style={{ bottom: y, width: 200 * s }}><path d="M30 66a26 26 0 0 1 6-51 40 40 0 0 1 74-4 30 30 0 0 1 50 16 20 20 0 0 1 8 39z" fill="#fff" opacity=".8" /></svg>
+);
+
+/** The 51, running about as often as it feels like. */
+const Bus = () => (
+  <svg className="bus" viewBox="0 0 270 104">
+    <rect x="2" y="4" width="262" height="82" rx="10" fill="#fdbf57" />
+    <path d="M2 58h262v18a10 10 0 0 1-10 10H12A10 10 0 0 1 2 76z" fill="#495965" />
+    <g fill="#cfe9f3"><rect x="14" y="26" width="40" height="28" rx="3" /><rect x="60" y="26" width="40" height="28" rx="3" /><rect x="142" y="26" width="40" height="28" rx="3" /><rect x="226" y="22" width="34" height="38" rx="3" /></g>
+    <rect x="106" y="24" width="30" height="58" rx="2" fill="#9db8c2" /><rect x="188" y="24" width="32" height="58" rx="2" fill="#9db8c2" />
+    <rect x="96" y="7" width="124" height="14" rx="2" fill="#120d0f" /><text x="158" y="18" textAnchor="middle" fontSize="12" fontWeight="800" fill="#ffb066">51 UNIVERSITY</text>
+    {[54, 212].map((x) => <g key={x}><circle cx={x} cy="87" r="16" fill="#120d0f" /><circle cx={x} cy="87" r="7" fill="#a9b4b8" /></g>)}
   </svg>
 );
 
@@ -122,7 +142,9 @@ const Pool = () => (
 const Scenery = memo(function Scenery() {
   return (
     <>
+      <Cloud y={430} s={1.1} className="c1" /><Cloud y={330} s={0.7} className="c2" /><Cloud y={520} s={0.85} className="c3" />
       <Campus />
+      <Bus />
       <div className="layer soil" style={{ top: 0, height: at(1000) }} />
       <div className="layer library" style={{ top: at(1000), height: at(1500) }} />
       <div className="layer tunnels" style={{ top: at(2500), height: at(2000) }} />
@@ -136,11 +158,49 @@ const Scenery = memo(function Scenery() {
   );
 });
 
-export function World({ depth, diving }: { depth: number; diving: boolean }) {
+/** What the diver just earned, floated up beside the squirrel. `id` changes with every answer. */
+export type Gain = { id: string; text: string };
+
+export function World({ diving, gain }: { diving: boolean; gain: Gain | null }) {
+  const world = useRef<HTMLDivElement>(null);
+  const ground = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const [banner, setBanner] = useState<{ key: number; name: string } | null>(null);
+  const standing = useSyncExternalStore(dive.watch, () => dive.shown() === 0, () => true);
+
+  useEffect(() => {
+    const paint = () => {
+      ground.current!.style.transform = `translate3d(0, ${-at(dive.depth())}px, 0)`;
+      world.current!.style.setProperty("--v", dive.speed().toFixed(3));
+      world.current!.style.setProperty("--deep", (Math.max(0, dive.depth()) / MAX_DEPTH).toFixed(3));
+    };
+    paint();
+    const stopWatching = dive.watch(paint);
+    let key = 0;
+    const stopListening = dive.on((e) => {
+      if (e.type === "zone") {
+        setBanner({ key: ++key, name: e.name });
+        burst(e.index >= 3 ? ["#c8f5ff", "#7fd6ff", "#fff"] : ["#fdbf57", "#fff"], 26, 1.2);
+      }
+      if (e.type === "land" && !reducedMotion())
+        body.current?.animate([{ transform: "scale(1)" }, { transform: "scale(1.16, .8)", offset: 0.25 }, { transform: "scale(.93, 1.09)", offset: 0.55 }, { transform: "scale(1.03, .98)", offset: 0.8 }, { transform: "scale(1)" }], { duration: 620, easing: "ease-out" });
+    });
+    return () => {
+      stopWatching();
+      stopListening();
+    };
+  }, []);
+
   return (
-    <div className="world" aria-hidden="true">
-      <div className="ground" style={{ transform: `translate3d(0, ${-at(depth)}px, 0)` }}><Scenery /></div>
-      <Squirrel className={`diver ${diving ? "diving" : ""} ${depth === 0 ? "standing" : ""}`} />
+    <div className="world" aria-hidden="true" ref={world}>
+      <div className="ground" ref={ground}><Scenery /></div>
+      <div className="lamp" />
+      <Particles px={PX} />
+      <div className={`diver ${diving ? "diving" : ""} ${standing ? "standing" : ""}`}>
+        <div className="lean"><div ref={body}><Squirrel className="squirrel" /></div></div>
+        {gain && <span key={gain.id} className="gain">{gain.text}</span>}
+      </div>
+      {banner && <p key={banner.key} className="banner">{banner.name}</p>}
     </div>
   );
 }

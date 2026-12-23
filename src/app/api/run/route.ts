@@ -11,10 +11,10 @@ const body = z.discriminatedUnion("action", [
 ]);
 
 export type RunRequest = z.infer<typeof body>;
-export type RunResponse = { token: string; view: RunView; result?: "hit" | "miss" | "late" };
+export type RunResponse = { token: string; view: RunView; result?: "hit" | "close" | "miss" | "late"; suggestion?: string };
 
-const reply = (run: Run, now: number, result?: RunResponse["result"]) =>
-  Response.json({ token: sealToken(run), view: viewRun(run, now), result } satisfies RunResponse);
+const reply = (run: Run, now: number, result?: RunResponse["result"], suggestion?: string) =>
+  Response.json({ token: sealToken(run), view: viewRun(run, now), result, suggestion } satisfies RunResponse);
 
 export async function POST(request: Request) {
   const parsed = body.safeParse(await request.json().catch(() => null));
@@ -30,6 +30,6 @@ export async function POST(request: Request) {
 
   const g = guess(run, req.text, now);
   // Rejected answers are the best source of missing content. No player id is logged.
-  if (g.status === "miss") console.info(JSON.stringify({ event: "miss", prompt: run.ids[run.picks.length], text: req.text }));
-  return reply(g.status === "hit" ? g.run : run, now, g.status);
+  if (g.status === "miss" || g.status === "close") console.info(JSON.stringify({ event: g.status, prompt: run.ids[run.picks.length], text: req.text }));
+  return reply(g.status === "hit" ? g.run : run, now, g.status, g.status === "close" ? g.suggestion : undefined);
 }

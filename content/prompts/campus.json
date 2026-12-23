@@ -25,13 +25,13 @@
   },
   {
     "id": "campus-food", "text": "Name a place to get food or drink on campus", "set": "open", "optionalWords": ["cafe", "restaurant", "grill"],
-    "sources": ["https://hospitality.mcmaster.ca/locations/our-locations/", "https://msumcmaster.ca/service/"], "reviewed": false,
+    "sources": ["https://hospitality.mcmaster.ca/locations/our-locations/", "https://hospitality-mcmaster.libcal.com/hours", "https://www.hamiltonhealthsciences.ca/about-us/our-organization/our-locations/mcmaster-university-medical-centre/food-shops/", "https://msumcmaster.ca/service/"], "reviewed": false,
     "answers": {
       "frosh": ["Tim Hortons | Tims | Timmies", "Starbucks", "La Piazza | Piazza", "Centro | Centro@Commons | Commons"],
-      "keen": ["TwelvEighty | Twelve Eighty | 1280 | TwelvEighty Bar and Grill"],
-      "upper": ["Booster Juice", "Teriyaki Experience | Teriyaki", "Union Market | UM", "The Grind", "Bistro @ MKR | Bistro | The Bistro | Keyes Bistro", "Second Cup", "Pizza Pizza", "Chopped Leaf"],
-      "super": ["Bridges Café | Bridges", "Fireball Café | Fireball", "E-Café", "Bistro-2-Go | Bistro to Go", "Caffeine The Elements | Elements", "Café One", "Bymac"],
-      "tunnel": ["The Reactor Café | Reactor", "IAHS Café", "Refuelling Station", "Ecobean", "Café on Bay", "Williams Fresh Cafe | Williams"],
+      "keen": ["Pizza Pizza"],
+      "upper": ["TwelvEighty | Twelve Eighty | 1280 | TwelvEighty Bar and Grill", "Booster Juice", "Teriyaki Experience | Teriyaki", "Union Market | UM", "The Grind", "Bistro @ MKR | Bistro | The Bistro | Keyes Bistro", "Second Cup", "Chopped Leaf", "Ecobean", "Lincoln Alexander Hall | LAH | Lincoln Alexander | Linc"],
+      "super": ["Bridges Café | Bridges", "Fireball Café | Fireball", "E-Café", "Bistro-2-Go | Bistro to Go", "Caffeine The Elements | Elements", "Café One", "Bymac", "Corner Café | Hospital Café", "Math Café"],
+      "tunnel": ["The Reactor Café | Reactor", "IAHS Café", "Refuelling Station", "Café on Bay", "Williams Fresh Cafe | Williams", "Baywest Café", "Bar Lounge"],
       "gem": ["The Buttery | Buttery", "The Phoenix | Phoenix"]
     }
   },
@@ -81,6 +81,66 @@
       "super": ["OSCARplus | OSCAR Plus | Oscar", "MacVideo", "WeBWorK", "Mac Eats", "Piazza", "Gradescope", "Turnitin", "Python", "MATLAB", "Autodesk Inventor | Inventor", "LabFlow", "Pearson MyLab | MyLab | Mastering Chemistry", "McGraw Hill Connect | Connect", "WileyPLUS", "Microsoft OneDrive | OneDrive", "Zotero", "Anki", "SPSS", "RStudio", "Overleaf", "Notion", "Perusall"],
       "tunnel": ["LibCal", "Omni | Library Catalogue", "PebblePad", "Kaltura", "Respondus | LockDown Browser", "Hypothes.is | Hypothesis", "VMware Horizon | VMware"],
       "gem": ["SOLAR", "ELM | WebCT"]
+    }
+  },
+  {
+    "id": "eng-teams", "text": "Name a McMaster Engineering club or team", "set": "open", "optionalWords": ["team", "club", "society", "project", "chapter", "mcmaster", "mac"],
+    "sources": ["https://www.eng.mcmaster.ca/news/engineering-clubs-teams-and-societies-celebrated-at-year-end-gathering/", "https://ses.eng.mcmaster.ca/experiences/clubs-and-teams/", "https://www.eng.mcmaster.ca/news/five-mcmaster-engineering-clubs-and-teams-that-are-out-of-this-world/"], "reviewed": false,
+    "answers": {
+      "frosh": ["Formula Electric | MAC Formula Electric | Formula | Formula SAE", "Solar Car | McMaster Solar Car Project", "McMaster Engineering Society | MES", "DeltaHacks | Delta Hacks"],
+      "keen": ["Mars Rover | Rover"],
+      "upper": ["Baja Racing | Baja | Baja SAE", "Rocketry | McMaster Rocketry", "EcoCAR | Eco Car", "Engineering Musical | Mac Eng Musical | The Musical", "Women in Engineering | WiE | McMaster Women in Engineering Society", "Engineers Without Borders | EWB", "Concrete Toboggan | Concrete Toboggan Team | GNCTR"],
+      "super": ["Steel Bridge", "Concrete Canoe", "EngiQueers", "National Society of Black Engineers | NSBE", "Mac AI Society | Mac AI | AI Society", "Computer Science Society", "Software Engineering Society", "iBioMed Society", "Design League | McMaster Design League | Designathon", "Google Developer Student Club | GDSC | Google Developers Student Club | Google DSC", "Competitive Programming", "RoboMaster | MAC RoboMaster", "Sumobot | Sumobots"],
+      "tunnel": ["Seismic Design | Seismic", "Interdisciplinary Satellite Team | Satellite Team | MIST | Satellite", "Engineering and Management Society | MEMS", "Bachelor of Technology Association | BTA", "Custom Vehicle Team", "Water Treatment", "Planetary Society", "Quantum Club | Quantum", "Start Coding", "Engineering Hockey | Eng Hockey", "Engineering Rugby | Eng Rugby", "Heavy Construction", "NAYGN | North American Young Generation in Nuclear", "Institute of Transportation Engineers | ITE", "Underwater Robotics", "InfraTech | MES Infrastructure Technology", "Engineers With Disabilities"],
+      "gem": ["Reduced Gravity Team | MERGE | Experimental Reduced Gravity Team", "Engineering Jazz Band | Jazz Band"]
+    }
+  },
+  {
+    "id": "study-spots", "text": "Name a place to study on campus", "note": "Libraries, buildings and hangouts all count.", "set": "open", "optionalWords": ["library", "building", "hall", "centre", "cafe"],
+    "sources": ["https://library.mcmaster.ca/spaces/mills", "https://news.mcmaster.ca/new-spaces-open-on-campus-for-students/", "General campus knowledge: tiers need a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Mills Library | Mills | Mills Memorial Library", "Thode Library | Thode", "Student Centre | MUSC", "PGCLL | Peter George Centre | Peter George Centre for Living and Learning | Living Learning Centre"],
+      "keen": ["Health Sciences Library | HSL | Health Sci Library"],
+      "upper": ["Innis Library | Innis", "MDCL | Michael DeGroote Centre for Learning and Discovery", "The Hub | MSU Hub", "Hatch Centre | Hatch | Gerald Hatch Centre", "L.R. Wilson Hall | LRW | LR Wilson | Wilson Hall", "Engineering Technology Building | ETB", "John Hodgins Engineering Building | JHE", "DeGroote School of Business | DSB", "Mills Learning Commons | Learning Commons", "My residence | Residence | My room | My dorm | Dorm | Bed | My bed | Home"],
+      "super": ["Burke Science Building | BSB", "Information Technology Building | ITB", "Arthur Bourns Building | ABB", "Life Sciences Building | LSB", "McLean Centre | McLean Centre for Collaborative Discovery", "Commons Building | Centro | Commons", "The Phoenix | Phoenix", "TwelvEighty | 1280 | Twelve Eighty", "Starbucks", "Reactor Café", "Kenneth Taylor Hall | KTH", "Togo Salmon Hall | TSH", "Chester New Hall | CNH", "Psychology Building | PC", "General Sciences Building | GSB"],
+      "tunnel": ["Thode Makerspace | Makerspace", "Sherman Centre", "Mills Sixth Floor | Mills 6th Floor | Sixth Floor of Mills", "Ivor Wynne Centre | IWC", "Hamilton Hall", "University Hall", "Institute for Applied Health Sciences | IAHS", "Lincoln Alexander Hall", "MDCL 1305", "PGCLL B138", "T13 | Preliminary Laboratory"],
+      "gem": ["Lyons New Media Centre | Lyons | New Media Centre", "Archives and Research Collections | Mills Archives | Archives"]
+    }
+  },
+  {
+    "id": "acronyms", "text": "Name a McMaster acronym that isn't a building", "note": "Student groups, services, programs and research centres.", "set": "open", "optionalWords": [],
+    "sources": ["https://msumcmaster.ca/", "https://research.mcmaster.ca/", "https://academiccalendars.romcmaster.ca/content.php?catoid=65&navoid=14803", "General campus knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["MSU | McMaster Students Union", "BHSc", "PNB", "TA | Teaching Assistant"],
+      "keen": ["EFRT | Emergency First Response Team"],
+      "upper": ["MES", "SWC | Student Wellness Centre", "SAS | Student Accessibility Services", "iSci", "SSC | Student Success Centre", "MAPS", "CFMU", "OPIRG", "IBEHS | iBioMed", "HSR", "SRA | Student Representative Assembly", "RBG", "SWHAT", "DCS | DeGroote Commerce Society", "MSS | McMaster Science Society", "IRC | Inter-Residence Council"],
+      "super": ["PCC | Pride Community Centre", "PHRI", "MBA", "SOCS", "MHS | McMaster Humanities Society", "GSA | Graduate Students Association", "BHSS", "MUFA", "MIIETL | MacPherson Institute", "OUA"],
+      "tunnel": ["CCEM", "MIRA", "MMRI", "MITL", "CHEPA", "IIDR", "MARC", "MUNSS", "EOHSS", "ISS", "CUPE"],
+      "gem": ["LIVELab | Large Interactive Virtual Environment", "MERGE"]
+    }
+  },
+  {
+    "id": "campus-roads", "text": "Name a road or parking lot on McMaster's campus", "note": "Parking lots go by letter, like Lot M.", "set": "open", "optionalWords": ["street", "st", "avenue", "ave", "road", "rd", "drive", "dr", "crescent", "cres", "west", "south", "north", "way"],
+    "sources": ["https://www.openstreetmap.org (map data, December 2026)", "general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["University Avenue", "Lot M", "Sterling Street"],
+      "keen": ["Cootes Drive"],
+      "upper": ["Scholars Road", "College Crescent", "Main Street West", "Lot B", "Lot C", "Lot D", "Lot H", "Lot I", "Lot K", "Lot N", "Lot P", "Stadium Parking | Stadium Garage | Underground Stadium Parking"],
+      "super": ["Forsyth Avenue", "Lot A", "Lot G", "Lot J", "Lot L", "Lot Q", "Westaway Road"],
+      "tunnel": ["Stearn Drive", "Michell Crescent", "Health Sciences Parking | Hospital Parking | Health Sciences Complex Parking Structure"],
+      "gem": ["Bertram Brockhouse Way | Brockhouse Way", "Presidents Drive"]
+    }
+  },
+  {
+    "id": "campus-rec", "text": "Name a sport or activity you can do at Mac Athletics & Rec", "note": "Intramurals, classes and drop-ins all count. Varsity teams don't.", "set": "open", "optionalWords": ["class", "classes", "lessons", "intramural", "intramurals"],
+    "sources": ["https://active.mcmaster.ca/recreation/intramural-sports/", "https://active.mcmaster.ca/recreation/instructional-programs/", "https://active.mcmaster.ca/recreation/drop-ins/", "general knowledge: needs a check"], "reviewed": false,
+    "answers": {
+      "frosh": ["Basketball", "Soccer | Indoor Soccer | Outdoor Soccer", "Volleyball | Beach Volleyball", "Swimming | Lane Swim | Swim", "Weightlifting | Weights | Lifting | Gym | Working Out"],
+      "keen": ["Rock Climbing | Climbing | Bouldering"],
+      "upper": ["Badminton", "Yoga", "Dodgeball", "Ultimate Frisbee | Ultimate | Frisbee", "Squash", "Table Tennis | Ping Pong", "Tennis", "Hockey | Ball Hockey | Ice Hockey", "Running | Track | Jogging", "Pilates"],
+      "super": ["Flag Football", "Softball | Slo-Pitch | Slow Pitch", "Pickleball", "Dance | Hip Hop | Hip Hop Dance", "Spikeball | Roundnet", "Karate", "Muay Thai", "Cricket", "Self Defence | Self Defense", "Spin | Cycling | Spin Class", "Skating | Ice Skating", "Taekwondo"],
+      "tunnel": ["Fencing", "Ballroom Dancing | Ballroom | Latin Dance | Salsa", "Ballet", "Handball", "Kickball", "Hiking", "Jiu-Jitsu | BJJ | Brazilian Jiu Jitsu", "First Aid | First Aid Course", "Barre", "Water Polo"],
+      "gem": ["Innertube Water Polo | Inner Tube Water Polo", "Innertube Basketball | Inner Tube Basketball"]
     }
   }
 ]
