@@ -1,19 +1,19 @@
 {
-  "epoch": "2026-12-23",
+  "epoch": null,
   "dives": [
-    ["residences", "waterfalls", "energy-drinks", "alumni", "citation-styles", "westdale-streets", "subject-codes"],
-    ["campus-food", "hamilton-parks", "calculator-functions", "marauders-sports", "ontario-universities", "ticats", "computer-courses"],
-    ["campus-buildings", "bus-routes", "fast-food", "psych-courses", "radioactive-elements", "hamilton-hockey", "presidents-chancellors"],
-    ["msu-services", "off-campus-food", "programming-languages", "alumni-screen", "logical-fallacies", "hamilton-museums", "first-year-courses"],
-    ["campus-software", "neighbourhoods", "pizza-toppings", "oua-rivals", "greek-letters", "arkells-songs", "history-courses"],
-    ["engineering-programs", "hamilton-malls", "backpack", "mac-athletes", "amino-acids", "hamilton-mayors", "languages"],
-    ["study-spots", "hamilton-cafes", "social-apps", "health-programs", "eponymous-units", "filmed-in-hamilton", "named-buildings"],
-    ["msu-clubs", "downtown-streets", "tims-menu", "science-majors", "shakespeare", "mountain-ways", "famous-faculty"],
-    ["campus-rec", "gtha", "fonts", "commerce-courses", "nuclear-countries", "cootes-animals", "building-codes"],
-    ["arts-majors", "hamilton-festivals", "instant-noodles", "eng-teams", "excel-functions", "hamilton-musicians", "grad-programs"],
-    ["degrees", "go-stations", "board-games", "oua-nicknames", "stats-terms", "hamilton-libraries", "mac-politicians"],
-    ["acronyms", "hamilton-landmarks", "study-apps", "second-year-courses", "bones", "james-north", "museum-artists"],
-    ["minors", "mountain-streets", "bubble-tea", "campus-roads", "ontario-colleges", "famous-hamiltonians", "eng-courses"],
-    ["math-topics", "hamilton-teams", "canadian-universities", "research-centres", "grade-12-courses", "high-schools", "russell-books"]
+    ["residences", "waterfalls", "energy-drinks", "alumni", "study-apps", "westdale-streets", "subject-codes"],
+    ["campus-food", "hamilton-parks", "calculator-functions", "marauders-sports", "ontario-universities", "ticats", "campus-roads"],
+    ["campus-buildings", "bus-routes", "fast-food", "research-centres", "radioactive-elements", "hamilton-hockey", "presidents-chancellors"],
+    ["msu-services", "off-campus-food", "programming-languages", "alumni-screen", "logical-fallacies", "james-north", "first-year-courses"],
+    ["campus-software", "neighbourhoods", "pizza-toppings", "oua-rivals", "greek-letters", "arkells-songs", "museum-artists"],
+    ["engineering-programs", "hamilton-malls", "backpack", "mac-athletes", "amino-acids", "hamilton-teams", "languages"],
+    ["study-spots", "hamilton-cafes", "social-apps", "health-programs", "canadian-universities", "filmed-in-hamilton", "named-buildings"],
+    ["msu-clubs", "famous-hamiltonians", "tims-menu", "science-majors", "shakespeare", "mountain-ways", "famous-faculty"],
+    ["campus-rec", "gtha", "fonts", "acronyms", "nuclear-countries", "cootes-animals", "building-codes"],
+    ["arts-majors", "hamilton-festivals", "instant-noodles", "eng-teams", "bones", "hamilton-musicians", "eng-courses"],
+    ["degrees", "go-stations", "board-games", "oua-nicknames", "bubble-tea", "hamilton-landmarks", "mac-politicians"],
+    ["commerce-courses", "hamilton-libraries", "citation-styles", "computer-courses", "excel-functions", "mountain-streets", "history-courses"],
+    ["psych-courses", "hamilton-museums", "ontario-colleges", "math-topics", "stats-terms", "downtown-streets", "grad-programs"],
+    ["second-year-courses", "hamilton-mayors", "grade-12-courses", "minors", "eponymous-units", "high-schools", "russell-books"]
   ]
 }

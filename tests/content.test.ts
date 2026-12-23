@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { findCollisions, getPrompt, prompts, schedule } from "../src/lib/content";
-import { diveIds, diveNumber, hamiltonDate } from "../src/lib/daily";
+import { diveIds, diveNumber, hamiltonDate, testIds } from "../src/lib/daily";
 import { findMatch, matchAnswer } from "../src/lib/match";
 
 test("prompt ids are unique", () => assert.equal(new Set(prompts.map((p) => p.id)).size, prompts.length));
@@ -32,6 +32,11 @@ test("the day rolls over at midnight in Hamilton, in winter and summer", () => {
 test("dive numbers count from the epoch and the schedule wraps", () => {
   assert.equal(diveNumber("2027-01-04", "2027-01-04"), 1);
   assert.equal(diveNumber("2027-01-14", "2027-01-04"), 11);
-  assert.equal(diveNumber("2026-01-01", "2027-01-04"), 1);
   assert.deepEqual(diveIds(3, [["a"], ["b"]]), ["a"]);
+});
+test("before launch, only the last three dives are used", () => {
+  assert.equal(diveNumber("2027-01-03", "2027-01-04"), 0);
+  assert.equal(diveNumber("2027-01-04", null), 0);
+  const dives = [["a"], ["b"], ["c"], ["d"], ["e"]];
+  assert.deepEqual(["2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04"].map((d) => testIds(d, dives)[0]).sort().filter((x, i, all) => x !== all[i - 1]), ["c", "d", "e"]);
 });

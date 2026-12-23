@@ -1,12 +1,12 @@
 # Macrillion
 
-A daily McMaster trivia game modelled on [Krillion](https://krillion.io). Seven prompts, 25 seconds each. Rarer answers sink a squirrel deeper, from the campus lawn to the reactor core.
+A daily McMaster trivia game modelled on [Krillion](https://krillion.io). Seven prompts, 25 seconds each. Rarer answers sink a grey eagle deeper, from the campus lawn to the reactor core.
 
 Two friends are building this: one started it, the other is finishing it. Both work with coding agents, so this file is the shared context. Keep it current when you change how something works. The reasons behind the design are in [docs/design.md](docs/design.md).
 
 ## State of the project
 
-Working and tested: the daily game from start to results, sharing, streaks, resuming after a refresh, and "did you mean" suggestions, animated dives with sound, and a bank of 98 prompts (14 dives).
+Working and tested: the daily game from start to results, sharing, streaks, resuming after a refresh, and "did you mean" suggestions, animated dives with sound, a test mode, and a bank of 98 prompts (14 dives).
 
 **Not ready to launch.** Every prompt has `"reviewed": false`. An AI wrote the lists from public sources and general knowledge, and ranked every tier by judgment. A Mac student needs to check them.
 
@@ -14,7 +14,7 @@ Working and tested: the daily game from start to results, sharing, streaks, resu
 
 1. **Review the 98 prompts.** Fix wrong entries, add missing ones, argue about tiers, then set `"reviewed": true`. Start with prompts whose `sources` say "from memory" or "general knowledge". `npm run content` lists every prompt, and `grep -n "general knowledge\|from memory" content/prompts/*.json` finds those. Among the McMaster and Hamilton ones, check `campus-software`, `research-centres`, `alumni-screen`, `hamilton-landmarks`, `building-codes`, `acronyms`, `study-spots`, `ticats`, `high-schools`, `campus-roads`, `campus-rec`, `mountain-ways` and `hamilton-teams` first.
 2. **Write more prompts.** The schedule repeats after 14 days. Aim for at least 30 dives before launch. Ideas are at the bottom of this file.
-3. **Set the launch date.** Change `epoch` in `content/schedule.json` to launch day so that day is #1. Don't change it after launch.
+3. **Set the launch date.** `epoch` in `content/schedule.json` is `null`, which means test mode. Set it to launch day so that day is #1. Don't change it after launch.
 4. **Deploy.** Any Node host that runs Next.js works. Set `RUN_SECRET`. Add rate limiting to `/api/run`, because guesses are otherwise unlimited within the 25 seconds. `macrillion.ca`, `macrillion.com` and `macrillion.app` had no registry record on 2026-12-23, so they looked available then.
 5. **Leaderboards**, if wanted. This needs a database. See "Trust" below first.
 6. Later: archive, prompt submissions, friend groups, themed packs, a party mode.
@@ -49,7 +49,8 @@ npm run content -- try waterfalls "websters"      # how one guess would score
 | `src/lib/storage.ts` | Browser storage: current run, history, streak |
 | `src/app/api/run/route.ts` | The only API endpoint |
 | `src/components/Game.tsx` | Home, round and results screens |
-| `src/components/World.tsx`, `Squirrel.tsx` | All the artwork, as SVG |
+| `src/components/World.tsx`, `Eagle.tsx`, `Squirrel.tsx` | All the artwork, as SVG |
+| `src/components/Mascot.tsx` | Picks which character is in the game |
 | `src/components/Particles.tsx` | Leaves, pages, steam, bubbles, streaks and sparks |
 
 ## How a dive works
@@ -114,6 +115,8 @@ A good prompt has 15 or more answers, something easy for a first-year, and a gem
 
 To schedule prompts, add a row of 7 ids to `dives`. Tests require 3 McMaster (`campus`, `academics` or `lore`), 2 Hamilton and 2 `general` prompts in each dive, starting and ending on McMaster, with every prompt used exactly once. The usual order is McMaster (easy), Hamilton, general, McMaster, general, Hamilton, McMaster (hard). Once live, only add rows to the end: the schedule is indexed by day number.
 
+Until launch day, players get test dives: the last three rows (`TEST_DIVES`), in rotation, labelled "test dive". Keep the plainest prompts there so the good ones are still fresh at launch.
+
 ### How matching works
 
 A guess is a hit, a close call or a miss. `src/lib/match.ts` tries, in order:
@@ -130,13 +133,16 @@ If a match feels wrong, add an alias. If a real but wrong answer is being turned
 
 ### Motion and sound
 
-`dive.to(depth)` in `src/lib/motion.ts` moves one number. The scenery, squirrel, particles, depth readout and sounds all follow it. To add an effect, listen with `dive.on(...)` for `start`, `mark` (every 100 m), `zone` and `land`. Don't add a second timer.
+`dive.to(depth)` in `src/lib/motion.ts` moves one number. The scenery, diver, particles, depth readout and sounds all follow it. To add an effect, listen with `dive.on(...)` for `start`, `mark` (every 100 m), `zone` and `land`. Don't add a second timer.
+
+The world is drawn at 5 px per metre (`PX` in `World.tsx`), about 35,000 px in all. It is a stack of tiles, and only those near the diver are displayed. New scenery goes inside a tile.
 
 With `prefers-reduced-motion`, dives jump straight to the new depth and particles are off. Sound can be muted with the corner button, which is remembered.
 
 ## Style
 
 - Colours are maroon `#7A003C` and gold `#FDBF57`. Text is set in Barlow, headings and signs in Barlow Condensed.
+- The eagle is original, but McMaster's own mascot is also an eagle. Get McMaster Athletics' OK before the public launch, or switch back to the squirrel in `Mascot.tsx`.
 - Everything is original art. Don't use McMaster's crest, logo or mascot, or Krillion's assets. Keep the "not affiliated" line on the home page.
 - The input stays in the top half of the screen so phone keyboards don't cover it.
 - Copy is short and plain. Jokes go in tier names and scenery, not in instructions.

@@ -1,6 +1,6 @@
 :root {
   --maroon: #7a003c; --deep: #4d0026; --ink: #2c0a19; --gold: #fdbf57; --paper: #fff;
-  --diver-y: 66vh; --spring: cubic-bezier(.2, 1.35, .4, 1); --glide: cubic-bezier(.2, .8, .2, 1);
+  --diver-y: 66vh; --lag: 11vh; --spring: cubic-bezier(.2, 1.35, .4, 1); --glide: cubic-bezier(.2, .8, .2, 1);
 }
 * { box-sizing: border-box; margin: 0; }
 html { background: #bcd9e4; }
@@ -13,31 +13,33 @@ button:disabled { opacity: .6; cursor: default; }
 
 /* Scenery */
 .world { position: fixed; inset: 0; overflow: hidden; background: linear-gradient(#8fbfd6, #dcebec 70%); }
-.ground { position: absolute; top: var(--diver-y); left: 0; right: 0; will-change: transform; }
+.ground { position: absolute; top: var(--diver-y); left: 0; right: 0; }
 .particles { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* The suit's headlamp: the world darkens away from the squirrel as it gets deeper. */
+/* The suit's headlamp: the world darkens away from the diver as it gets deeper. */
 .lamp { position: absolute; inset: 0; opacity: calc(var(--deep, 0) * .75); background: radial-gradient(circle at 50% var(--diver-y), transparent 120px, #05030a 75%); }
-.layer { position: absolute; left: 0; right: 0; }
+.tile { position: absolute; top: 0; left: 0; right: 0; }
 .soil { background: #4a2a22; } .library { background: #5a1230; } .tunnels { background: #27322f; }
-.pool { background: linear-gradient(#0d5478, #072b4a 35%, #041a33); }
+/* --p is how deep the tile is, 0 to 1, so the water darkens evenly across the whole pool. */
+.pool { background: color-mix(in srgb, #0d5478 calc((1 - var(--p, 0)) * 250%), #041a33); }
 .art { position: absolute; left: 50%; width: 1400px; transform: translateX(-50%); overflow: visible; }
 .mark { position: absolute; left: 0; padding: 2px 0 0 10px; width: 64px; border-top: 3px solid #ffffffa6; font-weight: 600; font-size: .95rem; color: #ffffffd9; }
+.mark { white-space: nowrap; } .mark.small { width: 34px; opacity: .6; border-top-width: 2px; }
 .zone-mark { position: absolute; right: 0; translate: 0 -100%; padding: 4px 14px; background: var(--gold); color: var(--ink); font-weight: 800; font-size: 1.1rem; }
 .diver { position: absolute; top: var(--diver-y); left: 50%; width: 132px; margin-left: -66px; translate: 0 -62%; transition: translate .7s var(--glide), left .6s var(--glide); }
-.squirrel { display: block; width: 100%; overflow: visible; animation: bob 3.4s ease-in-out infinite; filter: drop-shadow(0 0 1px #ffffff80); }
-/* --v is the current speed, 0 to 1. The squirrel tips over into a head-first dive, then rights itself. */
-.lean { transform: rotate(calc(var(--v, 0) * 168deg)) scale(calc(1 - var(--v, 0) * .1), calc(1 + var(--v, 0) * .16)); }
+.mascot { display: block; width: 100%; overflow: visible; animation: bob 3.4s ease-in-out infinite; filter: drop-shadow(0 0 1px #ffffff80); }
+/* --v is the current speed, 0 to 1. The diver tips over into a head-first dive and outruns the camera, which catches up as it slows. */
+.lean { transform: translateY(calc(var(--v, 0) * var(--lag))) rotate(calc(var(--v, 0) * 168deg)) scale(calc(1 - var(--v, 0) * .16), calc(1 + var(--v, 0) * .3)); }
 .arm-l { transform-origin: 49px 108px; transform: rotate(calc(var(--v, 0) * 120deg)); }
 .arm-r { transform-origin: 102px 108px; transform: rotate(calc(var(--v, 0) * -120deg)); }
-.eyes { transform-origin: 76px 59px; animation: blink 4.6s infinite; }
-.gain { position: absolute; left: 100%; top: 6%; font: 800 2rem/1 var(--font-sign), sans-serif; color: var(--gold); white-space: nowrap; text-shadow: 0 2px 0 var(--ink); opacity: 0; animation: gain 2s var(--glide); }
+.eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
+.gain { position: absolute; left: 50%; bottom: 104%; translate: -50% 0; font: 800 2rem/1 var(--font-sign), sans-serif; color: var(--gold); white-space: nowrap; text-shadow: 0 2px 0 var(--ink); opacity: 0; animation: gain 2s var(--glide); }
 .banner { position: absolute; left: 0; right: 0; bottom: 9vh; text-align: center; font: 800 clamp(2.2rem, 9vw, 4.6rem)/1 var(--font-sign), sans-serif; color: #fff; text-shadow: 0 3px 0 #0006; opacity: 0; animation: banner 2.4s var(--glide); }
 .cloud { position: absolute; left: 0; animation: drift 70s linear infinite; } .cloud.c2 { animation-duration: 95s; animation-delay: -40s; } .cloud.c3 { animation-duration: 120s; animation-delay: -80s; }
 .bus { position: absolute; bottom: 100%; left: 0; width: 190px; margin-bottom: -3px; animation: bus 26s linear infinite 3s backwards; }
 .diver.standing { translate: 0 -96%; }
 /* Off to one side on the home screen, so the title and buttons have room. */
 .diver.standing:not(.diving) { left: max(76px, 50% - 230px); }
-.diver.standing .squirrel { transform-origin: 50% 100%; animation: breathe 2.8s ease-in-out infinite; }
+.diver.standing .mascot { transform-origin: 50% 100%; animation: breathe 2.8s ease-in-out infinite; }
 .tail { transform-origin: 108px 146px; animation: wag 2.6s ease-in-out infinite; }
 .glow { animation: glow 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 .flicker { animation: flicker 5s steps(1) infinite; }
@@ -108,6 +110,7 @@ button:disabled { opacity: .6; cursor: default; }
 .bar i.low { background: #ff7a5c; }
 form { display: flex; gap: 8px; margin-top: 14px; }
 input { flex: 1; min-width: 0; font: 700 1.2rem/1 var(--font-body), sans-serif; padding: 13px 14px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); }
+#keyboard { position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; opacity: 0; pointer-events: none; font-size: 16px; }
 input::placeholder { color: #7b626c; font-weight: 500; }
 input[readonly] { background: #f3dfe8; }
 .status { min-height: 1.5em; margin-top: 10px; }
@@ -139,4 +142,4 @@ input[readonly] { background: #f3dfe8; }
 
 @media (max-width: 640px) { .diver { width: 108px; margin-left: -54px; } .mark { font-size: .8rem; width: 52px; padding-left: 6px; } .zone-mark { font-size: .9rem; padding: 3px 10px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-@media (max-height: 560px) { :root { --diver-y: 90vh; } .home { padding-top: 18px; } .fine { position: static; margin-top: 16px; border-radius: 6px; } }
+@media (max-height: 560px) { :root { --diver-y: 90vh; --lag: 0vh; } .home { padding-top: 18px; } .fine { position: static; margin-top: 16px; border-radius: 6px; } }

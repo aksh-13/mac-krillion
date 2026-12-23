@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RunRequest, RunResponse } from "@/app/api/run/route";
-import { hamiltonDate } from "@/lib/daily";
+import { diveName, hamiltonDate } from "@/lib/daily";
 import type { RoundView, RunView, SummaryView } from "@/lib/run";
-import { dive } from "@/lib/motion";
+import { dive, diveMs } from "@/lib/motion";
 import { diveSound, loadMuted, setMuted, sound, unlockSound } from "@/lib/sound";
 import { shareText } from "@/lib/share";
 import { clearSave, entryFor, loadHistory, loadSave, recordResult, storeSave, streak, type Entry, type History, type Save } from "@/lib/storage";
@@ -26,6 +26,12 @@ async function call(req: RunRequest): Promise<RunResponse> {
 /** Long enough to see a card leave. Matches the `leave` animation in globals.css. */
 const LEAVE_MS = 240;
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+/**
+ * Phones only open the keyboard straight from a tap, and the next prompt's box doesn't exist yet at that point.
+ * Focusing this hidden box opens it, and the real one takes over when it appears.
+ */
+const openKeyboard = () => { if (matchMedia("(pointer: coarse)").matches) document.getElementById("keyboard")?.focus({ preventScroll: true }); };
 
 const useDepth = () => useSyncExternalStore(dive.watch, dive.shown, () => 0);
 const Depth = () => <>{formatDepth(useDepth())}</>;
@@ -50,14 +56,9 @@ export function Game() {
   const [quiet, setQuiet] = useState(false);
   /** Date of the dive on screen in this tab. */
   const playing = useRef("");
+  const opened = useRef(false);
 
   useEffect(() => dive.on(diveSound), []);
-  useEffect(() => {
-    setQuiet(loadMuted());
-    setSave(loadSave());
-    setHistory(loadHistory());
-    setReady(true);
-  }, []);
 
   const send = useCallback(async (req: RunRequest): Promise<RunResponse | null> => {
     setBusy(true);
@@ -98,18 +99,35 @@ export function Game() {
     else await send(entry.kind === "resume" ? { action: "view", token: entry.save.token } : { action: "start" });
   };
 
+  // A refresh goes straight back to the same prompt or the results. Showing the home page looked like a lost dive.
+  useEffect(() => {
+    if (opened.current) return;
+    opened.current = true;
+    setQuiet(loadMuted());
+    const [saved, past, today] = [loadSave(), loadHistory(), hamiltonDate(Date.now())];
+    setSave(saved);
+    setHistory(past);
+    const entry = entryFor(saved, past, today);
+    if (entry.kind !== "resume" || entry.save.date !== today) return setReady(true);
+    void send({ action: "view", token: entry.save.token }).then((res) => {
+      if (res) dive.jump(res.view.points * METRES_PER_POINT);
+      setReady(true);
+    });
+  }, [send]);
+
   const depth = (view?.points ?? 0) * METRES_PER_POINT;
-  useEffect(() => dive.to(depth), [depth]);
+  useEffect(() => { if (ready) dive.to(depth); }, [depth, ready]);
   const pick = view && !view.done ? view.current : null;
   return (
     <>
-      <World diving={view !== null && !view.done} gain={pick && view && !view.done ? { id: `${view.n}-${view.round}`, text: `+${formatDepth(pick.points * METRES_PER_POINT)}` } : null} />
+      <World diving={view !== null && !view.done} gain={pick && view && !view.done ? { id: `${view.n}-${view.round}`, text: `+${formatDepth(pick.points * METRES_PER_POINT)}`, size: pick.points / 100, ms: diveMs(pick.points * METRES_PER_POINT) } : null} />
       <main className={view ? (view.done ? "screen summary" : "screen round") : "screen home"}>
-        {!view && <Home ready={ready} busy={busy} entry={entryFor(save, history, hamiltonDate(Date.now()))} history={history} onOpen={open} />}
+        {!view && (ready || !save) && <Home ready={ready} busy={busy} entry={entryFor(save, history, hamiltonDate(Date.now()))} history={history} onOpen={open} />}
         {view && !view.done && <Round key={view.round} view={view} token={save!.token} busy={busy} send={send} />}
         {view?.done && <Summary view={view} history={history} onToday={() => void open()} />}
         {error && <p className="error" role="alert">{error}</p>}
       </main>
+      <input id="keyboard" tabIndex={-1} aria-hidden="true" autoComplete="off" />
       <button className="mute" aria-pressed={!quiet} aria-label="Sound" title={quiet ? "Sound is off" : "Sound is on"} onClick={() => { unlockSound(); setMuted(!quiet); setQuiet(!quiet); if (quiet) sound.close(); }}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor" />{quiet ? <path d="m16 9 6 6m0-6-6 6" /> : <path d="M16 8.500q3 3.500 0 7M19 6q5 6 0 12" />}</svg>
       </button>
@@ -123,6 +141,7 @@ function Home({ ready, busy, entry, history, onOpen }: { ready: boolean; busy: b
   const open = async () => {
     unlockSound();
     sound.next();
+    if (entry.kind === "start") openKeyboard();
     setLeaving(true);
     await wait(LEAVE_MS);
     await onOpen();
@@ -162,6 +181,7 @@ function Round({ view, token, busy, send }: { view: RoundView; token: string; bu
   const [leaving, setLeaving] = useState(false);
   const [expired, setExpired] = useState(view.remainingMs === 0);
   const input = useRef<HTMLInputElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
   const deadline = useRef(0);
   const lockedAt = useRef(0);
   const gone = useRef(false);
@@ -226,16 +246,25 @@ function Round({ view, token, busy, send }: { view: RoundView; token: string; bu
     return () => clearInterval(id);
   }, [locked]);
 
+  // Once a round is settled, leave the text box so phone keyboards close. On a computer, Enter still works from the button.
+  useEffect(() => {
+    if (!locked || busy || leaving) return;
+    input.current?.blur();
+    button.current?.focus({ preventScroll: true });
+  }, [locked, busy, leaving]);
+
   /** Sends the card off first. The server starts the next clock only when it's asked, so this costs no time. */
   async function leave() {
     if (gone.current) return;
     gone.current = true;
     setLeaving(true);
     sound.next();
+    if (!last) openKeyboard();
     await wait(LEAVE_MS);
     if (await send({ action: "next", token })) return;
     gone.current = false;
     setLeaving(false);
+    if (!locked) input.current?.focus({ preventScroll: true });
   }
 
   function onSubmit(e: React.FormEvent) {
@@ -273,7 +302,7 @@ function Round({ view, token, busy, send }: { view: RoundView; token: string; bu
             maxLength={80} placeholder={expired && !pick ? "Time's up" : "Type an answer"} enterKeyHint={locked ? "next" : "go"}
             autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}
           />
-          <button className="go" disabled={busy || leaving}>{locked ? (last ? "Results" : "Next") : "Dive"}</button>
+          <button ref={button} className="go" disabled={busy || leaving}>{locked ? (last ? "Results" : "Next") : "Dive"}</button>
         </form>
         <div className="status" aria-live="polite">
           {pick ? (
@@ -314,7 +343,7 @@ function Summary({ view, history, onToday }: { view: SummaryView; history: Histo
   return (
     <>
       <section className="sign total">
-        <p className="note">Macrillion #{view.n}</p>
+        <p className="note">Macrillion {diveName(view.n)}</p>
         <h1><Depth /></h1>
         <p className="reached">You reached: {zoneAt(depth)}</p>
         <p className="squares" aria-label={`${view.rounds.filter((r) => r.pick).length} of ${ROUNDS} answered`}>{view.rounds.map((r, i) => <span key={i} style={{ "--i": i } as React.CSSProperties}>{r.pick ? tierById(r.pick.tier).emoji : "⬛"}</span>)}</p>

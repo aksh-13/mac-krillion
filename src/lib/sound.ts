@@ -104,7 +104,8 @@ export function diveSound(e: DiveEvent) {
     const root = 220 / 2 ** (e.index / 3);
     return [1, 1.5, 2.01].forEach((r, i) => play({ hz: root * r, s: 1.6 - i * 0.3, vol: 0.2 / (i + 1), at: i * 0.05 }));
   }
-  play({ hz: 130, to: 48, s: 0.32, vol: 0.35 });
+  // Bigger falls land harder.
+  play({ hz: 130, to: 40, s: 0.32 + e.force * 0.5, vol: 0.28 + e.force * 0.3 });
 }
 
 const CHORDS: Record<TierId, number[]> = { frosh: [523], keen: [523, 587], upper: [523, 659], super: [523, 659, 784], tunnel: [523, 659, 784, 988], gem: [523, 659, 784, 1047, 1319, 1568] };

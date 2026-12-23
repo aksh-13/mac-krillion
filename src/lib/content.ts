@@ -33,7 +33,8 @@ const promptSchema = z.strictObject({
   }),
 });
 const scheduleSchema = z.strictObject({
-  epoch: z.iso.date(),
+  /** Launch day. Until then (or while null) the site runs test dives. */
+  epoch: z.iso.date().nullable(),
   dives: z.array(z.array(z.string()).length(ROUNDS)).min(1),
 });
 

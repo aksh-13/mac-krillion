@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { getPrompt, hasPrompt, schedule } from "./content";
-import { diveIds, diveNumber, hamiltonDate } from "./daily";
+import { diveIds, diveNumber, hamiltonDate, testIds } from "./daily";
 import { findMatch } from "./match";
 import { ROUNDS, ROUND_MS, TIERS, tierById, type TierId } from "./tiers";
 
@@ -34,7 +34,7 @@ const total = (picks: (Pick | null)[]) => picks.reduce((sum, p) => sum + (p ? ti
 export function startRun(now: number): Run {
   const date = hamiltonDate(now);
   const n = diveNumber(date, schedule.epoch);
-  return { n, date, ids: diveIds(n, schedule.dives), picks: [], current: null, startedAt: now };
+  return { n, date, ids: n === 0 ? testIds(date, schedule.dives) : diveIds(n, schedule.dives), picks: [], current: null, startedAt: now };
 }
 
 export function guess(run: Run, text: string, now: number): Guess {

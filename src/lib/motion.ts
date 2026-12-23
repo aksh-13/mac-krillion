@@ -1,21 +1,22 @@
 import { ZONES } from "./zones";
 
 /**
- * The one moving number behind the dive. The scenery, particles, squirrel, depth readout and sounds all
+ * The one moving number behind the dive. The scenery, particles, diver, depth readout and sounds all
  * follow it, so they stay in step. Client only.
  */
 export type DiveEvent =
   | { type: "start"; from: number; to: number; ms: number }
   | { type: "mark"; depth: number }
   | { type: "zone"; name: string; index: number }
-  | { type: "land"; depth: number };
+  | { type: "land"; depth: number; force: number };
 
 const MARK_EVERY = 100; // metres between the notes you hear on the way down
-const WIND_UP = 0.13; // share of the dive spent crouching before the plunge
+const WIND_UP = 0.08; // share of the dive spent crouching before the plunge
 
-/** Longer falls take longer, but never so long that they eat into the next prompt. */
-export const diveMs = (metres: number) => Math.min(3200, 850 + Math.sqrt(Math.abs(metres)) * 32);
-const smooth = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+/** About 2 s for a Frosh answer and 5 s for a gem. The next prompt only starts when asked for, so a long fall costs no time. */
+export const diveMs = (metres: number) => Math.min(5200, 700 + Math.sqrt(Math.abs(metres)) * 130);
+/** Drops away quickly, then takes its time slowing down. */
+const smooth = (t: number) => { const u = t ** 0.76; return u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; };
 /** 0 to 1, with a small hop upwards first. `hop` is a fraction of the whole distance. */
 export const divePath = (t: number, hop: number) => (t < WIND_UP ? -hop * Math.sin((Math.PI * t) / WIND_UP) : smooth((t - WIND_UP) / (1 - WIND_UP)));
 
@@ -47,6 +48,12 @@ export const dive = {
     listeners.add(f);
     return () => void listeners.delete(f);
   },
+  /** Goes to a depth without falling there, for picking a dive back up after a refresh. */
+  jump(next: number) {
+    cancelAnimationFrame(frame);
+    target = next;
+    set(next, 0);
+  },
   to(next: number) {
     if (next === target) return;
     cancelAnimationFrame(frame);
@@ -56,23 +63,23 @@ export const dive = {
     // A hidden tab gets no animation frames, so it would never arrive.
     if (distance <= 0 || reducedMotion() || document.hidden) {
       set(next, 0);
-      if (distance > 0) tell({ type: "land", depth: next });
+      if (distance > 0) tell({ type: "land", depth: next, force: 0 });
       return;
     }
     const ms = diveMs(distance);
-    const hop = Math.min(24, distance * 0.1) / distance;
-    const force = 0.5 + 0.5 * Math.min(1, distance / 1000);
+    const hop = Math.min(16, distance * 0.06) / distance;
+    const force = 0.55 + 0.45 * Math.min(1, distance / 1000);
     const t0 = performance.now();
     tell({ type: "start", from, to: next, ms });
     const step = (now: number) => {
       const t = document.hidden ? 1 : Math.min(1, Math.max(0, (now - t0) / ms));
       const before = depth;
       const slope = t < WIND_UP ? 0 : (smooth(Math.min(1, (t - WIND_UP) / (1 - WIND_UP) + 0.01)) - smooth(Math.max(0, (t - WIND_UP) / (1 - WIND_UP) - 0.01))) / 0.06;
-      set(t === 1 ? next : from + distance * divePath(t, hop), t === 1 ? 0 : slope * force);
+      set(t === 1 ? next : from + distance * divePath(t, hop), t === 1 ? 0 : Math.min(1, slope) * force);
       if (Math.floor(depth / MARK_EVERY) > Math.floor(Math.max(from, before) / MARK_EVERY)) tell({ type: "mark", depth });
       ZONES.forEach((z, index) => index > 0 && before < z.from && depth >= z.from && tell({ type: "zone", name: z.name, index }));
       if (t < 1) frame = requestAnimationFrame(step);
-      else tell({ type: "land", depth: next });
+      else tell({ type: "land", depth: next, force: Math.min(1, distance / 1000) });
     };
     frame = requestAnimationFrame(step);
   },

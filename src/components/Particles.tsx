@@ -4,12 +4,12 @@ import { useEffect, useRef } from "react";
 import { dive, reducedMotion } from "@/lib/motion";
 import { zoneAt } from "@/lib/zones";
 
-/** Leaves, crumbs, pages, steam and bubbles: whatever floats where the squirrel is. */
+/** Leaves, crumbs, pages, steam and bubbles: whatever floats where the diver is. */
 type Mote = { x: number; y: number; z: number; r: number; a: number; spin: number };
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; r: number; color: string };
 
 let sparks: Spark[] = [];
-/** Throws sparks out from the squirrel. */
+/** Throws sparks out from the diver. */
 export function burst(colors: string[], count: number, power = 1) {
   if (reducedMotion() || document.hidden) return;
   for (let i = 0; i < count; i++) {
@@ -54,8 +54,8 @@ export function Particles({ px }: { px: number }) {
         m.a += dt * (0.6 + m.spin);
         m.x += Math.sin(m.a) * dt * 14 * m.z + (place === "sky" ? 16 * dt : 0);
         m.y += (wet ? -34 : place === "sky" ? 24 : place === "The tunnels" ? -14 : 7) * m.z * dt - moved * m.z;
-        if (m.y < -40) m.y += h + 80;
-        if (m.y > h + 40) m.y -= h + 80;
+        // Wraps in one go, however far a frame moved.
+        m.y = ((((m.y + 40) % (h + 80)) + h + 80) % (h + 80)) - 40;
         if (m.x > w + 20) m.x = -20;
         if (m.x < -20) m.x = w + 20;
         const s = 2 + m.r * 5 * m.z;
@@ -63,9 +63,9 @@ export function Particles({ px }: { px: number }) {
         g.translate(m.x, m.y);
         if (speed > 0.12) {
           // Moving fast: everything smears into a streak.
-          g.globalAlpha = Math.min(0.5, speed * 0.6);
+          g.globalAlpha = Math.min(0.55, speed * 0.6);
           g.fillStyle = wet ? "#9be8ff" : "#fff";
-          g.fillRect(-1, 0, 1 + m.z, 20 + speed * 120 * m.z);
+          g.fillRect(-1, 0, 1 + m.z, 20 + speed * speed * 260 * m.z);
         } else if (wet) {
           g.globalAlpha = 0.45;
           g.strokeStyle = "#c8f5ff";
