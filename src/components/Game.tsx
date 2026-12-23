@@ -7,7 +7,7 @@ import type { RoundView, RunView, SummaryView } from "@/lib/run";
 import { dive } from "@/lib/motion";
 import { diveSound, loadMuted, setMuted, sound, unlockSound } from "@/lib/sound";
 import { shareText } from "@/lib/share";
-import { clearSave, loadHistory, loadSave, recordResult, storeSave, streak, type History, type Save } from "@/lib/storage";
+import { clearSave, entryFor, loadHistory, loadSave, recordResult, storeSave, streak, type Entry, type History, type Save } from "@/lib/storage";
 import { METRES_PER_POINT, ROUNDS, ROUND_MS, TIERS, tierById, type TierId } from "@/lib/tiers";
 import { formatDepth, zoneAt } from "@/lib/zones";
 import { burst } from "./Particles";
@@ -48,13 +48,13 @@ export function Game() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [quiet, setQuiet] = useState(false);
+  /** Date of the dive on screen in this tab. */
+  const playing = useRef("");
 
   useEffect(() => dive.on(diveSound), []);
   useEffect(() => {
     setQuiet(loadMuted());
-    const saved = loadSave();
-    // A finished dive only counts for its own day; an unfinished one can be resumed after midnight.
-    if (saved && (!saved.done || saved.date === hamiltonDate(Date.now()))) setSave(saved);
+    setSave(loadSave());
     setHistory(loadHistory());
     setReady(true);
   }, []);
@@ -63,7 +63,11 @@ export function Game() {
     setBusy(true);
     setError("");
     try {
-      const res = await call(req);
+      // Another tab may have moved this dive on. Its save wins, or an old tab could replay a round.
+      const latest = req.action === "guess" || req.action === "next" ? loadSave() : null;
+      const moved = latest && latest.date === playing.current && "token" in req && latest.token !== req.token;
+      const res = await call(moved ? { action: "view", token: latest.token } : req);
+      playing.current = res.view.date;
       const next = { token: res.token, date: res.view.date, done: res.view.done };
       storeSave(next);
       setSave(next);
@@ -75,7 +79,8 @@ export function Game() {
         clearSave();
         setSave(null);
         setView(null);
-        setError("That dive can't be continued. Start a new one.");
+        const played = entryFor(null, loadHistory(), hamiltonDate(Date.now())).kind === "played";
+        setError(played ? "Today's results can't be opened any more, but your score is saved." : "That dive can't be continued. Start a new one.");
       } else setError("Couldn't reach the server. Check your connection and try again.");
       return null;
     } finally {
@@ -83,8 +88,15 @@ export function Game() {
     }
   }, []);
 
-  const start = () => send({ action: "start" });
-  const open = () => (save ? send({ action: "view", token: save.token }) : start());
+  /** Reads storage again first: this tab may have been open since before a dive in another one. */
+  const open = async () => {
+    const [saved, past] = [loadSave(), loadHistory()];
+    setSave(saved);
+    setHistory(past);
+    const entry = entryFor(saved, past, hamiltonDate(Date.now()));
+    if (entry.kind === "played") setView(null);
+    else await send(entry.kind === "resume" ? { action: "view", token: entry.save.token } : { action: "start" });
+  };
 
   const depth = (view?.points ?? 0) * METRES_PER_POINT;
   useEffect(() => dive.to(depth), [depth]);
@@ -93,9 +105,9 @@ export function Game() {
     <>
       <World diving={view !== null && !view.done} gain={pick && view && !view.done ? { id: `${view.n}-${view.round}`, text: `+${formatDepth(pick.points * METRES_PER_POINT)}` } : null} />
       <main className={view ? (view.done ? "screen summary" : "screen round") : "screen home"}>
-        {!view && <Home ready={ready} busy={busy} save={save} history={history} onOpen={open} />}
+        {!view && <Home ready={ready} busy={busy} entry={entryFor(save, history, hamiltonDate(Date.now()))} history={history} onOpen={open} />}
         {view && !view.done && <Round key={view.round} view={view} token={save!.token} busy={busy} send={send} />}
-        {view?.done && <Summary view={view} history={history} onToday={() => void start()} />}
+        {view?.done && <Summary view={view} history={history} onToday={() => void open()} />}
         {error && <p className="error" role="alert">{error}</p>}
       </main>
       <button className="mute" aria-pressed={!quiet} aria-label="Sound" title={quiet ? "Sound is off" : "Sound is on"} onClick={() => { unlockSound(); setMuted(!quiet); setQuiet(!quiet); if (quiet) sound.close(); }}>
@@ -105,7 +117,7 @@ export function Game() {
   );
 }
 
-function Home({ ready, busy, save, history, onOpen }: { ready: boolean; busy: boolean; save: Save | null; history: History; onOpen: () => Promise<unknown> }) {
+function Home({ ready, busy, entry, history, onOpen }: { ready: boolean; busy: boolean; entry: Entry; history: History; onOpen: () => Promise<unknown> }) {
   const days = ready ? streak(history, hamiltonDate(Date.now())) : 0;
   const [leaving, setLeaving] = useState(false);
   const open = async () => {
@@ -120,7 +132,9 @@ function Home({ ready, busy, save, history, onOpen }: { ready: boolean; busy: bo
     <div className={leaving ? "leaving" : ""}>
       <h1 aria-label="Macrillion">{[..."Macrillion"].map((c, i) => <span key={i} aria-hidden="true" style={{ "--i": i } as React.CSSProperties}>{c}</span>)}</h1>
       <p className="lede">Seven McMaster prompts a day. The rarer your answer, the deeper you sink.</p>
-      <button className="go" onClick={open} disabled={!ready || busy || leaving}>{!save ? "Dive in" : save.done ? "See today's results" : "Resume your dive"}</button>
+      {entry.kind === "played"
+        ? <p className="lede">You reached {formatDepth(entry.points * METRES_PER_POINT)} today. Next dive at midnight, Hamilton time.</p>
+        : <button className="go" onClick={open} disabled={!ready || busy || leaving}>{entry.kind === "start" ? "Dive in" : entry.save.done ? "See today's results" : "Resume your dive"}</button>}
       {days > 1 && <p className="streak">{days}-day streak</p>}
       <details className="how">
         <summary>How to play</summary>

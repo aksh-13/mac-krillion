@@ -33,6 +33,18 @@ export function recordResult(date: string, points: number): History {
   return history;
 }
 
+/**
+ * What opening the game should do. `played` means today's score is recorded but its saved dive is gone,
+ * for example because a deploy made it unreadable: one dive a day still holds.
+ */
+export type Entry = { kind: "resume"; save: Save } | { kind: "start" } | { kind: "played"; points: number };
+export function entryFor(save: Save | null, history: History, today: string): Entry {
+  // A finished dive only counts for its own day; an unfinished one can be resumed after midnight.
+  if (save && (save.done ? save.date === today : !(save.date in history))) return { kind: "resume", save };
+  const points = history[today];
+  return points === undefined ? { kind: "start" } : { kind: "played", points };
+}
+
 const DAY = 86_400_000;
 export function streak(history: History, today: string): number {
   const at = Date.parse(`${today}T00:00:00Z`);

@@ -63,6 +63,8 @@ The browser posts to `/api/run` with `start`, `guess`, `next` or `view`. Each re
 
 ### Trust
 
+`entryFor` in `src/lib/storage.ts` allows one dive a day per browser, even with a second tab or a save that a deploy made unreadable.
+
 The token stops people editing their time or score. It doesn't stop someone from starting again in a private window with the answers they just saw. A leaderboard would need server-side accounts or one stored run per player.
 
 ### Rules to keep
