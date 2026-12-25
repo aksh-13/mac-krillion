@@ -57,14 +57,14 @@ npm run content -- try waterfalls "websters"      # how one guess would score
 
 The browser posts to `/api/run` with `start`, `guess`, `next` or `view`. Each reply has a signed `token` holding the whole run, and a `view` with only what the player may see. The server stores nothing.
 
-- The server's clock decides whether a guess is in time, with 1.5 s of grace for slow networks. Whatever is typed at zero is submitted automatically.
+- The server's clock decides whether a guess is in time, with 1.5 s of grace for slow networks. Whatever is typed at zero is submitted automatically, but a "did you mean" still needs the player's yes, so it scores nothing then.
 - Prompts are sent one at a time, so nobody can look ahead without starting the clock.
 - Answers are revealed only once all seven rounds are closed.
 - Each rejected guess is logged as `{"event":"miss","prompt":...,"text":...}` with no player id. A "did you mean" is logged as `"close"`. Once live, read these to find missing answers.
 
 ### Trust
 
-`entryFor` in `src/lib/storage.ts` allows one dive a day per browser, even with a second tab or a save that a deploy made unreadable.
+`entryFor` in `src/lib/storage.ts` allows one dive a day per browser, even with a second tab or a save that a deploy made unreadable. Test dives are saved apart from real ones, so they don't count towards a streak or best, or use up launch day.
 
 The token stops people editing their time or score. It doesn't stop someone from starting again in a private window with the answers they just saw. A leaderboard would need server-side accounts or one stored run per player.
 

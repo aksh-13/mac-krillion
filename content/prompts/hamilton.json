@@ -138,9 +138,9 @@
     "answers": {
       "frosh": ["Bo Levi Mitchell | Mitchell", "Simoni Lawrence | Lawrence"],
       "keen": ["Angelo Mosca | Mosca"],
-      "upper": ["Brandon Banks | Speedy Banks | Banks", "Jeremiah Masoli | Masoli", "Zach Collaros | Collaros", "Henry Burris | Burris", "Danny McManus | McManus", "Dane Evans", "Luke Tasker | Tasker", "Jesse Lumsden | Lumsden", "Orlondo Steinauer | Steinauer", "Tim White", "Kevin Glenn | Glenn"],
-      "super": ["Bernie Faloney | Faloney", "Garney Henley | Henley", "Darren Flutie | Flutie", "Joe Montford | Montford", "Earl Winfield | Winfield", "Bernie Custis | Custis", "Ron Lancaster | Lancaster", "Damon Allen", "Matt Dunigan | Dunigan", "Rocky DiPietro | DiPietro", "Tony Gabriel | Gabriel", "Ben Zambiasi | Zambiasi", "Terry Vaughn | Vaughn", "Grover Covington | Covington"],
-      "tunnel": ["Less Browne | Browne", "Paul Bennett | Bennett", "John Barrow | Barrow", "John Bonk | Bonk", "Dieter Brock | Brock", "Tom Clements | Clements", "Tommy Joe Coffey | Coffey", "Terry Evanshen | Evanshen", "Jake Gaudaur | Gaudaur", "Ed George", "Tommy Grant", "Jerry Keeling | Keeling", "Ellison Kelly", "Ray Nettles | Nettles", "Peter Neumann | Neumann", "Hal Patterson | Patterson", "Ralph Sazio | Sazio", "Vince Scott", "Don Sutherin | Sutherin"],
+      "upper": ["Brandon Banks | Speedy Banks | Banks", "Jeremiah Masoli | Masoli", "Zach Collaros | Collaros", "Henry Burris | Burris", "Danny McManus | McManus", "Dane Evans | Evans", "Luke Tasker | Tasker", "Jesse Lumsden | Lumsden", "Orlondo Steinauer | Steinauer", "Tim White | White", "Kevin Glenn | Glenn"],
+      "super": ["Bernie Faloney | Faloney", "Garney Henley | Henley", "Darren Flutie | Flutie", "Joe Montford | Montford", "Earl Winfield | Winfield", "Bernie Custis | Custis", "Ron Lancaster | Lancaster", "Damon Allen | Allen", "Matt Dunigan | Dunigan", "Rocky DiPietro | DiPietro", "Tony Gabriel | Gabriel", "Ben Zambiasi | Zambiasi", "Terry Vaughn | Vaughn", "Grover Covington | Covington"],
+      "tunnel": ["Less Browne | Browne", "Paul Bennett | Bennett", "John Barrow | Barrow", "John Bonk | Bonk", "Dieter Brock | Brock", "Tom Clements | Clements", "Tommy Joe Coffey | Coffey", "Terry Evanshen | Evanshen", "Jake Gaudaur | Gaudaur", "Ed George | George", "Tommy Grant | Grant", "Jerry Keeling | Keeling", "Ellison Kelly | Kelly", "Ray Nettles | Nettles", "Peter Neumann | Neumann", "Hal Patterson | Patterson", "Ralph Sazio | Sazio", "Vince Scott | Scott", "Don Sutherin | Sutherin"],
       "gem": ["Harold Ballard | Ballard"]
     }
   },
@@ -317,7 +317,7 @@
     }
   },
   {
-    "id": "hamilton-hockey", "text": "Name an NHL player, coach or goalie from Hamilton", "note": "Born or raised. Last name is enough.", "set": "open", "optionalWords": [],
+    "id": "hamilton-hockey", "text": "Name an NHL player, coach or goalie from Hamilton", "note": "Born or raised. Last name is usually enough.", "set": "open", "optionalWords": [],
     "sources": ["https://en.wikipedia.org/wiki/Sports_in_Hamilton,_Ontario"], "reviewed": false,
     "answers": {
       "frosh": ["Ken Dryden | Dryden", "Dave Andreychuk | Andreychuk", "Pat Quinn | Quinn"],

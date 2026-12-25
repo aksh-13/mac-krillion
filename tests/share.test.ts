@@ -31,3 +31,9 @@ test("one dive a day, whatever happened to the save", () => {
   assert.deepEqual(entryFor(null, { [today]: 0 }, today), { kind: "played", points: 0 });
   assert.equal(kind(save(today, false), { [today]: 50 }, today), "played");
 });
+test("a test dive never counts once the game has launched", () => {
+  const day = "2027-01-04", save = { token: "t", date: day, done: true, test: true };
+  assert.equal(entryFor(save, {}, day, true).kind, "resume");
+  assert.equal(entryFor(save, {}, day, false).kind, "start");
+  assert.equal(entryFor({ ...save, done: false }, {}, day, false).kind, "start");
+});

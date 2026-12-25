@@ -40,3 +40,11 @@ test("before launch, only the last three dives are used", () => {
   const dives = [["a"], ["b"], ["c"], ["d"], ["e"]];
   assert.deepEqual(["2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04"].map((d) => testIds(d, dives)[0]).sort().filter((x, i, all) => x !== all[i - 1]), ["c", "d", "e"]);
 });
+test("look-alikes of real answers don't score, and last names do", () => {
+  const find = (id: string, text: string) => findMatch(text, getPrompt(id).answers, getPrompt(id));
+  for (const [id, text] of [["shakespeare", "Edward II"], ["shakespeare", "Henry III"], ["amino-acids", "Histamine"], ["social-apps", "RemNote"]] as const) assert.equal(find(id, text).kind, "miss", text);
+  for (const [id, text, name] of [["ticats", "Evans", "Dane Evans"], ["ticats", "White", "Tim White"], ["famous-faculty", "Kim", "Joe Kim"], ["excel-functions", "ISERROR", "ISERROR"]] as const) {
+    const m = find(id, text);
+    assert.equal(m.kind === "hit" && m.answer.name, name, text);
+  }
+});

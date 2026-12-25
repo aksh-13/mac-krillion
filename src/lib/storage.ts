@@ -1,9 +1,12 @@
 /** Everything the browser remembers. There are no accounts, so clearing site data clears this. */
-export type Save = { token: string; date: string; done: boolean };
+export type Save = { token: string; date: string; done: boolean; test?: boolean };
 export type History = Record<string, number>; // date -> points
 
 const SAVE = "macrillion:run";
 const HISTORY = "macrillion:history";
+/** Test dives are kept apart, so they never count towards a real streak or best, or use up launch day. */
+const TEST_HISTORY = "macrillion:test-history";
+const historyKey = (test: boolean) => (test ? TEST_HISTORY : HISTORY);
 
 function read<T>(key: string): T | null {
   try {
@@ -23,24 +26,25 @@ function write(key: string, value: unknown) {
 export const loadSave = () => read<Save>(SAVE);
 export const storeSave = (save: Save) => write(SAVE, save);
 export const clearSave = () => localStorage.removeItem(SAVE);
-export const loadHistory = () => read<History>(HISTORY) ?? {};
+export const loadHistory = (test: boolean) => read<History>(historyKey(test)) ?? {};
 
 /** Keeps the first score of the day, so replays can't improve it. */
-export function recordResult(date: string, points: number): History {
-  const history = loadHistory();
+export function recordResult(date: string, points: number, test: boolean): History {
+  const history = loadHistory(test);
   if (!(date in history)) history[date] = points;
-  write(HISTORY, history);
+  write(historyKey(test), history);
   return history;
 }
 
 /**
  * What opening the game should do. `played` means today's score is recorded but its saved dive is gone,
  * for example because a deploy made it unreadable: one dive a day still holds.
+ * `test` says whether the game is still in test mode. A test dive left over from before launch is ignored.
  */
 export type Entry = { kind: "resume"; save: Save } | { kind: "start" } | { kind: "played"; points: number };
-export function entryFor(save: Save | null, history: History, today: string): Entry {
+export function entryFor(save: Save | null, history: History, today: string, test = false): Entry {
   // A finished dive only counts for its own day; an unfinished one can be resumed after midnight.
-  if (save && (save.done ? save.date === today : !(save.date in history))) return { kind: "resume", save };
+  if (save && Boolean(save.test) === test && (save.done ? save.date === today : !(save.date in history))) return { kind: "resume", save };
   const points = history[today];
   return points === undefined ? { kind: "start" } : { kind: "played", points };
 }

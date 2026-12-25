@@ -238,7 +238,7 @@
   },
   {
     "id": "amino-acids", "text": "Name an amino acid", "note": "The ones in proteins. Three-letter codes work.", "set": "closed", "optionalWords": [],
-    "decoys": ["Adenine"],
+    "decoys": ["Adenine", "Histamine", "Theanine", "Tyramine", "Glycerine"],
     "sources": ["https://en.wikipedia.org/wiki/Proteinogenic_amino_acid"], "reviewed": false,
     "answers": {
       "frosh": ["Tryptophan | Trp", "Lysine | Lys", "Glycine | Gly", "Leucine | Leu"],
@@ -313,7 +313,7 @@
   },
   {
     "id": "social-apps", "text": "Name a social media, messaging or dating app", "note": "Dead ones count.", "set": "open", "optionalWords": [],
-    "decoys": ["Google"],
+    "decoys": ["Google", "RemNote"],
     "sources": ["general knowledge: needs a check"], "reviewed": false,
     "answers": {
       "frosh": ["Instagram | Insta | IG", "TikTok", "Snapchat | Snap", "Facebook", "Twitter | X", "WhatsApp", "YouTube"],
@@ -332,12 +332,13 @@
       "keen": ["VLOOKUP | V Lookup"],
       "upper": ["XLOOKUP | X Lookup", "COUNTIF", "SUMIF", "ROUND", "INDEX", "MATCH", "AND", "OR", "MEDIAN", "STDEV | Standard Deviation | STDEV.S", "CONCATENATE | CONCAT", "TODAY", "HLOOKUP | H Lookup", "COUNTA", "SQRT", "IFERROR"],
       "super": ["SUMIFS", "COUNTIFS", "AVERAGEIF", "RAND", "RANDBETWEEN", "LEFT", "RIGHT", "MID", "LEN", "TRIM", "NOW", "DATE", "POWER", "ABS", "MODE", "NOT", "FILTER", "UNIQUE", "SORT", "PMT", "NPV", "IRR", "UPPER", "LOWER", "SUBTOTAL", "SUMPRODUCT", "TRANSPOSE", "TEXT", "LOG", "LN", "PI", "PRODUCT", "MOD", "ROUNDUP", "ROUNDDOWN", "SLOPE", "INTERCEPT", "CORREL", "VAR", "SUBSTITUTE", "OFFSET", "INDIRECT", "CHOOSE", "IFS", "EXP", "LARGE", "SMALL", "RANK"],
-      "tunnel": ["LAMBDA", "LET", "SWITCH", "XOR", "PROPER", "FIND", "SEARCH", "REPLACE", "TEXTJOIN", "SPLIT | TEXTSPLIT", "QUERY", "IMPORTRANGE", "GOOGLEFINANCE", "SPARKLINE", "FACT", "COMBIN", "PERMUT", "NORMDIST", "TTEST | T.TEST", "LINEST", "FORECAST", "WEEKDAY", "NETWORKDAYS", "EOMONTH", "DATEDIF", "YEAR", "MONTH", "HOUR", "ISBLANK", "CEILING", "FLOOR", "SIN", "COS", "TAN", "SEQUENCE", "PERCENTILE", "QUARTILE", "COUNTBLANK", "FV", "PV", "HYPERLINK", "CHAR", "MMULT", "GCD", "LCM", "RSQ", "AVERAGEIFS", "GOOGLETRANSLATE", "ARRAYFORMULA"],
+      "tunnel": ["LAMBDA", "LET", "SWITCH", "XOR", "PROPER", "FIND", "SEARCH", "REPLACE", "TEXTJOIN", "SPLIT | TEXTSPLIT", "QUERY", "IMPORTRANGE", "GOOGLEFINANCE", "SPARKLINE", "FACT", "COMBIN", "PERMUT", "NORMDIST", "TTEST | T.TEST", "LINEST", "FORECAST", "WEEKDAY", "NETWORKDAYS", "EOMONTH", "DATEDIF", "YEAR", "MONTH", "HOUR", "ISBLANK", "CEILING", "FLOOR", "SIN", "COS", "TAN", "SEQUENCE", "PERCENTILE", "QUARTILE", "COUNTBLANK", "ISERROR", "AVERAGEA", "FV", "PV", "HYPERLINK", "CHAR", "MMULT", "GCD", "LCM", "RSQ", "AVERAGEIFS", "GOOGLETRANSLATE", "ARRAYFORMULA"],
       "gem": ["ROMAN", "BAHTTEXT"]
     }
   },
   {
     "id": "shakespeare", "text": "Name a Shakespeare play", "note": "Parts 1, 2 and 3 count as one play.", "set": "closed", "optionalWords": [],
+    "decoys": ["Edward II", "Edward IV", "Henry II", "Henry III", "Henry VII", "Richard I"],
     "sources": ["https://en.wikipedia.org/wiki/Shakespeare%27s_plays"], "reviewed": false,
     "answers": {
       "frosh": ["Romeo and Juliet", "Hamlet", "Macbeth | The Scottish Play", "A Midsummer Night's Dream | Midsummer Night's Dream"],

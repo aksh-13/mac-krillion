@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RunRequest, RunResponse } from "@/app/api/run/route";
-import { diveName, hamiltonDate } from "@/lib/daily";
+import { diveName, diveNumber, hamiltonDate } from "@/lib/daily";
 import type { RoundView, RunView, SummaryView } from "@/lib/run";
 import { dive, diveMs } from "@/lib/motion";
 import { diveSound, loadMuted, setMuted, sound, unlockSound } from "@/lib/sound";
@@ -46,7 +46,8 @@ const SPARKS: Record<TierId, [string[], number]> = {
   tunnel: [["#fdbf57", "#d7b594", "#fff"], 48], gem: [["#8be3ff", "#fdbf57", "#fff", "#ff5fa8"], 110],
 };
 
-export function Game() {
+/** `epoch` is launch day, or null while the game is in test mode. */
+export function Game({ epoch }: { epoch: string | null }) {
   const [view, setView] = useState<RunView | null>(null);
   const [save, setSave] = useState<Save | null>(null);
   const [history, setHistory] = useState<History>({});
@@ -60,6 +61,12 @@ export function Game() {
 
   useEffect(() => dive.on(diveSound), []);
 
+  /** Worked out each time, because a tab can stay open past launch. */
+  const now = useCallback(() => {
+    const today = hamiltonDate(Date.now());
+    return { today, test: diveNumber(today, epoch) === 0 };
+  }, [epoch]);
+
   const send = useCallback(async (req: RunRequest): Promise<RunResponse | null> => {
     setBusy(true);
     setError("");
@@ -69,10 +76,11 @@ export function Game() {
       const moved = latest && latest.date === playing.current && "token" in req && latest.token !== req.token;
       const res = await call(moved ? { action: "view", token: latest.token } : req);
       playing.current = res.view.date;
-      const next = { token: res.token, date: res.view.date, done: res.view.done };
+      const test = res.view.n === 0;
+      const next = { token: res.token, date: res.view.date, done: res.view.done, test };
       storeSave(next);
       setSave(next);
-      if (res.view.done) setHistory(recordResult(res.view.date, res.view.points));
+      if (res.view.done) setHistory(recordResult(res.view.date, res.view.points, test));
       setView(res.view);
       return res;
     } catch (e) {
@@ -80,21 +88,23 @@ export function Game() {
         clearSave();
         setSave(null);
         setView(null);
-        const played = entryFor(null, loadHistory(), hamiltonDate(Date.now())).kind === "played";
+        const { today, test } = now();
+        const played = entryFor(null, loadHistory(test), today, test).kind === "played";
         setError(played ? "Today's results can't be opened any more, but your score is saved." : "That dive can't be continued. Start a new one.");
       } else setError("Couldn't reach the server. Check your connection and try again.");
       return null;
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [now]);
 
   /** Reads storage again first: this tab may have been open since before a dive in another one. */
   const open = async () => {
-    const [saved, past] = [loadSave(), loadHistory()];
+    const { today, test } = now();
+    const [saved, past] = [loadSave(), loadHistory(test)];
     setSave(saved);
     setHistory(past);
-    const entry = entryFor(saved, past, hamiltonDate(Date.now()));
+    const entry = entryFor(saved, past, today, test);
     if (entry.kind === "played") setView(null);
     else await send(entry.kind === "resume" ? { action: "view", token: entry.save.token } : { action: "start" });
   };
@@ -104,25 +114,27 @@ export function Game() {
     if (opened.current) return;
     opened.current = true;
     setQuiet(loadMuted());
-    const [saved, past, today] = [loadSave(), loadHistory(), hamiltonDate(Date.now())];
+    const { today, test } = now();
+    const [saved, past] = [loadSave(), loadHistory(test)];
     setSave(saved);
     setHistory(past);
-    const entry = entryFor(saved, past, today);
+    const entry = entryFor(saved, past, today, test);
     if (entry.kind !== "resume" || entry.save.date !== today) return setReady(true);
     void send({ action: "view", token: entry.save.token }).then((res) => {
       if (res) dive.jump(res.view.points * METRES_PER_POINT);
       setReady(true);
     });
-  }, [send]);
+  }, [send, now]);
 
   const depth = (view?.points ?? 0) * METRES_PER_POINT;
   useEffect(() => { if (ready) dive.to(depth); }, [depth, ready]);
   const pick = view && !view.done ? view.current : null;
+  const { today, test } = now();
   return (
     <>
       <World diving={view !== null && !view.done} gain={pick && view && !view.done ? { id: `${view.n}-${view.round}`, text: `+${formatDepth(pick.points * METRES_PER_POINT)}`, size: pick.points / 100, ms: diveMs(pick.points * METRES_PER_POINT) } : null} />
       <main className={view ? (view.done ? "screen summary" : "screen round") : "screen home"}>
-        {!view && (ready || !save) && <Home ready={ready} busy={busy} entry={entryFor(save, history, hamiltonDate(Date.now()))} history={history} onOpen={open} />}
+        {!view && (ready || !save) && <Home ready={ready} busy={busy} entry={entryFor(save, history, today, test)} history={history} onOpen={open} />}
         {view && !view.done && <Round key={view.round} view={view} token={save!.token} busy={busy} send={send} />}
         {view?.done && <Summary view={view} history={history} onToday={() => void open()} />}
         {error && <p className="error" role="alert">{error}</p>}
@@ -196,7 +208,7 @@ function Round({ view, token, busy, send }: { view: RoundView; token: string; bu
     if (res.result === "close") {
       setMissed(null);
       sound.close();
-      return res.suggestion;
+      return;
     }
     if (res.result === "hit" && !res.view.done && res.view.current) {
       const { tier } = res.view.current;
@@ -217,11 +229,9 @@ function Round({ view, token, busy, send }: { view: RoundView; token: string; bu
   atZero.current = async () => {
     // Whatever is typed when the clock runs out still counts: the server allows a short grace period.
     if (gone.current) return;
-    if (text.trim() && !busy) {
-      // No time left to ask, so a "did you mean" counts as a yes.
-      const meant = close?.typed === text ? close.name : await submit(text);
-      if (meant) await submit(meant);
-    } else sound.timeUp();
+    // A "did you mean" doesn't count: only the player can say yes to it, and "Manet" isn't "Monet".
+    if (text.trim() && !busy && close?.typed !== text) await submit(text);
+    else sound.timeUp();
     lockedAt.current = performance.now();
     setExpired(true);
   };
