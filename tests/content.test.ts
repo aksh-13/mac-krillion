@@ -1,19 +1,28 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { findCollisions, getPrompt, prompts, schedule } from "../src/lib/content";
-import { diveIds, diveNumber, hamiltonDate } from "../src/lib/daily";
-import { matchAnswer } from "../src/lib/match";
+import { diveIds, diveNumber, hamiltonDate, testIds } from "../src/lib/daily";
+import { findMatch, matchAnswer } from "../src/lib/match";
 
 test("prompt ids are unique", () => assert.equal(new Set(prompts.map((p) => p.id)).size, prompts.length));
 test("no two answers in a prompt share a spelling", () => assert.deepEqual(prompts.flatMap(findCollisions), []));
 test("every spelling scores as its own answer", () => {
-  for (const p of prompts) for (const a of p.answers) for (const s of [a.name, ...a.aliases]) assert.equal(matchAnswer(s, p.answers, p.optionalWords)?.name, a.name, `${p.id}: ${s}`);
+  for (const p of prompts) for (const a of p.answers) for (const s of [a.name, ...a.aliases]) assert.equal(matchAnswer(s, p.answers, p.optionalWords, p.decoys)?.name, a.name, `${p.id}: ${s}`);
 });
-test("every dive uses known prompts, no repeats, and covers all four topics", () => {
+test("a decoy is never a right answer", () => {
+  for (const p of prompts) for (const d of p.decoys ?? []) assert.equal(findMatch(d, p.answers, p).kind, "miss", `${p.id}: ${d}`);
+});
+test("every dive has 3 McMaster, 2 Hamilton and 2 general prompts, and starts and ends on McMaster", () => {
+  const group = (id: string) => { const { topic } = getPrompt(id); return topic === "hamilton" || topic === "general" ? topic : "mac"; };
   for (const [i, ids] of schedule.dives.entries()) {
     assert.equal(new Set(ids).size, ids.length, `dive ${i + 1} repeats a prompt`);
-    assert.equal(new Set(ids.map((id) => getPrompt(id).topic)).size, 4, `dive ${i + 1} misses a topic`);
+    const groups = ids.map(group);
+    assert.deepEqual([...groups].sort(), ["general", "general", "hamilton", "hamilton", "mac", "mac", "mac"], `dive ${i + 1} has the wrong mix`);
+    assert.deepEqual([groups[0], groups[6]], ["mac", "mac"], `dive ${i + 1} should start and end on McMaster`);
   }
+});
+test("no prompt is scheduled twice, and none is left out", () => {
+  assert.deepEqual(schedule.dives.flat().sort(), prompts.map((p) => p.id).sort());
 });
 test("the day rolls over at midnight in Hamilton, in winter and summer", () => {
   assert.equal(hamiltonDate(Date.parse("2027-01-05T04:59:59Z")), "2027-01-04");
@@ -23,6 +32,19 @@ test("the day rolls over at midnight in Hamilton, in winter and summer", () => {
 test("dive numbers count from the epoch and the schedule wraps", () => {
   assert.equal(diveNumber("2027-01-04", "2027-01-04"), 1);
   assert.equal(diveNumber("2027-01-14", "2027-01-04"), 11);
-  assert.equal(diveNumber("2026-01-01", "2027-01-04"), 1);
   assert.deepEqual(diveIds(3, [["a"], ["b"]]), ["a"]);
+});
+test("before launch, only the last three dives are used", () => {
+  assert.equal(diveNumber("2027-01-03", "2027-01-04"), 0);
+  assert.equal(diveNumber("2027-01-04", null), 0);
+  const dives = [["a"], ["b"], ["c"], ["d"], ["e"]];
+  assert.deepEqual(["2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04"].map((d) => testIds(d, dives)[0]).sort().filter((x, i, all) => x !== all[i - 1]), ["c", "d", "e"]);
+});
+test("look-alikes of real answers don't score, and last names do", () => {
+  const find = (id: string, text: string) => findMatch(text, getPrompt(id).answers, getPrompt(id));
+  for (const [id, text] of [["shakespeare", "Edward II"], ["shakespeare", "Henry III"], ["amino-acids", "Histamine"], ["social-apps", "RemNote"]] as const) assert.equal(find(id, text).kind, "miss", text);
+  for (const [id, text, name] of [["ticats", "Evans", "Dane Evans"], ["ticats", "White", "Tim White"], ["famous-faculty", "Kim", "Joe Kim"], ["excel-functions", "ISERROR", "ISERROR"]] as const) {
+    const m = find(id, text);
+    assert.equal(m.kind === "hit" && m.answer.name, name, text);
+  }
 });

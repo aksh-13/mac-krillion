@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { getPrompt, hasPrompt, schedule } from "./content";
-import { diveIds, diveNumber, hamiltonDate } from "./daily";
-import { matchAnswer } from "./match";
+import { diveIds, diveNumber, hamiltonDate, testIds } from "./daily";
+import { findMatch } from "./match";
 import { ROUNDS, ROUND_MS, TIERS, tierById, type TierId } from "./tiers";
 
 /**
@@ -26,7 +26,7 @@ export type SummaryView = {
   rounds: { text: string; pick: ScoredPick | null; reveal: { tier: TierId; count: number; examples: string[] }[] }[];
 };
 export type RunView = RoundView | SummaryView;
-export type Guess = { status: "hit"; run: Run } | { status: "miss" } | { status: "late" };
+export type Guess = { status: "hit"; run: Run } | { status: "close"; suggestion: string } | { status: "miss" } | { status: "late" };
 
 const score = (p: Pick): ScoredPick => ({ ...p, points: tierById(p.tier).points });
 const total = (picks: (Pick | null)[]) => picks.reduce((sum, p) => sum + (p ? tierById(p.tier).points : 0), 0);
@@ -34,14 +34,17 @@ const total = (picks: (Pick | null)[]) => picks.reduce((sum, p) => sum + (p ? ti
 export function startRun(now: number): Run {
   const date = hamiltonDate(now);
   const n = diveNumber(date, schedule.epoch);
-  return { n, date, ids: diveIds(n, schedule.dives), picks: [], current: null, startedAt: now };
+  return { n, date, ids: n === 0 ? testIds(date, schedule.dives) : diveIds(n, schedule.dives), picks: [], current: null, startedAt: now };
 }
 
 export function guess(run: Run, text: string, now: number): Guess {
   if (run.picks.length >= ROUNDS || run.current || now > run.startedAt + ROUND_MS + GRACE_MS) return { status: "late" };
   const prompt = getPrompt(run.ids[run.picks.length]!);
-  const answer = matchAnswer(text, prompt.answers, prompt.optionalWords);
-  return answer ? { status: "hit", run: { ...run, current: { name: answer.name, tier: answer.tier } } } : { status: "miss" };
+  const match = findMatch(text, prompt.answers, prompt);
+  if (match.kind === "miss") return { status: "miss" };
+  const { name, tier } = match.answer;
+  // Only the name goes back, never the tier: knowing it's worth 10 would tell the player to keep looking.
+  return match.kind === "close" ? { status: "close", suggestion: name } : { status: "hit", run: { ...run, current: { name, tier } } };
 }
 
 /** Closes the current round, answered or not, and starts the next timer. */

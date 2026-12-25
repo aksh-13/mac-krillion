@@ -28,10 +28,12 @@ export function Squirrel({ className = "" }: { className?: string }) {
       <path d="M57 35l1-8 7 7zM95 35l-1-8-7 7z" fill="#8d6c70" />
       <ellipse cx="76" cy="63" rx="29" ry="26" fill="#2b2527" />
       <ellipse cx="76" cy="75" rx="15" ry="11" fill="#574c4f" />
+      <g className="eyes">
       <circle cx="64" cy="59" r="7.500" fill="#fff" />
       <circle cx="88" cy="59" r="7.500" fill="#fff" />
       <circle cx="65" cy="60.500" r="4" fill="#120d0f" />
       <circle cx="87" cy="60.500" r="4" fill="#120d0f" />
+      </g>
       <path d="M72 70h8l-4 5z" fill="#120d0f" />
       <path d="M73 78h6v6h-6z" fill="#fff" />
       <path d="M46 48c4-10 11-16 20-19" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".85" />

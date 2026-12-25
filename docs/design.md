@@ -19,11 +19,11 @@ From its [FAQ](https://krillion.io/faq) and the [open dataset](https://github.co
 
 ## What makes this one Mac
 
-The dive goes through the campus: lawn, library basement (1,000 m), tunnels (2,500 m), reactor pool (4,500 m), core (7,000 m). The diver is a black squirrel in a maroon hazmat suit.
+The dive goes through the campus: lawn, library basement (1,000 m), tunnels (2,500 m), reactor pool (4,500 m), core (7,000 m). The diver is a grumpy grey eagle in maroon overalls and a headlamp. The first version, a black squirrel in a hazmat suit, is kept as a fallback.
 
 Tiers: Frosh 10, Too Keen 15, Upper Year 30, Super Senior 60, Tunnel Rat 85, One in a Macrillion 100.
 
-Every dive mixes four topics: campus life, academics, Hamilton, and lore.
+Every dive has three McMaster prompts (campus, academics or lore), two Hamilton and two general. It starts and ends on McMaster. General prompts are things students would argue about at lunch, like energy drinks or fonts, not world capitals.
 
 ## Approaches considered
 
