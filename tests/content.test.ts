@@ -12,17 +12,21 @@ test("every spelling scores as its own answer", () => {
 test("a decoy is never a right answer", () => {
   for (const p of prompts) for (const d of p.decoys ?? []) assert.equal(findMatch(d, p.answers, p).kind, "miss", `${p.id}: ${d}`);
 });
-test("every dive has 3 McMaster, 2 Hamilton and 2 general prompts, and starts and ends on McMaster", () => {
-  const group = (id: string) => { const { topic } = getPrompt(id); return topic === "hamilton" || topic === "general" ? topic : "mac"; };
+const group = (id: string) => { const { topic } = getPrompt(id); return topic === "hamilton" || topic === "general" ? topic : "mac"; };
+test("every dive has 2 McMaster, 2 Hamilton and 3 general prompts, and starts and ends on McMaster", () => {
   for (const [i, ids] of schedule.dives.entries()) {
     assert.equal(new Set(ids).size, ids.length, `dive ${i + 1} repeats a prompt`);
     const groups = ids.map(group);
-    assert.deepEqual([...groups].sort(), ["general", "general", "hamilton", "hamilton", "mac", "mac", "mac"], `dive ${i + 1} has the wrong mix`);
+    assert.deepEqual([...groups].sort(), ["general", "general", "general", "hamilton", "hamilton", "mac", "mac"], `dive ${i + 1} has the wrong mix`);
     assert.deepEqual([groups[0], groups[6]], ["mac", "mac"], `dive ${i + 1} should start and end on McMaster`);
   }
 });
-test("no prompt is scheduled twice, and none is left out", () => {
-  assert.deepEqual(schedule.dives.flat().sort(), prompts.map((p) => p.id).sort());
+test("no prompt is scheduled twice, and the spares can't make another dive", () => {
+  const used = new Set(schedule.dives.flat());
+  assert.equal(used.size, schedule.dives.flat().length);
+  const spare = prompts.filter((p) => !used.has(p.id)).map((p) => group(p.id));
+  const count = (g: string) => spare.filter((s) => s === g).length;
+  assert.ok(count("mac") < 2 || count("hamilton") < 2 || count("general") < 3, "there are enough spare prompts to schedule another dive");
 });
 test("the day rolls over at midnight in Hamilton, in winter and summer", () => {
   assert.equal(hamiltonDate(Date.parse("2027-01-05T04:59:59Z")), "2027-01-04");
@@ -42,8 +46,8 @@ test("before launch, only the last three dives are used", () => {
 });
 test("look-alikes of real answers don't score, and last names do", () => {
   const find = (id: string, text: string) => findMatch(text, getPrompt(id).answers, getPrompt(id));
-  for (const [id, text] of [["shakespeare", "Edward II"], ["shakespeare", "Henry III"], ["amino-acids", "Histamine"], ["social-apps", "RemNote"]] as const) assert.equal(find(id, text).kind, "miss", text);
-  for (const [id, text, name] of [["ticats", "Evans", "Dane Evans"], ["ticats", "White", "Tim White"], ["famous-faculty", "Kim", "Joe Kim"], ["excel-functions", "ISERROR", "ISERROR"]] as const) {
+  for (const [id, text] of [["shakespeare", "Edward II"], ["shakespeare", "Henry III"], ["amino-acids", "Histamine"], ["social-apps", "RemNote"], ["philosophers", "Hawking"], ["cell-parts", "Stoma"], ["chocolate-bars", "Milk Chocolate"], ["hormones", "Rennin"]] as const) assert.equal(find(id, text).kind, "miss", text);
+  for (const [id, text, name] of [["ticats", "Evans", "Dane Evans"], ["ticats", "White", "Tim White"], ["famous-faculty", "Kim", "Joe Kim"], ["excel-functions", "ISERROR", "ISERROR"], ["muscles", "abductor", "Abductors"], ["philosophers", "More", "Thomas More"], ["streaming-services", "prime", "Prime Video"], ["canadian-banks", "Hamilton Bank", "Bank of Hamilton"]] as const) {
     const m = find(id, text);
     assert.equal(m.kind === "hit" && m.answer.name, name, text);
   }

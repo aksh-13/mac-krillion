@@ -6,14 +6,14 @@ Two friends are building this: one started it, the other is finishing it. Both w
 
 ## State of the project
 
-Working and tested: the daily game from start to results, sharing, streaks, resuming after a refresh, and "did you mean" suggestions, animated dives with sound, a test mode, and a bank of 98 prompts (14 dives).
+Working and tested: the daily game from start to results, sharing, streaks, resuming after a refresh, and "did you mean" suggestions, animated dives with sound, a test mode, and a bank of 112 prompts (14 dives, plus 14 spare McMaster prompts).
 
 **Not ready to launch.** Every prompt has `"reviewed": false`. An AI wrote the lists from public sources and general knowledge, and ranked every tier by judgment. A Mac student needs to check them.
 
 ### Next steps, in order
 
-1. **Review the 98 prompts.** Fix wrong entries, add missing ones, argue about tiers, then set `"reviewed": true`. Start with prompts whose `sources` say "from memory" or "general knowledge". `npm run content` lists every prompt, and `grep -n "general knowledge\|from memory" content/prompts/*.json` finds those. Among the McMaster and Hamilton ones, check `campus-software`, `research-centres`, `alumni-screen`, `hamilton-landmarks`, `building-codes`, `acronyms`, `study-spots`, `ticats`, `high-schools`, `campus-roads`, `campus-rec`, `mountain-ways` and `hamilton-teams` first.
-2. **Write more prompts.** The schedule repeats after 14 days. Aim for at least 30 dives before launch. Ideas are at the bottom of this file.
+1. **Review the 112 prompts.** Fix wrong entries, add missing ones, argue about tiers, then set `"reviewed": true`. Start with prompts whose `sources` say "from memory" or "general knowledge". `npm run content` lists every prompt, and `grep -n "general knowledge\|from memory" content/prompts/*.json` finds those. Among the McMaster and Hamilton ones, check `campus-software`, `research-centres`, `alumni-screen`, `hamilton-landmarks`, `building-codes`, `acronyms`, `study-spots`, `ticats`, `high-schools`, `campus-roads`, `campus-rec`, `mountain-ways` and `hamilton-teams` first.
+2. **Write more prompts.** The schedule repeats after 14 days. Aim for at least 30 dives before launch. With the 14 spare McMaster prompts, that takes 18 more McMaster, 32 Hamilton and 48 general. Ideas are at the bottom of this file.
 3. **Set the launch date.** `epoch` in `content/schedule.json` is `null`, which means test mode. Set it to launch day so that day is #1. Don't change it after launch.
 4. **Deploy.** Any Node host that runs Next.js works. Set `RUN_SECRET`. Add rate limiting to `/api/run`, because guesses are otherwise unlimited within the 25 seconds. `macrillion.ca`, `macrillion.com` and `macrillion.app` had no registry record on 2026-12-23, so they looked available then.
 5. **Leaderboards**, if wanted. This needs a database. See "Trust" below first.
@@ -113,7 +113,7 @@ General prompts need a student angle: would people argue about it at lunch? Skip
 
 A good prompt has 15 or more answers, something easy for a first-year, and a gem worth telling a friend about. Check facts against a source and list it. If you can't verify an entry, leave it out. Never mark your own AI-written list as reviewed.
 
-To schedule prompts, add a row of 7 ids to `dives`. Tests require 3 McMaster (`campus`, `academics` or `lore`), 2 Hamilton and 2 `general` prompts in each dive, starting and ending on McMaster, with every prompt used exactly once. The usual order is McMaster (easy), Hamilton, general, McMaster, general, Hamilton, McMaster (hard). Once live, only add rows to the end: the schedule is indexed by day number.
+To schedule prompts, add a row of 7 ids to `dives`. Tests require 2 McMaster (`campus`, `academics` or `lore`), 2 Hamilton and 3 `general` prompts in each dive, starting and ending on McMaster, with no prompt used twice. The usual order is McMaster (easy), general, Hamilton, general, Hamilton, general, McMaster (hard). Keep general prompts in one dive on different subjects. `npm run content` marks spare prompts `(unscheduled)`, and a test fails once there are enough spares for another dive. Once live, only add rows to the end: the schedule is indexed by day number.
 
 Until launch day, players get test dives: the last three rows (`TEST_DIVES`), in rotation, labelled "test dive". Keep the plainest prompts there so the good ones are still fresh at launch.
 
@@ -155,7 +155,7 @@ Not yet written or checked:
 - Academics: notorious courses, co-op employers, things on a Mac transcript
 - Hamilton: Locke Street shops, breweries, HSR stops near campus, Ottawa Street shops, hospitals, golf courses
 - Lore: bands that played campus, Marauders championships, Silhouette headlines
-- General: coffee orders, card games, Canadian banks, SI prefixes, lab equipment, cognitive biases, philosophers, laptop brands, streaming services, U Sports football teams
+- General: laptop brands, U Sports football teams, pasta shapes, cereals, prime ministers, Linux distributions, algorithms and data structures, art movements
 
 <!-- BEGIN:nextjs-agent-rules -->
 
