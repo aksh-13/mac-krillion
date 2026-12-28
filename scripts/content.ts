@@ -21,4 +21,6 @@ if (cmd === "try" && id) {
   }
   console.log(`\n${prompts.length} prompts, ${prompts.reduce((n, p) => n + p.answers.length, 0)} answers, ${prompts.filter((p) => !p.reviewed).length} awaiting human review.`);
   console.log(`${schedule.dives.length} dives from ${schedule.epoch ?? "launch day (not set, so the site runs test dives)"}, then the schedule repeats.`);
+  const spare = prompts.filter((p) => !used.has(p.id)).length;
+  if (spare) console.log(`${spare} prompts are waiting for a dive.`);
 }
